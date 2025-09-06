@@ -12,65 +12,45 @@ const Community = () => {
   const platforms = [
     {
       icon: MessageCircle,
-      nameZh: "家长交流论坛",
-      nameEn: "Parent Discussion Forum",
-      descriptionZh: "专门为自闭症儿童家长建立的交流平台，分享育儿经验和教育资源",
-      descriptionEn: "A dedicated platform for parents of autistic children to share parenting experiences and educational resources",
-      typeZh: "论坛",
-      typeEn: "Forum",
+      nameKey: "parentForum",
+      descriptionKey: "parentForumDesc",
+      typeKey: "forum",
       members: "15,000+",
-      activityZh: "很活跃",
-      activityEn: "Very Active",
-      featuresZh: ["经验分享", "专家答疑", "资源推荐", "情感支持"],
-      featuresEn: ["Experience Sharing", "Expert Q&A", "Resource Recommendations", "Emotional Support"],
+      activityKey: "veryActive",
+      featuresKeys: ["experienceSharing", "expertQA", "resourceRecommendations", "emotionalSupport"],
       link: "#",
       bgColor: "bg-primary/5"
     },
     {
       icon: Users,
-      nameZh: "温州家长QQ群",
-      nameEn: "Wenzhou Parents QQ Group",
-      descriptionZh: "本地家长实时交流群，便于分享本地资源和组织线下活动",
-      descriptionEn: "Local parent real-time chat group for sharing local resources and organizing offline activities",
-      typeZh: "QQ群",
-      typeEn: "QQ Group",
+      nameKey: "wenzhouQQGroup",
+      descriptionKey: "wenzhouQQGroupDesc",
+      typeKey: "qqGroup",
       members: "500+",
-      activityZh: "活跃",
-      activityEn: "Active",
-      featuresZh: ["实时聊天", "本地资源", "线下聚会", "紧急求助"],
-      featuresEn: ["Real-time Chat", "Local Resources", "Offline Meetups", "Emergency Help"],
+      activityKey: "active",
+      featuresKeys: ["realtimeChat", "localResources", "offlineMeetups", "emergencyHelp"],
       link: "#",
       bgColor: "bg-secondary/5"
     },
     {
       icon: Globe,
-      nameZh: "Reddit - 自闭症社区",
-      nameEn: "Reddit - Autism Community",
-      descriptionZh: "国际自闭症社区，可以了解全球的经验和研究进展",
-      descriptionEn: "International autism community to learn about global experiences and research progress",
-      typeZh: "Reddit",
-      typeEn: "Reddit",
+      nameKey: "redditCommunity",
+      descriptionKey: "redditCommunityDesc",
+      typeKey: "reddit",
       members: "200,000+",
-      activityZh: "非常活跃",
-      activityEn: "Very Active",
-      featuresZh: ["全球视野", "研究分享", "多元文化", "英文交流"],
-      featuresEn: ["Global Perspective", "Research Sharing", "Multicultural", "English Communication"],
+      activityKey: "veryActive",
+      featuresKeys: ["globalPerspective", "researchSharing", "multicultural", "englishCommunication"],
       link: "https://reddit.com/r/autism",
       bgColor: "bg-warm/5"
     },
     {
       icon: Heart,
-      nameZh: "神经多样性支持群",
-      nameEn: "Neurodiversity Support Group",
-      descriptionZh: "包容各种神经多样性群体的支持社区，提供理解和接纳的环境",
-      descriptionEn: "An inclusive support community for various neurodiverse groups, providing understanding and acceptance",
-      typeZh: "微信群",
-      typeEn: "WeChat Group", 
+      nameKey: "neurodiversitySupport",
+      descriptionKey: "neurodiversitySupportDesc",
+      typeKey: "wechatGroup",
       members: "800+",
-      activityZh: "活跃",
-      activityEn: "Active",
-      featuresZh: ["多元包容", "心理支持", "资源共享", "活动组织"],
-      featuresEn: ["Inclusive", "Psychological Support", "Resource Sharing", "Event Organization"],
+      activityKey: "active",
+      featuresKeys: ["inclusive", "psychologicalSupport", "resourceSharing", "eventOrganization"],
       link: "#",
       bgColor: "bg-accent/5"
     }
@@ -95,13 +75,10 @@ const Community = () => {
     }
   ];
 
-  const getActivityColor = (activity: string) => {
-    const activityLower = activity.toLowerCase();
-    if (activity === "非常活跃" || activityLower.includes("very active")) {
+  const getActivityColor = (activityKey: string) => {
+    if (activityKey === "veryActive") {
       return "bg-primary/10 text-primary border-primary/20";
-    } else if (activity === "很活跃") {
-      return "bg-secondary/10 text-secondary-foreground border-secondary/20";
-    } else if (activity === "活跃" || activityLower.includes("active")) {
+    } else if (activityKey === "active") {
       return "bg-warm/10 text-warm-foreground border-warm/20";
     } else {
       return "bg-muted/10 text-muted-foreground border-muted/20";
@@ -141,14 +118,14 @@ const Community = () => {
                         </div>
                         <div>
                           <CardTitle className="text-xl text-foreground mb-1">
-                            {language === 'zh' ? platform.nameZh : platform.nameEn}
+                            {t(platform.nameKey as any)}
                           </CardTitle>
                           <div className="flex items-center space-x-2">
                             <Badge variant="outline" className="text-xs">
-                              {language === 'zh' ? platform.typeZh : platform.typeEn}
+                              {t(platform.typeKey as any)}
                             </Badge>
-                            <Badge className={getActivityColor(language === 'zh' ? platform.activityZh : platform.activityEn)}>
-                              {language === 'zh' ? platform.activityZh : platform.activityEn}
+                            <Badge className={getActivityColor(platform.activityKey)}>
+                              {t(platform.activityKey as any)}
                             </Badge>
                           </div>
                         </div>
@@ -158,7 +135,7 @@ const Community = () => {
                   
                   <CardContent className="space-y-6">
                     <p className="text-muted-foreground leading-relaxed">
-                      {language === 'zh' ? platform.descriptionZh : platform.descriptionEn}
+                      {t(platform.descriptionKey as any)}
                     </p>
                     
                     <div className="flex items-center space-x-4 text-sm text-muted-foreground">
@@ -171,13 +148,13 @@ const Community = () => {
                     <div>
                       <p className="font-medium text-foreground mb-3">{t('platformFeatures')}</p>
                       <div className="flex flex-wrap gap-2">
-                        {(language === 'zh' ? platform.featuresZh : platform.featuresEn).map((feature, featureIndex) => (
+                        {platform.featuresKeys.map((featureKey, featureIndex) => (
                           <Badge
                             key={featureIndex}
                             variant="outline"
                             className="border-primary/30 text-primary hover:bg-primary/10"
                           >
-                            {feature}
+                            {t(featureKey as any)}
                           </Badge>
                         ))}
                       </div>

@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import Fireflies from "@/components/Fireflies";
 import Index from "./pages/Index";
 import Schools from "./pages/Schools";
 import HelpGuide from "./pages/HelpGuide";
@@ -23,6 +24,7 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
+          <Fireflies />
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />

@@ -5,122 +5,105 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { BookOpen, Heart, Brain, Users, Lightbulb, Calendar, MessageSquare } from "lucide-react";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const HelpGuide = () => {
+  const { t, language } = useTranslation();
+  
   const blogPosts = [
     {
       id: 1,
-      title: "Understanding Sensory Processing in Autism",
-      titleCn: "理解自闭症中的感觉处理",
-      excerpt: "Learn practical strategies for managing sensory overload and creating sensory-friendly environments.",
-      excerptCn: "学习管理感觉超载和创造感觉友好环境的实用策略。",
-      author: "Dr. Sarah Chen",
+      titleKey: "sensoryProcessingTitle",
+      excerptKey: "sensoryProcessingExcerpt",
+      authorKey: "drSarahChen",
       date: "2024-01-15",
-      readTime: "8 min read",
-      tags: ["Sensory Processing", "Daily Life", "感觉处理", "日常生活"],
-      category: "Coping Strategies"
+      readTimeKey: "eightMinRead",
+      tagsKeys: ["sensoryProcessing", "dailyLife"],
+      categoryKey: "copingStrategies"
     },
     {
       id: 2,
-      title: "Building Social Skills: A Step-by-Step Guide",
-      titleCn: "建立社交技能：循序渐进指南",
-      excerpt: "Practical approaches to developing social connections and communication skills for neurodivergent individuals.",
-      excerptCn: "为神经分化个体发展社交联系和沟通技能的实用方法。",
-      author: "Alex Thompson",
+      titleKey: "socialSkillsTitle",
+      excerptKey: "socialSkillsExcerpt",
+      authorKey: "alexThompson",
       date: "2024-01-10",
-      readTime: "12 min read",
-      tags: ["Social Skills", "Communication", "社交技能", "沟通"],
-      category: "Social Connection"
+      readTimeKey: "twelveMinRead",
+      tagsKeys: ["socialSkills", "communication"],
+      categoryKey: "socialConnection"
     },
     {
       id: 3,
-      title: "Creating Structure in Daily Life",
-      titleCn: "在日常生活中创造结构",
-      excerpt: "How routines and visual schedules can provide comfort and predictability for autistic individuals.",
-      excerptCn: "例行程序和视觉时间表如何为自闭症个体提供舒适感和可预测性。",
-      author: "Team Neurodiversity Infinity",
+      titleKey: "dailyStructureTitle",
+      excerptKey: "dailyStructureExcerpt",
+      authorKey: "teamNeurodiversity",
       date: "2024-01-08",
-      readTime: "6 min read",
-      tags: ["Routines", "Organization", "例行程序", "组织"],
-      category: "Daily Living"
+      readTimeKey: "sixMinRead",
+      tagsKeys: ["routines", "organization"],
+      categoryKey: "dailyLiving"
     },
     {
       id: 4,
-      title: "Emotional Regulation Techniques",
-      titleCn: "情绪调节技巧",
-      excerpt: "Evidence-based strategies for managing emotions and reducing anxiety in autism spectrum individuals.",
-      excerptCn: "基于证据的策略，用于管理自闭症谱系个体的情绪和减少焦虑。",
-      author: "Dr. Maria Rodriguez",
+      titleKey: "emotionalRegulationTitle",
+      excerptKey: "emotionalRegulationExcerpt",
+      authorKey: "drMariaRodriguez",
       date: "2024-01-05",
-      readTime: "10 min read",
-      tags: ["Emotional Regulation", "Anxiety", "情绪调节", "焦虑"],
-      category: "Mental Health"
+      readTimeKey: "tenMinRead",
+      tagsKeys: ["emotionalRegulation", "anxiety"],
+      categoryKey: "mentalHealth"
     },
     {
       id: 5,
-      title: "Workplace Accommodations Guide",
-      titleCn: "工作场所适应指南",
-      excerpt: "How to request and implement workplace accommodations for neurodivergent employees.",
-      excerptCn: "如何为神经分化员工申请和实施工作场所适应。",
-      author: "Employment Support Team",
+      titleKey: "workplaceAccommodationsTitle",
+      excerptKey: "workplaceAccommodationsExcerpt",
+      authorKey: "employmentSupportTeam",
       date: "2024-01-03",
-      readTime: "15 min read",
-      tags: ["Employment", "Accommodations", "就业", "适应"],
-      category: "Career & Education"
+      readTimeKey: "fifteenMinRead",
+      tagsKeys: ["employment", "accommodations"],
+      categoryKey: "careerEducation"
     },
     {
       id: 6,
-      title: "Family Support Strategies",
-      titleCn: "家庭支持策略",
-      excerpt: "Building understanding and support within families affected by autism.",
-      excerptCn: "在受自闭症影响的家庭中建立理解和支持。",
-      author: "Family Counselor Lisa Wang",
+      titleKey: "familySupportTitle",
+      excerptKey: "familySupportExcerpt",
+      authorKey: "familyCounselorLisa",
       date: "2024-01-01",
-      readTime: "9 min read",
-      tags: ["Family", "Support", "家庭", "支持"],
-      category: "Family & Relationships"
+      readTimeKey: "nineMinRead",
+      tagsKeys: ["family", "support"],
+      categoryKey: "familyRelationships"
     }
   ];
 
   const quickTips = [
     {
       icon: Heart,
-      title: "Self-Care First",
-      titleCn: "首先照顾自己",
-      tip: "Remember that taking care of yourself is not selfish—it's necessary for helping others.",
-      tipCn: "记住，照顾自己并不自私——这是帮助他人的必要条件。"
+      titleKey: "selfCareFirst",
+      tipKey: "selfCareFirstTip"
     },
     {
       icon: Brain,
-      title: "Understand Your Brain",
-      titleCn: "了解你的大脑",
-      tip: "Learn about your unique neurological wiring to better advocate for your needs.",
-      tipCn: "了解你独特的神经连接，以便更好地为你的需求发声。"
+      titleKey: "understandBrain",
+      tipKey: "understandBrainTip"
     },
     {
       icon: Users,
-      title: "Find Your Community",
-      titleCn: "找到你的社区",
-      tip: "Connect with others who understand your experiences and can provide mutual support.",
-      tipCn: "与那些理解你经历并能提供相互支持的人建立联系。"
+      titleKey: "findCommunity",
+      tipKey: "findCommunityTip"
     },
     {
       icon: Lightbulb,
-      title: "Advocate for Yourself",
-      titleCn: "为自己发声",
-      tip: "Learn to communicate your needs clearly and don't hesitate to ask for accommodations.",
-      tipCn: "学会清楚地表达你的需求，不要犹豫请求适应。"
+      titleKey: "advocateYourself",
+      tipKey: "advocateYourselfTip"
     }
   ];
 
   const categories = [
-    { name: "All Posts", nameCn: "所有文章", count: blogPosts.length },
-    { name: "Coping Strategies", nameCn: "应对策略", count: 1 },
-    { name: "Social Connection", nameCn: "社交联系", count: 1 },
-    { name: "Daily Living", nameCn: "日常生活", count: 1 },
-    { name: "Mental Health", nameCn: "心理健康", count: 1 },
-    { name: "Career & Education", nameCn: "职业与教育", count: 1 },
-    { name: "Family & Relationships", nameCn: "家庭与关系", count: 1 }
+    { nameKey: "allPosts", count: blogPosts.length },
+    { nameKey: "copingStrategies", count: 1 },
+    { nameKey: "socialConnection", count: 1 },
+    { nameKey: "dailyLiving", count: 1 },
+    { nameKey: "mentalHealth", count: 1 },
+    { nameKey: "careerEducation", count: 1 },
+    { nameKey: "familyRelationships", count: 1 }
   ];
 
   return (
@@ -137,19 +120,17 @@ const HelpGuide = () => {
               </div>
             </div>
             <h1 className="text-4xl font-bold text-foreground mb-4">
-              Self-Help Guide 自救指南
+              {t('helpGuideTitle')}
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Practical insights and strategies for navigating life as a neurodivergent individual.
-              <br />
-              为神经分化个体导航生活的实用见解和策略。
+              {t('helpGuideSubtitle')}
             </p>
           </div>
 
           {/* Quick Tips Section */}
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-foreground mb-6 text-center">
-              Quick Tips 快速提示
+              {t('quickTips')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {quickTips.map((tip, index) => {
@@ -163,14 +144,11 @@ const HelpGuide = () => {
                         </div>
                       </div>
                       <CardTitle className="text-lg">
-                        {tip.title}
-                        <br />
-                        <span className="text-base font-medium text-muted-foreground">{tip.titleCn}</span>
+                        {t(tip.titleKey as any)}
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-muted-foreground mb-2">{tip.tip}</p>
-                      <p className="text-sm text-muted-foreground">{tip.tipCn}</p>
+                      <p className="text-sm text-muted-foreground">{t(tip.tipKey as any)}</p>
                     </CardContent>
                   </Card>
                 );
@@ -183,12 +161,12 @@ const HelpGuide = () => {
           {/* Blog Categories */}
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-6">
-              Browse by Category 按类别浏览
+              {t('browseByCategory')}
             </h2>
             <div className="flex flex-wrap gap-3">
               {categories.map((category, index) => (
                 <Badge key={index} variant="outline" className="border-primary/30 hover:bg-primary/10 cursor-pointer text-sm px-4 py-2">
-                  {category.name} {category.nameCn} ({category.count})
+                  {t(category.nameKey as any)} ({category.count})
                 </Badge>
               ))}
             </div>
@@ -197,7 +175,7 @@ const HelpGuide = () => {
           {/* Blog Posts Grid */}
           <div className="grid gap-8">
             <h2 className="text-2xl font-bold text-foreground">
-              Latest Articles 最新文章
+              {t('latestArticles')}
             </h2>
             
             {blogPosts.map((post) => (
@@ -206,18 +184,17 @@ const HelpGuide = () => {
                   <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                     <div className="flex-1">
                       <CardTitle className="text-2xl text-foreground mb-2">
-                        {post.title}
+                        {t(post.titleKey as any)}
                       </CardTitle>
-                      <p className="text-lg text-muted-foreground mb-3">{post.titleCn}</p>
                       <div className="flex items-center space-x-4 text-sm text-muted-foreground mb-3">
-                        <span>{post.author}</span>
+                        <span>{t(post.authorKey as any)}</span>
                         <span>•</span>
                         <span>{post.date}</span>
                         <span>•</span>
-                        <span>{post.readTime}</span>
+                        <span>{t(post.readTimeKey as any)}</span>
                       </div>
                       <Badge variant="outline" className="border-warm/30 text-warm">
-                        {post.category}
+                        {t(post.categoryKey as any)}
                       </Badge>
                     </div>
                   </div>
@@ -225,33 +202,30 @@ const HelpGuide = () => {
                 
                 <CardContent className="space-y-4">
                   <div>
-                    <p className="text-muted-foreground leading-relaxed mb-2">
-                      {post.excerpt}
-                    </p>
-                    <p className="text-muted-foreground leading-relaxed text-sm">
-                      {post.excerptCn}
+                    <p className="text-muted-foreground leading-relaxed">
+                      {t(post.excerptKey as any)}
                     </p>
                   </div>
                   
                   <div className="flex flex-wrap gap-2">
-                    {post.tags.map((tag, tagIndex) => (
+                    {post.tagsKeys.map((tagKey, tagIndex) => (
                       <Badge
                         key={tagIndex}
                         variant="secondary"
                         className="text-xs"
                       >
-                        {tag}
+                        {t(tagKey as any)}
                       </Badge>
                     ))}
                   </div>
                   
                   <div className="flex gap-3 pt-4 border-t">
                     <Button className="bg-gradient-primary shadow-soft hover:shadow-glow">
-                      Read More 阅读更多
+                      {t('readMore')}
                     </Button>
                     <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
                       <MessageSquare className="h-4 w-4 mr-2" />
-                      Discuss 讨论
+                      {t('discuss')}
                     </Button>
                   </div>
                 </CardContent>
@@ -266,15 +240,13 @@ const HelpGuide = () => {
               <div className="text-center">
                 <Calendar className="h-12 w-12 mx-auto mb-4 opacity-90" />
                 <h3 className="text-2xl font-bold mb-4">
-                  Stay Updated 保持更新
+                  {t('stayUpdated')}
                 </h3>
                 <p className="mb-6 opacity-90">
-                  Subscribe to our newsletter for the latest self-help articles and insights.
-                  <br />
-                  订阅我们的新闻通讯，获取最新的自助文章和见解。
+                  {t('stayUpdatedDesc')}
                 </p>
                 <Button variant="secondary" size="lg" className="shadow-soft">
-                  Subscribe 订阅
+                  {t('subscribe')}
                 </Button>
               </div>
             </div>
@@ -283,15 +255,13 @@ const HelpGuide = () => {
             <Card className="shadow-soft bg-gradient-warm border-0 h-full">
               <CardContent className="p-8 text-center h-full flex flex-col justify-center">
                 <h4 className="text-2xl font-bold text-foreground mb-4">
-                  Want to Contribute? 想要贡献文章？
+                  {t('wantToContribute')}
                 </h4>
                 <p className="text-muted-foreground mb-6">
-                  Share your experiences and insights to help others in the community.
-                  <br />
-                  分享您的经验和见解，帮助社区中的其他人。
+                  {t('wantToContributeDesc')}
                 </p>
                 <Button className="bg-primary shadow-glow hover:shadow-xl">
-                  Submit Article 提交文章
+                  {t('submitArticle')}
                 </Button>
               </CardContent>
             </Card>
