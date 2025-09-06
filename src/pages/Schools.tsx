@@ -6,8 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapPin, Phone, MessageCircle, Search, Globe, BookOpen } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const Schools = () => {
+  const { t, language } = useTranslation();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("all");
   const [selectedType, setSelectedType] = useState("all");
@@ -163,12 +165,10 @@ const Schools = () => {
               </div>
             </div>
             <h1 className="text-4xl font-bold text-foreground mb-4">
-              Special Education Schools 特殊教育学校
+              {t('schoolsTitle')}
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Find quality special education resources worldwide to support every child's growth journey.
-              <br />
-              为您汇集全球优质的特殊教育资源，助力每个孩子的成长之路
+              {t('schoolsSubtitle')}
             </p>
           </div>
 
@@ -178,7 +178,7 @@ const Schools = () => {
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                 <Input
-                  placeholder="Search schools, services... 搜索学校、服务..."
+                  placeholder={t('searchPlaceholder')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
@@ -188,10 +188,10 @@ const Schools = () => {
               <Select value={selectedRegion} onValueChange={setSelectedRegion}>
                 <SelectTrigger>
                   <Globe className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="Select Region 选择地区" />
+                  <SelectValue placeholder={t('selectRegion')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Regions 所有地区</SelectItem>
+                  <SelectItem value="all">{t('allRegions')}</SelectItem>
                   {regions.slice(1).map(region => (
                     <SelectItem key={region} value={region}>{region}</SelectItem>
                   ))}
@@ -200,10 +200,10 @@ const Schools = () => {
 
               <Select value={selectedType} onValueChange={setSelectedType}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select Type 选择类型" />
+                  <SelectValue placeholder={t('selectType')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Types 所有类型</SelectItem>
+                  <SelectItem value="all">{t('allTypes')}</SelectItem>
                   {types.slice(1).map(type => (
                     <SelectItem key={type} value={type}>{type}</SelectItem>
                   ))}
@@ -213,7 +213,7 @@ const Schools = () => {
           </div>
 
           <div className="text-sm text-muted-foreground mb-6">
-            找到 {filteredSchools.length} 所学校 | Found {filteredSchools.length} schools
+            {t('foundSchools')} {filteredSchools.length} {t('schoolsCount')}
           </div>
 
           {/* Schools Grid */}
@@ -224,12 +224,14 @@ const Schools = () => {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <CardTitle className="text-2xl text-foreground mb-1">
-                        {school.name}
+                        {language === 'zh' ? school.name : school.nameEn}
                       </CardTitle>
-                      <p className="text-lg text-muted-foreground mb-2">{school.nameEn}</p>
+                      <p className="text-lg text-muted-foreground mb-2">
+                        {language === 'zh' ? school.nameEn : school.name}
+                      </p>
                       <div className="flex flex-wrap gap-2">
                         <Badge className={getTypeColor(school.type)}>
-                          {school.type} | {school.typeEn}
+                          {language === 'zh' ? school.type : school.typeEn}
                         </Badge>
                         <Badge variant="outline" className="border-accent/30">
                           {school.region}, {school.country}
@@ -245,7 +247,7 @@ const Schools = () => {
                       <div className="flex items-start space-x-3">
                         <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                         <div>
-                          <p className="font-medium text-foreground">Address 地址</p>
+                          <p className="font-medium text-foreground">{t('address')}</p>
                           <p className="text-muted-foreground">{school.address}</p>
                         </div>
                       </div>
@@ -253,7 +255,7 @@ const Schools = () => {
                       <div className="flex items-start space-x-3">
                         <Phone className="h-5 w-5 text-secondary mt-1 flex-shrink-0" />
                         <div>
-                          <p className="font-medium text-foreground">Contact 联系方式</p>
+                          <p className="font-medium text-foreground">{t('contact')}</p>
                           <p className="text-muted-foreground">{school.phone}</p>
                         </div>
                       </div>
@@ -262,7 +264,7 @@ const Schools = () => {
                         <div className="flex items-start space-x-3">
                           <MessageCircle className="h-5 w-5 text-warm mt-1 flex-shrink-0" />
                           <div>
-                            <p className="font-medium text-foreground">WeChat 微信公众号</p>
+                            <p className="font-medium text-foreground">{t('wechatPublic')}</p>
                             <p className="text-muted-foreground">{school.wechat}</p>
                           </div>
                         </div>
@@ -270,7 +272,7 @@ const Schools = () => {
                     </div>
                     
                     <div>
-                      <p className="font-medium text-foreground mb-3">Services 提供服务</p>
+                      <p className="font-medium text-foreground mb-3">{t('services')}</p>
                       <div className="space-y-2">
                         {school.services.map((service, serviceIndex) => (
                           <div key={serviceIndex} className="text-sm">
@@ -278,10 +280,10 @@ const Schools = () => {
                               variant="outline"
                               className="border-primary/30 text-primary hover:bg-primary/10 mr-2 mb-1"
                             >
-                              {service}
+                              {language === 'zh' ? service : school.servicesEn[serviceIndex]}
                             </Badge>
                             <span className="text-xs text-muted-foreground">
-                              {school.servicesEn[serviceIndex]}
+                              {language === 'zh' ? school.servicesEn[serviceIndex] : service}
                             </span>
                           </div>
                         ))}
@@ -291,10 +293,10 @@ const Schools = () => {
                   
                   <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t">
                     <Button className="bg-gradient-primary shadow-soft hover:shadow-glow">
-                      Contact 联系咨询
+                      {t('contactConsult')}
                     </Button>
                     <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
-                      More Info 了解详情
+                      {t('moreInfo')}
                     </Button>
                   </div>
                 </CardContent>
@@ -305,7 +307,7 @@ const Schools = () => {
           {filteredSchools.length === 0 && (
             <div className="text-center py-12">
               <p className="text-muted-foreground text-lg">
-                No schools found matching your criteria. 没有找到符合条件的学校。
+                {t('noSchoolsFound')}
               </p>
             </div>
           )}
@@ -313,15 +315,13 @@ const Schools = () => {
           <div className="mt-12 bg-gradient-warm rounded-2xl p-8 shadow-soft">
             <div className="text-center">
               <h3 className="text-2xl font-bold text-foreground mb-4">
-                Need Help? 需要更多帮助？
+                {t('needHelp')}
               </h3>
               <p className="text-muted-foreground mb-6">
-                Can't find what you're looking for? Contact us for personalized assistance.
-                <br />
-                找不到合适的资源？联系我们获得个性化帮助。
+                {t('needHelpDesc')}
               </p>
               <Button size="lg" className="bg-primary shadow-glow hover:shadow-xl">
-                Contact Us 联系我们
+                {t('contactUs')}
               </Button>
             </div>
           </div>

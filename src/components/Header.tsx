@@ -1,20 +1,26 @@
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
-import { Heart, Menu, X } from "lucide-react";
+import { Heart, Menu, X, Sun, Moon } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useLanguage } from "@/hooks/useLanguage";
+import { useTheme } from "@/hooks/useTheme";
 
 const Header = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t } = useTranslation();
+  const { language, setLanguage } = useLanguage();
+  const { theme, setTheme } = useTheme();
 
   const navigation = [
-    { name: "首页", href: "/", nameEn: "Home" },
-    { name: "特教信息", href: "/schools", nameEn: "Schools" },
-    { name: "需求与短板", href: "/gaps", nameEn: "Gaps" },
-    { name: "自我诊断", href: "/diagnosis", nameEn: "Self-Assessment" },
-    { name: "自救指南", href: "/help", nameEn: "Self-Help" },
-    { name: "产品与游戏", href: "/products", nameEn: "Products" },
-    { name: "交流平台", href: "/community", nameEn: "Community" },
+    { key: "home", href: "/" },
+    { key: "schools", href: "/schools" },
+    { key: "gaps", href: "/gaps" },
+    { key: "diagnosis", href: "/diagnosis" },
+    { key: "help", href: "/help" },
+    { key: "products", href: "/products" },
+    { key: "community", href: "/community" },
   ];
 
   const isActive = (href: string) => location.pathname === href;
@@ -33,15 +39,34 @@ const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
             {navigation.map((item) => (
-              <Link key={item.name} to={item.href}>
+              <Link key={item.key} to={item.href}>
                 <Button
                   variant={isActive(item.href) ? "default" : "ghost"}
                   className="text-sm transition-smooth"
                 >
-                  {item.name}
+                  {t(item.key as any)}
                 </Button>
               </Link>
             ))}
+            
+            {/* Language Toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setLanguage(language === 'zh' ? 'en' : 'zh')}
+              className="ml-2"
+            >
+              {t('language')}
+            </Button>
+            
+            {/* Theme Toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            >
+              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            </Button>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -61,7 +86,7 @@ const Header = () => {
             <nav className="flex flex-col py-4 space-y-2">
               {navigation.map((item) => (
                 <Link
-                  key={item.name}
+                  key={item.key}
                   to={item.href}
                   onClick={() => setIsMenuOpen(false)}
                 >
@@ -69,10 +94,30 @@ const Header = () => {
                     variant={isActive(item.href) ? "default" : "ghost"}
                     className="w-full justify-start transition-smooth"
                   >
-                    {item.name}
+                    {t(item.key as any)}
                   </Button>
                 </Link>
               ))}
+              
+              {/* Mobile Language and Theme Controls */}
+              <div className="flex gap-2 px-3 pt-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setLanguage(language === 'zh' ? 'en' : 'zh')}
+                  className="flex-1"
+                >
+                  {t('language')}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                  className="flex-1"
+                >
+                  {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                </Button>
+              </div>
             </nav>
           </div>
         )}

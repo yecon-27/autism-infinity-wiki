@@ -3,50 +3,73 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Users, Globe, Heart, ExternalLink, UserPlus } from "lucide-react";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const Community = () => {
+  const { t, language } = useTranslation();
+  
   const platforms = [
     {
       icon: MessageCircle,
-      name: "家长交流论坛",
-      description: "专门为自闭症儿童家长建立的交流平台，分享育儿经验和教育资源",
-      type: "论坛",
+      nameZh: "家长交流论坛",
+      nameEn: "Parent Discussion Forum",
+      descriptionZh: "专门为自闭症儿童家长建立的交流平台，分享育儿经验和教育资源",
+      descriptionEn: "A dedicated platform for parents of autistic children to share parenting experiences and educational resources",
+      typeZh: "论坛",
+      typeEn: "Forum",
       members: "15,000+",
-      activity: "很活跃",
-      features: ["经验分享", "专家答疑", "资源推荐", "情感支持"],
+      activityZh: "很活跃",
+      activityEn: "Very Active",
+      featuresZh: ["经验分享", "专家答疑", "资源推荐", "情感支持"],
+      featuresEn: ["Experience Sharing", "Expert Q&A", "Resource Recommendations", "Emotional Support"],
       link: "#",
       bgColor: "bg-primary/5"
     },
     {
       icon: Users,
-      name: "温州家长QQ群",
-      description: "本地家长实时交流群，便于分享本地资源和组织线下活动",
-      type: "QQ群",
+      nameZh: "温州家长QQ群",
+      nameEn: "Wenzhou Parents QQ Group",
+      descriptionZh: "本地家长实时交流群，便于分享本地资源和组织线下活动",
+      descriptionEn: "Local parent real-time chat group for sharing local resources and organizing offline activities",
+      typeZh: "QQ群",
+      typeEn: "QQ Group",
       members: "500+",
-      activity: "活跃",
-      features: ["实时聊天", "本地资源", "线下聚会", "紧急求助"],
+      activityZh: "活跃",
+      activityEn: "Active",
+      featuresZh: ["实时聊天", "本地资源", "线下聚会", "紧急求助"],
+      featuresEn: ["Real-time Chat", "Local Resources", "Offline Meetups", "Emergency Help"],
       link: "#",
       bgColor: "bg-secondary/5"
     },
     {
       icon: Globe,
-      name: "Reddit - Autism Community",
-      description: "国际自闭症社区，可以了解全球的经验和研究进展",
-      type: "Reddit",
+      nameZh: "Reddit - 自闭症社区",
+      nameEn: "Reddit - Autism Community",
+      descriptionZh: "国际自闭症社区，可以了解全球的经验和研究进展",
+      descriptionEn: "International autism community to learn about global experiences and research progress",
+      typeZh: "Reddit",
+      typeEn: "Reddit",
       members: "200,000+",
-      activity: "非常活跃",
-      features: ["全球视野", "研究分享", "多元文化", "英文交流"],
+      activityZh: "非常活跃",
+      activityEn: "Very Active",
+      featuresZh: ["全球视野", "研究分享", "多元文化", "英文交流"],
+      featuresEn: ["Global Perspective", "Research Sharing", "Multicultural", "English Communication"],
       link: "https://reddit.com/r/autism",
       bgColor: "bg-warm/5"
     },
     {
       icon: Heart,
-      name: "神经多样性支持群",
-      description: "包容各种神经多样性群体的支持社区，提供理解和接纳的环境",
-      type: "微信群", 
+      nameZh: "神经多样性支持群",
+      nameEn: "Neurodiversity Support Group",
+      descriptionZh: "包容各种神经多样性群体的支持社区，提供理解和接纳的环境",
+      descriptionEn: "An inclusive support community for various neurodiverse groups, providing understanding and acceptance",
+      typeZh: "微信群",
+      typeEn: "WeChat Group", 
       members: "800+",
-      activity: "活跃",
-      features: ["多元包容", "心理支持", "资源共享", "活动组织"],
+      activityZh: "活跃",
+      activityEn: "Active",
+      featuresZh: ["多元包容", "心理支持", "资源共享", "活动组织"],
+      featuresEn: ["Inclusive", "Psychological Support", "Resource Sharing", "Event Organization"],
       link: "#",
       bgColor: "bg-accent/5"
     }
@@ -54,33 +77,33 @@ const Community = () => {
 
   const guidelines = [
     {
-      title: "尊重差异",
-      description: "每个人的经历和需求都不同，请保持开放和理解的态度"
+      titleKey: "respectDifferences",
+      descriptionKey: "respectDifferencesDesc"
     },
     {
-      title: "保护隐私",
-      description: "分享经验时注意保护个人和家庭隐私信息"
+      titleKey: "protectPrivacy",
+      descriptionKey: "protectPrivacyDesc"
     },
     {
-      title: "建设性交流",
-      description: "提供有价值的信息和建议，避免负面或攻击性言论"
+      titleKey: "constructiveComm",
+      descriptionKey: "constructiveCommDesc"
     },
     {
-      title: "专业建议",
-      description: "记住社群交流不能替代专业医疗建议"
+      titleKey: "professionalAdvice",
+      descriptionKey: "professionalAdviceDesc"
     }
   ];
 
   const getActivityColor = (activity: string) => {
-    switch (activity) {
-      case "非常活跃":
-        return "bg-primary/10 text-primary border-primary/20";
-      case "很活跃":
-        return "bg-secondary/10 text-secondary-foreground border-secondary/20";
-      case "活跃":
-        return "bg-warm/10 text-warm-foreground border-warm/20";
-      default:
-        return "bg-muted/10 text-muted-foreground border-muted/20";
+    const activityLower = activity.toLowerCase();
+    if (activity === "非常活跃" || activityLower.includes("very active")) {
+      return "bg-primary/10 text-primary border-primary/20";
+    } else if (activity === "很活跃") {
+      return "bg-secondary/10 text-secondary-foreground border-secondary/20";
+    } else if (activity === "活跃" || activityLower.includes("active")) {
+      return "bg-warm/10 text-warm-foreground border-warm/20";
+    } else {
+      return "bg-muted/10 text-muted-foreground border-muted/20";
     }
   };
 
@@ -97,10 +120,10 @@ const Community = () => {
               </div>
             </div>
             <h1 className="text-4xl font-bold text-foreground mb-4">
-              交流平台与社区
+              {t('communityTitle')}
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              连接全球的家长和支持者，在理解与包容的社区中分享经验，共同成长
+              {t('communitySubtitle')}
             </p>
           </div>
 
@@ -117,14 +140,14 @@ const Community = () => {
                         </div>
                         <div>
                           <CardTitle className="text-xl text-foreground mb-1">
-                            {platform.name}
+                            {language === 'zh' ? platform.nameZh : platform.nameEn}
                           </CardTitle>
                           <div className="flex items-center space-x-2">
                             <Badge variant="outline" className="text-xs">
-                              {platform.type}
+                              {language === 'zh' ? platform.typeZh : platform.typeEn}
                             </Badge>
-                            <Badge className={getActivityColor(platform.activity)}>
-                              {platform.activity}
+                            <Badge className={getActivityColor(language === 'zh' ? platform.activityZh : platform.activityEn)}>
+                              {language === 'zh' ? platform.activityZh : platform.activityEn}
                             </Badge>
                           </div>
                         </div>
@@ -134,20 +157,20 @@ const Community = () => {
                   
                   <CardContent className="space-y-6">
                     <p className="text-muted-foreground leading-relaxed">
-                      {platform.description}
+                      {language === 'zh' ? platform.descriptionZh : platform.descriptionEn}
                     </p>
                     
                     <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                       <div className="flex items-center space-x-1">
                         <UserPlus className="h-4 w-4" />
-                        <span>{platform.members} 成员</span>
+                        <span>{platform.members} {t('members')}</span>
                       </div>
                     </div>
                     
                     <div>
-                      <p className="font-medium text-foreground mb-3">平台特色</p>
+                      <p className="font-medium text-foreground mb-3">{t('platformFeatures')}</p>
                       <div className="flex flex-wrap gap-2">
-                        {platform.features.map((feature, featureIndex) => (
+                        {(language === 'zh' ? platform.featuresZh : platform.featuresEn).map((feature, featureIndex) => (
                           <Badge
                             key={featureIndex}
                             variant="outline"
@@ -163,12 +186,12 @@ const Community = () => {
                       <Button className="w-full bg-gradient-primary shadow-soft hover:shadow-glow">
                         {platform.link.startsWith('http') ? (
                           <>
-                            访问社区
+                            {t('visitCommunity')}
                             <ExternalLink className="ml-2 h-4 w-4" />
                           </>
                         ) : (
                           <>
-                            加入交流
+                            {t('joinDiscussion')}
                             <MessageCircle className="ml-2 h-4 w-4" />
                           </>
                         )}
@@ -184,7 +207,7 @@ const Community = () => {
             <CardHeader>
               <CardTitle className="text-2xl text-foreground flex items-center">
                 <Heart className="h-6 w-6 text-warm mr-3" />
-                社区交流指南
+                {t('communityGuidelines')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -195,8 +218,8 @@ const Community = () => {
                       <span className="text-primary font-semibold text-sm">{index + 1}</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-foreground mb-2">{guideline.title}</h4>
-                      <p className="text-muted-foreground text-sm">{guideline.description}</p>
+                      <h4 className="font-semibold text-foreground mb-2">{t(guideline.titleKey as any)}</h4>
+                      <p className="text-muted-foreground text-sm">{t(guideline.descriptionKey as any)}</p>
                     </div>
                   </div>
                 ))}
@@ -208,13 +231,13 @@ const Community = () => {
             <Card className="shadow-soft bg-gradient-warm border-0 inline-block">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold text-foreground mb-4">
-                  建立新的社区
+                  {t('createNewCommunity')}
                 </h3>
                 <p className="text-muted-foreground mb-6 max-w-md">
-                  如果您想建立新的交流群体或者有其他想法，欢迎与我们联系。
+                  {t('createNewCommunityDesc')}
                 </p>
                 <Button size="lg" className="bg-primary shadow-glow hover:shadow-xl">
-                  联系我们
+                  {t('contactUs')}
                 </Button>
               </CardContent>
             </Card>

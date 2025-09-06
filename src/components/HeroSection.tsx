@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Users, Heart, Brain } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "@/hooks/useTranslation";
 
 const HeroSection = () => {
+  const { t } = useTranslation();
+  
   return (
     <section className="relative py-24 overflow-hidden" 
              style={{
@@ -28,45 +31,43 @@ const HeroSection = () => {
           </div>
 
           <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
-            Embrace Autism
+            {t('embraceAutism')}
             <br />
             <span className="bg-gradient-primary bg-clip-text text-transparent">
-              拥抱神经多样性
+              {t('embraceNeurodiversity')}
             </span>
           </h1>
 
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-            Neurodiversity should be embraced, not stigmatized. Let's create a more understanding society together.
-            <br className="hidden md:block" />
-            神经多样性群体需要被包容而不是异化。让我们一起消除偏见，为自闭症群体创造更加友好和理解的社会环境。
+            {t('heroDescription')}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/schools">
               <Button size="lg" className="bg-gradient-primary shadow-glow hover:shadow-xl transition-all">
-                Find Special Education Schools 查找特教学校
+                {t('findSchools')}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
             <Link to="/diagnosis">
               <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10">
-                Self-Assessment 自我诊断
+                {t('selfAssessment')}
               </Button>
             </Link>
           </div>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center p-6 rounded-lg bg-card shadow-soft">
-              <div className="text-3xl font-bold text-primary mb-2">包容</div>
-              <p className="text-muted-foreground">理解神经多样性的价值</p>
+              <div className="text-3xl font-bold text-primary mb-2">{t('inclusion')}</div>
+              <p className="text-muted-foreground">{t('inclusionDesc')}</p>
             </div>
             <div className="text-center p-6 rounded-lg bg-card shadow-soft">
-              <div className="text-3xl font-bold text-secondary mb-2">教育</div>
-              <p className="text-muted-foreground">提供优质特殊教育资源</p>
+              <div className="text-3xl font-bold text-secondary mb-2">{t('education')}</div>
+              <p className="text-muted-foreground">{t('educationDesc')}</p>
             </div>
             <div className="text-center p-6 rounded-lg bg-card shadow-soft">
-              <div className="text-3xl font-bold text-warm mb-2">支持</div>
-              <p className="text-muted-foreground">构建家庭互助交流平台</p>
+              <div className="text-3xl font-bold text-warm mb-2">{t('support')}</div>
+              <p className="text-muted-foreground">{t('supportDesc')}</p>
             </div>
           </div>
         </div>
