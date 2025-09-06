@@ -12,7 +12,8 @@ import Footer from "@/components/Footer";
 const Schools = () => {
   const { t, language } = useTranslation();
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedRegion, setSelectedRegion] = useState("all");
+  const [selectedCountry, setSelectedCountry] = useState("中国");
+  const [selectedCity, setSelectedCity] = useState("all");
   const [selectedType, setSelectedType] = useState("all");
 
   const schools = [
@@ -136,22 +137,32 @@ const Schools = () => {
   const filteredSchools = schools.filter(school => {
     const matchesSearch = searchTerm === "" || 
       school.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      school.nameEn.toLowerCase().includes(searchTerm.toLowerCase()) ||
       school.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      school.services.some(service => service.toLowerCase().includes(searchTerm.toLowerCase())) ||
-      school.servicesEn.some(service => service.toLowerCase().includes(searchTerm.toLowerCase()));
+      school.services.some(service => service.toLowerCase().includes(searchTerm.toLowerCase()));
     
-    const matchesRegion = selectedRegion === "all" || 
-      school.region === selectedRegion ||
-      school.country === selectedRegion;
+    const matchesCountry = school.country === selectedCountry;
+    const matchesCity = selectedCity === "all" || school.region === selectedCity;
     
     const matchesType = selectedType === "all" || school.type === selectedType;
     
-    return matchesSearch && matchesRegion && matchesType;
+    return matchesSearch && matchesCountry && matchesCity && matchesType;
   });
 
-  const regions = ["all", "中国", "美国", "温州", "北京", "上海", "广州"];
+  // 构建层级地区数据
+  const regionHierarchy = {
+    "中国": ["温州", "北京", "上海", "广州"],
+    "美国": ["印第安纳州", "北卡罗来纳州"]
+  };
+
+  const countries = Object.keys(regionHierarchy);
+  const cities = regionHierarchy[selectedCountry] || [];
   const types = ["all", "综合特教", "康复教育", "智力康复", "听力康复", "自闭症专项", "研究机构"];
+
+  // 当国家改变时，重置城市选择
+  const handleCountryChange = (country: string) => {
+    setSelectedCountry(country);
+    setSelectedCity("all");
+  };
 
   return (
     <div className="min-h-screen bg-gradient-calm">
@@ -175,7 +186,7 @@ const Schools = () => {
 
           {/* Search and Filter Section */}
           <div className="bg-card rounded-2xl p-6 shadow-soft mb-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                 <Input
@@ -186,19 +197,34 @@ const Schools = () => {
                 />
               </div>
               
-              <Select value={selectedRegion} onValueChange={setSelectedRegion}>
+              {/* 国家选择 */}
+              <Select value={selectedCountry} onValueChange={handleCountryChange}>
                 <SelectTrigger>
                   <Globe className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder={t('selectRegion')} />
+                  <SelectValue placeholder="选择国家" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">{t('allRegions')}</SelectItem>
-                  {regions.slice(1).map(region => (
-                    <SelectItem key={region} value={region}>{region}</SelectItem>
+                  {countries.map(country => (
+                    <SelectItem key={country} value={country}>{country}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
 
+              {/* 城市选择 */}
+              <Select value={selectedCity} onValueChange={setSelectedCity}>
+                <SelectTrigger>
+                  <MapPin className="h-4 w-4 mr-2" />
+                  <SelectValue placeholder="选择城市" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">全部城市</SelectItem>
+                  {cities.map(city => (
+                    <SelectItem key={city} value={city}>{city}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              {/* 类型选择 */}
               <Select value={selectedType} onValueChange={setSelectedType}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('selectType')} />
@@ -224,15 +250,12 @@ const Schools = () => {
                 <CardHeader>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <CardTitle className="text-2xl text-foreground mb-1">
-                        {language === 'zh' ? school.name : school.nameEn}
+                      <CardTitle className="text-2xl text-foreground mb-2">
+                        {school.name}
                       </CardTitle>
-                      <p className="text-lg text-muted-foreground mb-2">
-                        {language === 'zh' ? school.nameEn : school.name}
-                      </p>
                       <div className="flex flex-wrap gap-2">
                         <Badge className={getTypeColor(school.type)}>
-                          {language === 'zh' ? school.type : school.typeEn}
+                          {school.type}
                         </Badge>
                         <Badge variant="outline" className="border-accent/30">
                           {school.region}, {school.country}
@@ -276,17 +299,13 @@ const Schools = () => {
                       <p className="font-medium text-foreground mb-3">{t('services')}</p>
                       <div className="space-y-2">
                         {school.services.map((service, serviceIndex) => (
-                          <div key={serviceIndex} className="text-sm">
-                            <Badge
-                              variant="outline"
-                              className="border-primary/30 text-primary hover:bg-primary/10 mr-2 mb-1"
-                            >
-                              {language === 'zh' ? service : school.servicesEn[serviceIndex]}
-                            </Badge>
-                            <span className="text-xs text-muted-foreground">
-                              {language === 'zh' ? school.servicesEn[serviceIndex] : service}
-                            </span>
-                          </div>
+                          <Badge
+                            key={serviceIndex}
+                            variant="outline"
+                            className="border-primary/30 text-primary hover:bg-primary/10 mr-2 mb-1"
+                          >
+                            {service}
+                          </Badge>
                         ))}
                       </div>
                     </div>
