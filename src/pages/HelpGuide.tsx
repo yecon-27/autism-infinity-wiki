@@ -259,32 +259,33 @@ const HelpGuide = () => {
             ))}
           </div>
 
-          {/* Newsletter Signup */}
-          <div className="mt-12 bg-gradient-primary rounded-2xl p-8 shadow-soft text-primary-foreground">
-            <div className="text-center max-w-3xl mx-auto">
-              <Calendar className="h-12 w-12 mx-auto mb-4 opacity-90" />
-              <h3 className="text-2xl font-bold mb-4">
-                Stay Updated 保持更新
-              </h3>
-              <p className="mb-6 opacity-90">
-                Subscribe to our newsletter for the latest self-help articles and insights.
-                <br />
-                订阅我们的新闻通讯，获取最新的自助文章和见解。
-              </p>
-              <Button variant="secondary" size="lg" className="shadow-soft">
-                Subscribe 订阅
-              </Button>
+          {/* Newsletter and Contribution Section */}
+          <div className="mt-12 grid lg:grid-cols-2 gap-8 items-start">
+            {/* Newsletter Signup */}
+            <div className="bg-gradient-primary rounded-2xl p-8 shadow-soft text-primary-foreground">
+              <div className="text-center">
+                <Calendar className="h-12 w-12 mx-auto mb-4 opacity-90" />
+                <h3 className="text-2xl font-bold mb-4">
+                  Stay Updated 保持更新
+                </h3>
+                <p className="mb-6 opacity-90">
+                  Subscribe to our newsletter for the latest self-help articles and insights.
+                  <br />
+                  订阅我们的新闻通讯，获取最新的自助文章和见解。
+                </p>
+                <Button variant="secondary" size="lg" className="shadow-soft">
+                  Subscribe 订阅
+                </Button>
+              </div>
             </div>
-          </div>
 
-          {/* Contact for Contributions */}
-          <div className="mt-8 text-center">
-            <Card className="shadow-soft bg-gradient-warm border-0 inline-block">
-              <CardContent className="p-6">
-                <h4 className="text-lg font-bold text-foreground mb-2">
+            {/* Contact for Contributions */}
+            <Card className="shadow-soft bg-gradient-warm border-0 h-full">
+              <CardContent className="p-8 text-center h-full flex flex-col justify-center">
+                <h4 className="text-2xl font-bold text-foreground mb-4">
                   Want to Contribute? 想要贡献文章？
                 </h4>
-                <p className="text-muted-foreground mb-4 text-sm">
+                <p className="text-muted-foreground mb-6">
                   Share your experiences and insights to help others in the community.
                   <br />
                   分享您的经验和见解，帮助社区中的其他人。

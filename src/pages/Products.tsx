@@ -228,33 +228,36 @@ const Products = () => {
             })}
           </div>
 
-          <div className="mt-12 bg-gradient-primary rounded-2xl p-8 shadow-soft text-primary-foreground">
-            <div className="text-center max-w-3xl mx-auto">
-              <h3 className="text-2xl font-bold mb-4">
-                开发者合作计划
-              </h3>
-              <p className="mb-6 opacity-90">
-                我们欢迎更多开发者加入，共同创造适合神经多样性群体的教育产品。
-                无论您是独立开发者、教育工作者还是技术团队，都可以与我们合作。
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="secondary" size="lg" className="shadow-soft">
-                  成为开发伙伴
-                </Button>
-                <Button variant="outline" size="lg" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10">
-                  提交产品创意
-                </Button>
+          {/* Developer Partnership and Custom Products Section */}
+          <div className="mt-12 grid lg:grid-cols-2 gap-8 items-start">
+            {/* Developer Partnership */}
+            <div className="bg-gradient-primary rounded-2xl p-8 shadow-soft text-primary-foreground">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold mb-4">
+                  开发者合作计划
+                </h3>
+                <p className="mb-6 opacity-90">
+                  我们欢迎更多开发者加入，共同创造适合神经多样性群体的教育产品。
+                  无论您是独立开发者、教育工作者还是技术团队，都可以与我们合作。
+                </p>
+                <div className="flex flex-col gap-3">
+                  <Button variant="secondary" size="lg" className="shadow-soft">
+                    成为开发伙伴
+                  </Button>
+                  <Button variant="outline" size="lg" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10">
+                    提交产品创意
+                  </Button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="mt-8 text-center">
-            <Card className="shadow-soft bg-gradient-warm border-0 inline-block">
-              <CardContent className="p-6">
-                <h4 className="text-lg font-bold text-foreground mb-2">
+            {/* Custom Products */}
+            <Card className="shadow-soft bg-gradient-warm border-0 h-full">
+              <CardContent className="p-8 text-center h-full flex flex-col justify-center">
+                <h4 className="text-2xl font-bold text-foreground mb-4">
                   需要定制化产品？
                 </h4>
-                <p className="text-muted-foreground mb-4 text-sm">
+                <p className="text-muted-foreground mb-6">
                   我们可以根据特定需求开发定制化的教育游戏和工具
                 </p>
                 <Button className="bg-primary shadow-glow hover:shadow-xl">

@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Users, Globe, Heart, ExternalLink, UserPlus } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
+import Footer from "@/components/Footer";
 
 const Community = () => {
   const { t, language } = useTranslation();
@@ -127,7 +128,7 @@ const Community = () => {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 mb-12">
+          <div className="grid lg:grid-cols-2 gap-8 mb-12 items-start">
             {platforms.map((platform, index) => {
               const IconComponent = platform.icon;
               return (
@@ -203,37 +204,40 @@ const Community = () => {
             })}
           </div>
 
-          <Card className="shadow-soft border-0 bg-card/80 backdrop-blur mb-8">
-            <CardHeader>
-              <CardTitle className="text-2xl text-foreground flex items-center">
-                <Heart className="h-6 w-6 text-warm mr-3" />
-                {t('communityGuidelines')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid md:grid-cols-2 gap-6">
-                {guidelines.map((guideline, index) => (
-                  <div key={index} className="flex items-start space-x-4">
-                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-primary font-semibold text-sm">{index + 1}</span>
+          {/* Community Guidelines and Create New Community Section */}
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            {/* Community Guidelines */}
+            <Card className="shadow-soft border-0 bg-card/80 backdrop-blur">
+              <CardHeader>
+                <CardTitle className="text-2xl text-foreground flex items-center">
+                  <Heart className="h-6 w-6 text-warm mr-3" />
+                  {t('communityGuidelines')}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  {guidelines.map((guideline, index) => (
+                    <div key={index} className="flex items-start space-x-4">
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
+                        <span className="text-primary font-semibold text-sm">{index + 1}</span>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground mb-2">{t(guideline.titleKey as any)}</h4>
+                        <p className="text-muted-foreground text-sm">{t(guideline.descriptionKey as any)}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold text-foreground mb-2">{t(guideline.titleKey as any)}</h4>
-                      <p className="text-muted-foreground text-sm">{t(guideline.descriptionKey as any)}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
 
-          <div className="text-center">
-            <Card className="shadow-soft bg-gradient-warm border-0 inline-block">
-              <CardContent className="p-8">
+            {/* Create New Community */}
+            <Card className="shadow-soft bg-gradient-warm border-0 h-full">
+              <CardContent className="p-8 text-center h-full flex flex-col justify-center">
                 <h3 className="text-2xl font-bold text-foreground mb-4">
                   {t('createNewCommunity')}
                 </h3>
-                <p className="text-muted-foreground mb-6 max-w-md">
+                <p className="text-muted-foreground mb-6">
                   {t('createNewCommunityDesc')}
                 </p>
                 <Button size="lg" className="bg-primary shadow-glow hover:shadow-xl">
@@ -244,6 +248,7 @@ const Community = () => {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 };

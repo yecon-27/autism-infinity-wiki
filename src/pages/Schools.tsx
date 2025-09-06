@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { MapPin, Phone, MessageCircle, Search, Globe, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
+import Footer from "@/components/Footer";
 
 const Schools = () => {
   const { t, language } = useTranslation();
@@ -327,6 +328,7 @@ const Schools = () => {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 };

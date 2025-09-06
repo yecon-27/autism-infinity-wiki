@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { CheckCircle, AlertTriangle, Book, Brain, Shield } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
+import Footer from "@/components/Footer";
 
 const Diagnosis = () => {
   const { t, language } = useTranslation();
@@ -217,6 +218,7 @@ const Diagnosis = () => {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 };
