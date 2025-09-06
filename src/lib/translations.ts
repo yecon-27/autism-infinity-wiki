@@ -2,59 +2,67 @@ export const translations = {
   zh: {
     // Navigation
     home: "首页",
-    schools: "特教信息", 
+    schools: "特教信息",
     gaps: "需求与短板",
     diagnosis: "自我诊断",
     help: "自救指南",
     products: "产品与游戏",
     community: "交流平台",
-    
+
     // Header
+    teamName: "拥抱自闭症",
     embraceAutism: "Embrace Autism",
     embraceNeurodiversity: "拥抱神经多样性",
-    
+
     // Hero Section
-    heroDescription: "神经多样性群体需要被包容而不是异化。让我们一起消除偏见，为自闭症群体创造更加友好和理解的社会环境。",
+    heroDescription:
+      "神经多样性群体需要被包容而不是异化。让我们一起消除偏见，为自闭症群体创造更加友好和理解的社会环境。",
     findSchools: "查找特教学校",
     selfAssessment: "自我诊断",
     inclusion: "包容",
     inclusionDesc: "理解神经多样性的价值",
-    education: "教育", 
+    education: "教育",
     educationDesc: "提供优质特殊教育资源",
     support: "支持",
     supportDesc: "构建家庭互助交流平台",
-    
+
     // Neurodiversity Section
     neuroEducation: "神经多样性教育",
     understandSpectrum: "理解神经多样性谱系",
-    neuroDescription: "神经多样性不是缺陷，而是人类大脑的自然变异。了解这些差异有助于我们创建更包容的社会环境。",
-    
+    neuroDescription:
+      "神经多样性不是缺陷，而是人类大脑的自然变异。了解这些差异有助于我们创建更包容的社会环境。",
+
     // Conditions
     asdTitle: "自闭症谱系障碍 (ASD)",
-    asdDescription: "一种神经发育差异，影响社交沟通和行为模式。每个自闭症个体都是独特的，拥有不同的优势和挑战。",
+    asdDescription:
+      "一种神经发育差异，影响社交沟通和行为模式。每个自闭症个体都是独特的，拥有不同的优势和挑战。",
     adhdTitle: "注意缺陷多动障碍 (ADHD)",
-    adhdDescription: "常与自闭症共存，表现为注意力集中困难、多动或冲动行为。这些特质也可能带来创造力和快速思维的优势。",
+    adhdDescription:
+      "常与自闭症共存，表现为注意力集中困难、多动或冲动行为。这些特质也可能带来创造力和快速思维的优势。",
     bipolarTitle: "双相情感障碍 (BD)",
-    bipolarDescription: "情绪波动的神经条件，可能与自闭症伴发。理解和支持情绪调节是重要的。",
+    bipolarDescription:
+      "情绪波动的神经条件，可能与自闭症伴发。理解和支持情绪调节是重要的。",
     avoidantTitle: "回避型依恋",
-    avoidantDescription: "一种依恋模式，可能影响社交关系的建立。通过理解和支持，可以建立更健康的人际关系。",
-    
+    avoidantDescription:
+      "一种依恋模式，可能影响社交关系的建立。通过理解和支持，可以建立更健康的人际关系。",
+
     // Education Section
     educationImportance: "接受教育的重要性",
-    educationImportanceDesc: "优质的特殊教育不仅帮助神经多样性个体发展技能和独立性，更重要的是让他们感受到被理解和接纳。每个人都有学习和成长的权利，不应因神经差异而被剥夺教育机会。",
+    educationImportanceDesc:
+      "优质的特殊教育不仅帮助神经多样性个体发展技能和独立性，更重要的是让他们感受到被理解和接纳。每个人都有学习和成长的权利，不应因神经差异而被剥夺教育机会。",
     personalizedTeaching: "个性化教学",
     skillDevelopment: "技能发展",
     socialTraining: "社交训练",
     emotionalRegulation: "情绪调节",
     independentLiving: "独立生活",
-    
+
     // Help Guide
     helpGuideTitle: "自救指南",
     helpGuideSubtitle: "为神经分化个体导航生活的实用见解和策略。",
     quickTips: "快速提示",
     selfCareFirst: "首先照顾自己",
     selfCareFirstTip: "记住，照顾自己并不自私——这是帮助他人的必要条件。",
-    understandBrain: "了解你的大脑", 
+    understandBrain: "了解你的大脑",
     understandBrainTip: "了解你独特的神经连接，以便更好地为你的需求发声。",
     findCommunity: "找到你的社区",
     findCommunityTip: "与那些理解你经历并能提供相互支持的人建立联系。",
@@ -70,7 +78,7 @@ export const translations = {
     wantToContribute: "想要贡献文章？",
     wantToContributeDesc: "分享您的经验和见解，帮助社区中的其他人。",
     submitArticle: "提交文章",
-    
+
     // Categories
     allPosts: "所有文章",
     copingStrategies: "应对策略",
@@ -79,7 +87,7 @@ export const translations = {
     mentalHealth: "心理健康",
     careerEducation: "职业与教育",
     familyRelationships: "家庭与关系",
-    
+
     // Authors
     drSarahChen: "陈莎拉博士",
     alexThompson: "亚历克斯·汤普森",
@@ -87,7 +95,7 @@ export const translations = {
     drMariaRodriguez: "玛丽亚·罗德里格斯博士",
     employmentSupportTeam: "就业支持团队",
     familyCounselorLisa: "家庭咨询师丽莎·王",
-    
+
     // Read Times
     eightMinRead: "8分钟阅读",
     twelveMinRead: "12分钟阅读",
@@ -95,7 +103,7 @@ export const translations = {
     tenMinRead: "10分钟阅读",
     fifteenMinRead: "15分钟阅读",
     nineMinRead: "9分钟阅读",
-    
+
     // Tags
     sensoryProcessing: "感觉处理",
     socialSkills: "社交技能",
@@ -108,44 +116,49 @@ export const translations = {
     accommodations: "适应",
     family: "家庭",
     support: "支持",
-    
+
     // Blog Posts
     sensoryProcessingTitle: "理解自闭症中的感觉处理",
     sensoryProcessingExcerpt: "学习管理感觉超载和创造感觉友好环境的实用策略。",
-    socialSkillsTitle: "建立社交技能：循序渐进指南", 
+    socialSkillsTitle: "建立社交技能：循序渐进指南",
     socialSkillsExcerpt: "为神经分化个体发展社交联系和沟通技能的实用方法。",
     dailyStructureTitle: "在日常生活中创造结构",
-    dailyStructureExcerpt: "例行程序和视觉时间表如何为自闭症个体提供舒适感和可预测性。",
+    dailyStructureExcerpt:
+      "例行程序和视觉时间表如何为自闭症个体提供舒适感和可预测性。",
     emotionalRegulationTitle: "情绪调节技巧",
-    emotionalRegulationExcerpt: "基于证据的策略，用于管理自闭症谱系个体的情绪和减少焦虑。",
+    emotionalRegulationExcerpt:
+      "基于证据的策略，用于管理自闭症谱系个体的情绪和减少焦虑。",
     workplaceAccommodationsTitle: "工作场所适应指南",
-    workplaceAccommodationsExcerpt: "如何为神经分化员工申请和实施工作场所适应。",
+    workplaceAccommodationsExcerpt:
+      "如何为神经分化员工申请和实施工作场所适应。",
     familySupportTitle: "家庭支持策略",
     familySupportExcerpt: "在受自闭症影响的家庭中建立理解和支持。",
-    
+
     // Community Platforms
     parentForum: "家长交流论坛",
-    parentForumDesc: "专门为自闭症儿童家长建立的交流平台，分享育儿经验和教育资源",
+    parentForumDesc:
+      "专门为自闭症儿童家长建立的交流平台，分享育儿经验和教育资源",
     wenzhouQQGroup: "温州家长QQ群",
     wenzhouQQGroupDesc: "本地家长实时交流群，便于分享本地资源和组织线下活动",
     redditCommunity: "Reddit - 自闭症社区",
     redditCommunityDesc: "国际自闭症社区，可以了解全球的经验和研究进展",
     neurodiversitySupport: "神经多样性支持群",
-    neurodiversitySupportDesc: "包容各种神经多样性群体的支持社区，提供理解和接纳的环境",
-    
+    neurodiversitySupportDesc:
+      "包容各种神经多样性群体的支持社区，提供理解和接纳的环境",
+
     // Platform Types
     forum: "论坛",
-    qqGroup: "QQ群", 
+    qqGroup: "QQ群",
     reddit: "Reddit",
     wechatGroup: "微信群",
-    
+
     // Activity Levels
     veryActive: "很活跃",
     active: "活跃",
-    
+
     // Features
     experienceSharing: "经验分享",
-    expertQA: "专家答疑", 
+    expertQA: "专家答疑",
     resourceRecommendations: "资源推荐",
     emotionalSupport: "情感支持",
     realtimeChat: "实时聊天",
@@ -160,15 +173,17 @@ export const translations = {
     psychologicalSupport: "心理支持",
     resourceSharing: "资源共享",
     eventOrganization: "活动组织",
-    
+
     // Footer
     neuroCare: "神经多样性关爱",
-    footerDescription: "致力于消除自闭症污名化，为神经多样性群体创造更加包容和理解的社会环境。每个人都值得被理解和接纳。",
+    footerDescription:
+      "致力于消除自闭症污名化，为神经多样性群体创造更加包容和理解的社会环境。每个人都值得被理解和接纳。",
     quickNav: "快速导航",
     contactUs: "联系我们",
     copyright: "神经多样性关爱平台. 保留所有权利.",
-    platformSupport: "本平台由温州肯恩大学支持，致力于推进神经多样性教育事业发展。",
-    
+    platformSupport:
+      "本平台由温州肯恩大学支持，致力于推进神经多样性教育事业发展。",
+
     // Schools Page
     schoolsTitle: "特殊教育学校",
     schoolsSubtitle: "为您汇集全球优质的特殊教育资源，助力每个孩子的成长之路",
@@ -189,29 +204,34 @@ export const translations = {
     needHelp: "需要更多帮助？",
     needHelpDesc: "找不到合适的资源？联系我们获得个性化帮助。",
     contactUs: "联系我们",
-    
+
     // Diagnosis Page
     diagnosisTitle: "自我诊断规范化指南",
     diagnosisSubtitle: "科学的诊断方法，减少误诊风险，为理解自己提供可靠参考",
     importantReminder: "重要提醒：",
-    reminderText: "任何自我评估都不能替代专业医生的诊断。如果您有相关担忧，请寻求专业的心理健康服务或神经发育专家的帮助。",
+    reminderText:
+      "任何自我评估都不能替代专业医生的诊断。如果您有相关担忧，请寻求专业的心理健康服务或神经发育专家的帮助。",
     assessmentTools: "常见评估工具",
     reliability: "可靠性",
     professionalDiagnosis: "专业诊断",
     selfScreening: "自我筛查",
     applicableAge: "适用年龄",
     earlySignals: "早期识别信号",
-    earlySignalsDesc: "以下特征可能提示存在自闭症谱系特质，但需要注意的是，每个人的表现都是独特的：",
+    earlySignalsDesc:
+      "以下特征可能提示存在自闭症谱系特质，但需要注意的是，每个人的表现都是独特的：",
     theoryReference: "心理理论参考",
-    theoryReferenceDesc: "了解心理理论在自闭症诊断中的重要作用，以及相关的科学研究进展。",
+    theoryReferenceDesc:
+      "了解心理理论在自闭症诊断中的重要作用，以及相关的科学研究进展。",
     viewReference: "查看参考资料",
     professionalResources: "专业诊断资源",
-    professionalResourcesDesc: "寻找您所在地区的专业诊断机构和有资质的医疗专家。",
+    professionalResourcesDesc:
+      "寻找您所在地区的专业诊断机构和有资质的医疗专家。",
     findExperts: "查找专家",
-    
+
     // Community Page
     communityTitle: "交流平台与社区",
-    communitySubtitle: "连接全球的家长和支持者，在理解与包容的社区中分享经验，共同成长",
+    communitySubtitle:
+      "连接全球的家长和支持者，在理解与包容的社区中分享经验，共同成长",
     members: "成员",
     platformFeatures: "平台特色",
     visitCommunity: "访问社区",
@@ -226,8 +246,9 @@ export const translations = {
     professionalAdvice: "专业建议",
     professionalAdviceDesc: "记住社群交流不能替代专业医疗建议",
     createNewCommunity: "建立新的社区",
-    createNewCommunityDesc: "如果您想建立新的交流群体或者有其他想法，欢迎与我们联系。",
-    
+    createNewCommunityDesc:
+      "如果您想建立新的交流群体或者有其他想法，欢迎与我们联系。",
+
     // Gaps Page
     gapsTitle: "现有需求与短板分析",
     gapsSubtitle: "深入分析当前特殊教育领域面临的挑战，为改进和发展指明方向",
@@ -239,12 +260,14 @@ export const translations = {
     existingProblems: "存在问题",
     improvementSolutions: "改进方案",
     actionInitiative: "行动倡议",
-    actionInitiativeDesc: "我们呼吁社会各界共同关注特殊教育发展，为神经多样性群体创造更好的教育环境。",
+    actionInitiativeDesc:
+      "我们呼吁社会各界共同关注特殊教育发展，为神经多样性群体创造更好的教育环境。",
     participateAction: "参与行动",
     technicalSupport: "技术支持",
-    technicalSupportDesc: "我们正在开发创新的教育技术产品，为特殊教育提供更多可能性。",
+    technicalSupportDesc:
+      "我们正在开发创新的教育技术产品，为特殊教育提供更多可能性。",
     learnProducts: "了解产品",
-    
+
     // Gaps Problems and Solutions
     teacherShortage: "特教教师数量不足，难以满足日益增长的需求",
     unevenTeacherQuality: "教师专业水平参差不齐，缺乏系统性培训",
@@ -254,7 +277,7 @@ export const translations = {
     provideProfessionalTraining: "提供定期专业培训和认证",
     improveSalaryProspects: "改善薪酬待遇和职业前景",
     establishMentorSystem: "建立导师制度和经验分享平台",
-    
+
     lackTargetedTools: "缺乏针对性的教学辅助工具",
     poorPracticality: "现有技术产品实用性差",
     insufficientPersonalization: "个性化教学工具开发不足",
@@ -263,7 +286,7 @@ export const translations = {
     designPersonalizedApps: "设计个性化学习应用",
     establishManagementPlatform: "建立综合管理平台",
     promoteVRTraining: "推广虚拟现实训练技术",
-    
+
     sensoryIssuesIgnored: "感官敏感性问题得不到充分考虑",
     limitedSocialTraining: "社交技能训练资源有限",
     imperfectEmotionalSupport: "情绪调节支持体系不完善",
@@ -272,10 +295,11 @@ export const translations = {
     developSocialTrainingPrograms: "开发社交技能训练程序",
     establishEmotionalSupportNetwork: "建立情绪支持网络",
     provideFamilyGuidance: "提供家庭指导和咨询服务",
-    
+
     // Products Page
     productsTitle: "教育游戏与产品",
-    productsSubtitle: "专为神经多样性群体设计的教育游戏和辅助工具，让学习变得更有趣、更有效",
+    productsSubtitle:
+      "专为神经多样性群体设计的教育游戏和辅助工具，让学习变得更有趣、更有效",
     habitTrackingGames: "习惯记录游戏",
     habitTrackingDesc: "帮助建立和维持日常习惯的游戏化应用",
     socialSkillsGames: "社交技能游戏",
@@ -293,12 +317,13 @@ export const translations = {
     moreDetails: "了解详情",
     notifyWhenReady: "预约通知",
     developerPartnership: "开发者合作计划",
-    developerPartnershipDesc: "我们欢迎更多开发者加入，共同创造适合神经多样性群体的教育产品。无论您是独立开发者、教育工作者还是技术团队，都可以与我们合作。",
+    developerPartnershipDesc:
+      "我们欢迎更多开发者加入，共同创造适合神经多样性群体的教育产品。无论您是独立开发者、教育工作者还是技术团队，都可以与我们合作。",
     becomePartner: "成为开发伙伴",
     submitIdea: "提交产品创意",
     needCustomProducts: "需要定制化产品？",
     needCustomProductsDesc: "我们可以根据特定需求开发定制化的教育游戏和工具",
-    
+
     // Game Names and Descriptions
     dailyTaskHelper: "每日任务小助手",
     dailyTaskHelperDesc: "通过游戏化的方式帮助完成日常任务和建立习惯",
@@ -320,85 +345,100 @@ export const translations = {
     emotionManagerDesc: "学习识别情绪并找到合适的应对方法",
     meditationGarden: "冥想花园",
     meditationGardenDesc: "通过虚拟园艺活动练习正念和放松技巧",
-    
+
     // Theme and Language
     language: "中",
     theme: "🌙",
     lightMode: "🌙",
-    darkMode: "☀️"
+    darkMode: "☀️",
   },
   en: {
-    // Navigation  
+    // Navigation
     home: "Home",
     schools: "Schools",
-    gaps: "Gaps", 
+    gaps: "Gaps",
     diagnosis: "Self-Assessment",
     help: "Self-Help",
     products: "Products",
     community: "Community",
-    
+
     // Header
+    teamName: "Autism Infinity",
     embraceAutism: "Embrace Autism",
     embraceNeurodiversity: "Embrace Neurodiversity",
-    
+
     // Hero Section
-    heroDescription: "Neurodiversity should be embraced, not stigmatized. Let's create a more understanding society together.",
+    heroDescription:
+      "Neurodiversity should be embraced, not stigmatized. Let's create a more understanding society together.",
     findSchools: "Find Special Education Schools",
-    selfAssessment: "Self-Assessment", 
+    selfAssessment: "Self-Assessment",
     inclusion: "Inclusion",
     inclusionDesc: "Understanding the value of neurodiversity",
     education: "Education",
-    educationDesc: "Providing quality special education resources", 
+    educationDesc: "Providing quality special education resources",
     support: "Support",
     supportDesc: "Building family mutual aid platforms",
-    
+
     // Neurodiversity Section
     neuroEducation: "Neurodiversity Education",
-    understandSpectrum: "Understanding the Neurodiversity Spectrum", 
-    neuroDescription: "Neurodiversity is not a defect, but a natural variation of the human brain. Understanding these differences helps us create more inclusive social environments.",
-    
+    understandSpectrum: "Understanding the Neurodiversity Spectrum",
+    neuroDescription:
+      "Neurodiversity is not a defect, but a natural variation of the human brain. Understanding these differences helps us create more inclusive social environments.",
+
     // Conditions
     asdTitle: "Autism Spectrum Disorder (ASD)",
-    asdDescription: "A neurodevelopmental difference that affects social communication and behavioral patterns. Each autistic individual is unique with different strengths and challenges.",
+    asdDescription:
+      "A neurodevelopmental difference that affects social communication and behavioral patterns. Each autistic individual is unique with different strengths and challenges.",
     adhdTitle: "Attention Deficit Hyperactivity Disorder (ADHD)",
-    adhdDescription: "Often co-occurs with autism, characterized by difficulty concentrating, hyperactivity, or impulsive behavior. These traits can also bring advantages in creativity and rapid thinking.",
+    adhdDescription:
+      "Often co-occurs with autism, characterized by difficulty concentrating, hyperactivity, or impulsive behavior. These traits can also bring advantages in creativity and rapid thinking.",
     bipolarTitle: "Bipolar Disorder (BD)",
-    bipolarDescription: "A neurological condition with mood fluctuations that may co-occur with autism. Understanding and supporting emotional regulation is important.",
+    bipolarDescription:
+      "A neurological condition with mood fluctuations that may co-occur with autism. Understanding and supporting emotional regulation is important.",
     avoidantTitle: "Avoidant Attachment",
-    avoidantDescription: "An attachment pattern that may affect the establishment of social relationships. Through understanding and support, healthier interpersonal relationships can be built.",
-    
+    avoidantDescription:
+      "An attachment pattern that may affect the establishment of social relationships. Through understanding and support, healthier interpersonal relationships can be built.",
+
     // Education Section
     educationImportance: "The Importance of Education",
-    educationImportanceDesc: "Quality special education not only helps neurodiverse individuals develop skills and independence, but more importantly, makes them feel understood and accepted. Everyone has the right to learn and grow, and should not be deprived of educational opportunities due to neurological differences.",
+    educationImportanceDesc:
+      "Quality special education not only helps neurodiverse individuals develop skills and independence, but more importantly, makes them feel understood and accepted. Everyone has the right to learn and grow, and should not be deprived of educational opportunities due to neurological differences.",
     personalizedTeaching: "Personalized Teaching",
     skillDevelopment: "Skill Development",
     socialTraining: "Social Training",
     emotionalRegulation: "Emotional Regulation",
     independentLiving: "Independent Living",
-    
+
     // Help Guide
     helpGuideTitle: "Self-Help Guide",
-    helpGuideSubtitle: "Practical insights and strategies for navigating life as a neurodivergent individual.",
+    helpGuideSubtitle:
+      "Practical insights and strategies for navigating life as a neurodivergent individual.",
     quickTips: "Quick Tips",
     selfCareFirst: "Self-Care First",
-    selfCareFirstTip: "Remember that taking care of yourself is not selfish—it's necessary for helping others.",
+    selfCareFirstTip:
+      "Remember that taking care of yourself is not selfish—it's necessary for helping others.",
     understandBrain: "Understand Your Brain",
-    understandBrainTip: "Learn about your unique neurological wiring to better advocate for your needs.",
-    findCommunity: "Find Your Community", 
-    findCommunityTip: "Connect with others who understand your experiences and can provide mutual support.",
+    understandBrainTip:
+      "Learn about your unique neurological wiring to better advocate for your needs.",
+    findCommunity: "Find Your Community",
+    findCommunityTip:
+      "Connect with others who understand your experiences and can provide mutual support.",
     advocateYourself: "Advocate for Yourself",
-    advocateYourselfTip: "Learn to communicate your needs clearly and don't hesitate to ask for accommodations.",
+    advocateYourselfTip:
+      "Learn to communicate your needs clearly and don't hesitate to ask for accommodations.",
     browseByCategory: "Browse by Category",
     latestArticles: "Latest Articles",
     readMore: "Read More",
     discuss: "Discuss",
     stayUpdated: "Stay Updated",
-    stayUpdatedDesc: "Subscribe to our newsletter for the latest self-help articles and insights.",
+    stayUpdatedDesc:
+      "Subscribe to our newsletter for the latest self-help articles and insights.",
     subscribe: "Subscribe",
     wantToContribute: "Want to Contribute?",
-    wantToContributeDesc: "Share your experiences and insights to help others in the community.",
+    wantToContributeDesc:
+      "Share your experiences and insights to help others in the community.",
     submitArticle: "Submit Article",
-    
+
     // Categories
     allPosts: "All Posts",
     copingStrategies: "Coping Strategies",
@@ -407,7 +447,7 @@ export const translations = {
     mentalHealth: "Mental Health",
     careerEducation: "Career & Education",
     familyRelationships: "Family & Relationships",
-    
+
     // Authors
     drSarahChen: "Dr. Sarah Chen",
     alexThompson: "Alex Thompson",
@@ -415,7 +455,7 @@ export const translations = {
     drMariaRodriguez: "Dr. Maria Rodriguez",
     employmentSupportTeam: "Employment Support Team",
     familyCounselorLisa: "Family Counselor Lisa Wang",
-    
+
     // Read Times
     eightMinRead: "8 min read",
     twelveMinRead: "12 min read",
@@ -423,7 +463,7 @@ export const translations = {
     tenMinRead: "10 min read",
     fifteenMinRead: "15 min read",
     nineMinRead: "9 min read",
-    
+
     // Tags
     sensoryProcessing: "Sensory Processing",
     socialSkills: "Social Skills",
@@ -436,45 +476,55 @@ export const translations = {
     accommodations: "Accommodations",
     family: "Family",
     support: "Support",
-    
+
     // Blog Posts
     sensoryProcessingTitle: "Understanding Sensory Processing in Autism",
-    sensoryProcessingExcerpt: "Learn practical strategies for managing sensory overload and creating sensory-friendly environments.",
+    sensoryProcessingExcerpt:
+      "Learn practical strategies for managing sensory overload and creating sensory-friendly environments.",
     socialSkillsTitle: "Building Social Skills: A Step-by-Step Guide",
-    socialSkillsExcerpt: "Practical approaches to developing social connections and communication skills for neurodivergent individuals.",
+    socialSkillsExcerpt:
+      "Practical approaches to developing social connections and communication skills for neurodivergent individuals.",
     dailyStructureTitle: "Creating Structure in Daily Life",
-    dailyStructureExcerpt: "How routines and visual schedules can provide comfort and predictability for autistic individuals.",
+    dailyStructureExcerpt:
+      "How routines and visual schedules can provide comfort and predictability for autistic individuals.",
     emotionalRegulationTitle: "Emotional Regulation Techniques",
-    emotionalRegulationExcerpt: "Evidence-based strategies for managing emotions and reducing anxiety in autism spectrum individuals.",
+    emotionalRegulationExcerpt:
+      "Evidence-based strategies for managing emotions and reducing anxiety in autism spectrum individuals.",
     workplaceAccommodationsTitle: "Workplace Accommodations Guide",
-    workplaceAccommodationsExcerpt: "How to request and implement workplace accommodations for neurodivergent employees.",
+    workplaceAccommodationsExcerpt:
+      "How to request and implement workplace accommodations for neurodivergent employees.",
     familySupportTitle: "Family Support Strategies",
-    familySupportExcerpt: "Building understanding and support within families affected by autism.",
-    
+    familySupportExcerpt:
+      "Building understanding and support within families affected by autism.",
+
     // Community Platforms
     parentForum: "Parent Discussion Forum",
-    parentForumDesc: "A dedicated platform for parents of autistic children to share parenting experiences and educational resources",
+    parentForumDesc:
+      "A dedicated platform for parents of autistic children to share parenting experiences and educational resources",
     wenzhouQQGroup: "Wenzhou Parents QQ Group",
-    wenzhouQQGroupDesc: "Local parent real-time chat group for sharing local resources and organizing offline activities",
+    wenzhouQQGroupDesc:
+      "Local parent real-time chat group for sharing local resources and organizing offline activities",
     redditCommunity: "Reddit - Autism Community",
-    redditCommunityDesc: "International autism community to learn about global experiences and research progress",
+    redditCommunityDesc:
+      "International autism community to learn about global experiences and research progress",
     neurodiversitySupport: "Neurodiversity Support Group",
-    neurodiversitySupportDesc: "An inclusive support community for various neurodiverse groups, providing understanding and acceptance",
-    
+    neurodiversitySupportDesc:
+      "An inclusive support community for various neurodiverse groups, providing understanding and acceptance",
+
     // Platform Types
     forum: "Forum",
     qqGroup: "QQ Group",
-    reddit: "Reddit", 
+    reddit: "Reddit",
     wechatGroup: "WeChat Group",
-    
+
     // Activity Levels
     veryActive: "Very Active",
     active: "Active",
-    
+
     // Features
     experienceSharing: "Experience Sharing",
     expertQA: "Expert Q&A",
-    resourceRecommendations: "Resource Recommendations", 
+    resourceRecommendations: "Resource Recommendations",
     emotionalSupport: "Emotional Support",
     realtimeChat: "Real-time Chat",
     localResources: "Local Resources",
@@ -488,21 +538,24 @@ export const translations = {
     psychologicalSupport: "Psychological Support",
     resourceSharing: "Resource Sharing",
     eventOrganization: "Event Organization",
-    
+
     // Footer
     neuroCare: "Neurodiversity Care",
-    footerDescription: "Dedicated to eliminating autism stigma and creating a more inclusive and understanding social environment for neurodiverse groups. Everyone deserves to be understood and accepted.",
+    footerDescription:
+      "Dedicated to eliminating autism stigma and creating a more inclusive and understanding social environment for neurodiverse groups. Everyone deserves to be understood and accepted.",
     quickNav: "Quick Navigation",
     contactUs: "Contact Us",
     copyright: "Neurodiversity Care Platform. All rights reserved.",
-    platformSupport: "This platform is supported by Wenzhou-Kean University, dedicated to advancing neurodiversity education.",
-    
+    platformSupport:
+      "This platform is supported by Wenzhou-Kean University, dedicated to advancing neurodiversity education.",
+
     // Schools Page
     schoolsTitle: "Special Education Schools",
-    schoolsSubtitle: "Find quality special education resources worldwide to support every child's growth journey.",
+    schoolsSubtitle:
+      "Find quality special education resources worldwide to support every child's growth journey.",
     searchPlaceholder: "Search schools, services...",
     selectRegion: "Select Region",
-    selectType: "Select Type", 
+    selectType: "Select Type",
     allRegions: "All Regions",
     allTypes: "All Types",
     foundSchools: "Found",
@@ -515,50 +568,63 @@ export const translations = {
     moreInfo: "More Info",
     noSchoolsFound: "No schools found matching your criteria.",
     needHelp: "Need Help?",
-    needHelpDesc: "Can't find what you're looking for? Contact us for personalized assistance.",
+    needHelpDesc:
+      "Can't find what you're looking for? Contact us for personalized assistance.",
     contactUs: "Contact Us",
-    
+
     // Diagnosis Page
     diagnosisTitle: "Self-Assessment Guidelines",
-    diagnosisSubtitle: "Scientific diagnostic methods to reduce misdiagnosis risk and provide reliable self-understanding reference",
+    diagnosisSubtitle:
+      "Scientific diagnostic methods to reduce misdiagnosis risk and provide reliable self-understanding reference",
     importantReminder: "Important Reminder:",
-    reminderText: "Any self-assessment cannot replace professional medical diagnosis. If you have concerns, please seek professional mental health services or neurodevelopmental specialists.",
+    reminderText:
+      "Any self-assessment cannot replace professional medical diagnosis. If you have concerns, please seek professional mental health services or neurodevelopmental specialists.",
     assessmentTools: "Common Assessment Tools",
     reliability: "Reliability",
     professionalDiagnosis: "Professional Diagnosis",
     selfScreening: "Self-Screening",
     applicableAge: "Applicable Age",
     earlySignals: "Early Recognition Signals",
-    earlySignalsDesc: "The following characteristics may indicate autism spectrum traits, but note that each person's presentation is unique:",
+    earlySignalsDesc:
+      "The following characteristics may indicate autism spectrum traits, but note that each person's presentation is unique:",
     theoryReference: "Theory of Mind Reference",
-    theoryReferenceDesc: "Understand the important role of theory of mind in autism diagnosis and related scientific research progress.",
+    theoryReferenceDesc:
+      "Understand the important role of theory of mind in autism diagnosis and related scientific research progress.",
     viewReference: "View References",
     professionalResources: "Professional Diagnostic Resources",
-    professionalResourcesDesc: "Find professional diagnostic institutions and qualified medical experts in your area.",
+    professionalResourcesDesc:
+      "Find professional diagnostic institutions and qualified medical experts in your area.",
     findExperts: "Find Experts",
-    
+
     // Community Page
     communityTitle: "Communication Platforms & Communities",
-    communitySubtitle: "Connect with parents and supporters worldwide, share experiences and grow together in understanding and inclusive communities",
+    communitySubtitle:
+      "Connect with parents and supporters worldwide, share experiences and grow together in understanding and inclusive communities",
     members: "Members",
     platformFeatures: "Platform Features",
     visitCommunity: "Visit Community",
     joinDiscussion: "Join Discussion",
     communityGuidelines: "Community Guidelines",
     respectDifferences: "Respect Differences",
-    respectDifferencesDesc: "Everyone's experiences and needs are different, please maintain an open and understanding attitude",
+    respectDifferencesDesc:
+      "Everyone's experiences and needs are different, please maintain an open and understanding attitude",
     protectPrivacy: "Protect Privacy",
-    protectPrivacyDesc: "Be mindful of protecting personal and family privacy when sharing experiences",
+    protectPrivacyDesc:
+      "Be mindful of protecting personal and family privacy when sharing experiences",
     constructiveComm: "Constructive Communication",
-    constructiveCommDesc: "Provide valuable information and advice, avoid negative or aggressive comments",
+    constructiveCommDesc:
+      "Provide valuable information and advice, avoid negative or aggressive comments",
     professionalAdvice: "Professional Advice",
-    professionalAdviceDesc: "Remember that community discussions cannot replace professional medical advice",
+    professionalAdviceDesc:
+      "Remember that community discussions cannot replace professional medical advice",
     createNewCommunity: "Create New Community",
-    createNewCommunityDesc: "If you want to establish new discussion groups or have other ideas, please contact us.",
-    
+    createNewCommunityDesc:
+      "If you want to establish new discussion groups or have other ideas, please contact us.",
+
     // Gaps Page
     gapsTitle: "Current Needs & Gaps Analysis",
-    gapsSubtitle: "In-depth analysis of challenges facing the special education field to guide improvement and development",
+    gapsSubtitle:
+      "In-depth analysis of challenges facing the special education field to guide improvement and development",
     educationTalentShortage: "Education Talent Shortage",
     technologyLagging: "Lagging Technology",
     specialNeedsSupport: "Insufficient Special Needs Support",
@@ -567,53 +633,71 @@ export const translations = {
     existingProblems: "Existing Problems",
     improvementSolutions: "Improvement Solutions",
     actionInitiative: "Action Initiative",
-    actionInitiativeDesc: "We call on all sectors of society to pay attention to special education development and create better educational environments for neurodiverse groups.",
+    actionInitiativeDesc:
+      "We call on all sectors of society to pay attention to special education development and create better educational environments for neurodiverse groups.",
     participateAction: "Participate in Action",
     technicalSupport: "Technical Support",
-    technicalSupportDesc: "We are developing innovative educational technology products to provide more possibilities for special education.",
+    technicalSupportDesc:
+      "We are developing innovative educational technology products to provide more possibilities for special education.",
     learnProducts: "Learn About Products",
-    
+
     // Gaps Problems and Solutions
-    teacherShortage: "Insufficient number of special education teachers to meet growing demand",
-    unevenTeacherQuality: "Uneven teacher professional levels, lack of systematic training",
-    highTurnoverRate: "High teacher turnover rate, unclear career development paths",
-    limitedUnderstanding: "Limited understanding of autism and other neurodiversity",
-    strengthenTalentTraining: "Strengthen special education professional talent development",
-    provideProfessionalTraining: "Provide regular professional training and certification",
+    teacherShortage:
+      "Insufficient number of special education teachers to meet growing demand",
+    unevenTeacherQuality:
+      "Uneven teacher professional levels, lack of systematic training",
+    highTurnoverRate:
+      "High teacher turnover rate, unclear career development paths",
+    limitedUnderstanding:
+      "Limited understanding of autism and other neurodiversity",
+    strengthenTalentTraining:
+      "Strengthen special education professional talent development",
+    provideProfessionalTraining:
+      "Provide regular professional training and certification",
     improveSalaryProspects: "Improve salary and career prospects",
-    establishMentorSystem: "Establish mentorship systems and experience sharing platforms",
-    
+    establishMentorSystem:
+      "Establish mentorship systems and experience sharing platforms",
+
     lackTargetedTools: "Lack of targeted teaching assistance tools",
     poorPracticality: "Poor practicality of existing technology products",
-    insufficientPersonalization: "Insufficient development of personalized teaching tools",
-    limitedCommunicationPlatform: "Limited functionality of home-school communication platforms",
+    insufficientPersonalization:
+      "Insufficient development of personalized teaching tools",
+    limitedCommunicationPlatform:
+      "Limited functionality of home-school communication platforms",
     developAITools: "Develop AI-assisted teaching tools",
     designPersonalizedApps: "Design personalized learning applications",
     establishManagementPlatform: "Establish comprehensive management platforms",
     promoteVRTraining: "Promote virtual reality training technology",
-    
-    sensoryIssuesIgnored: "Sensory sensitivity issues not adequately considered",
+
+    sensoryIssuesIgnored:
+      "Sensory sensitivity issues not adequately considered",
     limitedSocialTraining: "Limited social skills training resources",
     imperfectEmotionalSupport: "Imperfect emotional regulation support systems",
     lackFamilySupport: "Lack of family support services",
-    createSensoryFriendlyEnvironment: "Create sensory-friendly learning environments",
+    createSensoryFriendlyEnvironment:
+      "Create sensory-friendly learning environments",
     developSocialTrainingPrograms: "Develop social skills training programs",
     establishEmotionalSupportNetwork: "Establish emotional support networks",
     provideFamilyGuidance: "Provide family guidance and counseling services",
-    
+
     // Products Page
     productsTitle: "Educational Games & Products",
-    productsSubtitle: "Educational games and assistive tools designed specifically for neurodiverse groups, making learning more fun and effective",
+    productsSubtitle:
+      "Educational games and assistive tools designed specifically for neurodiverse groups, making learning more fun and effective",
     habitTrackingGames: "Habit Tracking Games",
-    habitTrackingDesc: "Gamified applications to help establish and maintain daily habits",
+    habitTrackingDesc:
+      "Gamified applications to help establish and maintain daily habits",
     socialSkillsGames: "Social Skills Games",
-    socialSkillsGamesDesc: "Practice social skills in a safe virtual environment",
+    socialSkillsGamesDesc:
+      "Practice social skills in a safe virtual environment",
     educationalGames: "Educational Assistance Games",
-    educationalGamesDesc: "Interactive learning tools supporting special education",
+    educationalGamesDesc:
+      "Interactive learning tools supporting special education",
     strategyGames: "Strategy Thinking Games",
     strategyGamesDesc: "Develop logical thinking and problem-solving abilities",
     emotionalRegulationGames: "Emotional Regulation Games",
-    emotionalRegulationGamesDesc: "Help identify, understand and manage emotions",
+    emotionalRegulationGamesDesc:
+      "Help identify, understand and manage emotions",
     inDevelopment: "In Development",
     comingSoon: "Coming Soon",
     released: "Released",
@@ -621,40 +705,51 @@ export const translations = {
     moreDetails: "More Details",
     notifyWhenReady: "Notify When Ready",
     developerPartnership: "Developer Partnership Program",
-    developerPartnershipDesc: "We welcome more developers to join us in creating educational products suitable for neurodiverse groups. Whether you are an independent developer, educator, or technical team, you can collaborate with us.",
+    developerPartnershipDesc:
+      "We welcome more developers to join us in creating educational products suitable for neurodiverse groups. Whether you are an independent developer, educator, or technical team, you can collaborate with us.",
     becomePartner: "Become a Partner",
     submitIdea: "Submit Product Ideas",
     needCustomProducts: "Need Custom Products?",
-    needCustomProductsDesc: "We can develop customized educational games and tools based on specific needs",
-    
+    needCustomProductsDesc:
+      "We can develop customized educational games and tools based on specific needs",
+
     // Game Names and Descriptions
     dailyTaskHelper: "Daily Task Helper",
-    dailyTaskHelperDesc: "Gamified approach to help complete daily tasks and build habits",
+    dailyTaskHelperDesc:
+      "Gamified approach to help complete daily tasks and build habits",
     habitAdventure: "Habit Building Adventure",
-    habitAdventureDesc: "Wrap habit formation into RPG adventure games for added fun",
+    habitAdventureDesc:
+      "Wrap habit formation into RPG adventure games for added fun",
     expressionMaster: "Expression Recognition Master",
-    expressionMasterDesc: "Improve social understanding by recognizing and learning various expressions",
+    expressionMasterDesc:
+      "Improve social understanding by recognizing and learning various expressions",
     conversationPractice: "Conversation Practice Room",
-    conversationPracticeDesc: "Simulate various social scenarios to practice conversation skills",
+    conversationPracticeDesc:
+      "Simulate various social scenarios to practice conversation skills",
     cognitiveTraining: "Cognitive Training Game Pack",
-    cognitiveTrainingDesc: "Includes attention, memory, logical thinking and other cognitive ability training",
+    cognitiveTrainingDesc:
+      "Includes attention, memory, logical thinking and other cognitive ability training",
     mathGarden: "Math Enlightenment Garden",
     mathGardenDesc: "Learn basic math concepts through games",
     logicChallenge: "Logic Reasoning Challenge",
-    logicChallengeDesc: "Improve reasoning ability through various logic puzzles",
+    logicChallengeDesc:
+      "Improve reasoning ability through various logic puzzles",
     strategyGames: "Strategy Board Games",
-    strategyGamesDesc: "Simplified strategy games to develop planning and prediction abilities",
+    strategyGamesDesc:
+      "Simplified strategy games to develop planning and prediction abilities",
     emotionManager: "Emotion Manager",
-    emotionManagerDesc: "Learn to recognize emotions and find appropriate coping methods",
+    emotionManagerDesc:
+      "Learn to recognize emotions and find appropriate coping methods",
     meditationGarden: "Meditation Garden",
-    meditationGardenDesc: "Practice mindfulness and relaxation techniques through virtual gardening activities",
-    
+    meditationGardenDesc:
+      "Practice mindfulness and relaxation techniques through virtual gardening activities",
+
     // Theme and Language
     language: "Eng",
-    theme: "🌙", 
+    theme: "🌙",
     lightMode: "🌙",
-    darkMode: "☀️"
-  }
+    darkMode: "☀️",
+  },
 };
 
 export type TranslationKey = keyof typeof translations.zh;
