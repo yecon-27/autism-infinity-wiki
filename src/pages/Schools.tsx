@@ -1,0 +1,334 @@
+import Header from "@/components/Header";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { MapPin, Phone, MessageCircle, Search, Globe, BookOpen } from "lucide-react";
+import { useState } from "react";
+
+const Schools = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedRegion, setSelectedRegion] = useState("all");
+  const [selectedType, setSelectedType] = useState("all");
+
+  const schools = [
+    {
+      name: "温州市特殊教育学校",
+      nameEn: "Wenzhou Special Education School",
+      address: "温州市鹿城区车站大道717号",
+      phone: "0577-88363863",
+      wechat: "wztsjy",
+      type: "综合特教",
+      typeEn: "Comprehensive Special Education",
+      region: "温州",
+      regionEn: "Wenzhou",
+      country: "中国",
+      services: ["听力康复", "智力康复", "自闭症康复", "职业教育"],
+      servicesEn: ["Hearing Rehabilitation", "Intellectual Rehabilitation", "Autism Rehabilitation", "Vocational Education"],
+    },
+    {
+      name: "温州市瓯海区特殊教育学校",
+      nameEn: "Wenzhou Ouhai Special Education School",
+      address: "温州市瓯海区梧田街道",
+      phone: "0577-86570123",
+      wechat: "ohtsjy",
+      type: "康复教育",
+      typeEn: "Rehabilitation Education",
+      region: "温州",
+      regionEn: "Wenzhou",
+      country: "中国",
+      services: ["早期干预", "感统训练", "言语治疗", "行为矫正"],
+      servicesEn: ["Early Intervention", "Sensory Integration", "Speech Therapy", "Behavior Modification"],
+    },
+    {
+      name: "北京市海淀区培智学校",
+      nameEn: "Beijing Haidian School for Intellectual Disabilities",
+      address: "北京市海淀区万寿路西街11号",
+      phone: "010-68165432",
+      wechat: "bjhdpz",
+      type: "智力康复",
+      typeEn: "Intellectual Rehabilitation",
+      region: "北京",
+      regionEn: "Beijing",
+      country: "中国",
+      services: ["认知训练", "生活技能", "社会适应", "职业预备"],
+      servicesEn: ["Cognitive Training", "Life Skills", "Social Adaptation", "Vocational Preparation"],
+    },
+    {
+      name: "上海市浦东新区特殊教育学校",
+      nameEn: "Shanghai Pudong Special Education School",
+      address: "上海市浦东新区华夏西路5288号",
+      phone: "021-58855678",
+      wechat: "shpdtsjy",
+      type: "综合特教",
+      typeEn: "Comprehensive Special Education",
+      region: "上海",
+      regionEn: "Shanghai", 
+      country: "中国",
+      services: ["多重障碍教育", "自闭症干预", "艺术治疗", "家庭支持"],
+      servicesEn: ["Multiple Disabilities Education", "Autism Intervention", "Art Therapy", "Family Support"],
+    },
+    {
+      name: "广州市越秀区启聪学校",
+      nameEn: "Guangzhou Yuexiu School for the Deaf",
+      address: "广州市越秀区建设大马路8号",
+      phone: "020-83336789",
+      wechat: "gzyxqc",
+      type: "听力康复",
+      typeEn: "Hearing Rehabilitation",
+      region: "广州",
+      regionEn: "Guangzhou",
+      country: "中国",
+      services: ["听力语言康复", "人工耳蜗康复", "手语教学", "融合教育"],
+      servicesEn: ["Auditory-Verbal Rehabilitation", "Cochlear Implant Rehabilitation", "Sign Language", "Inclusive Education"],
+    },
+    {
+      name: "Carmel Clay Schools - Autism Program",
+      nameEn: "Carmel Clay Schools - Autism Program", 
+      address: "520 E Main St, Carmel, IN 46032, USA",
+      phone: "+1-317-844-9961",
+      wechat: "N/A",
+      type: "自闭症专项",
+      typeEn: "Autism Specialized",
+      region: "印第安纳州",
+      regionEn: "Indiana",
+      country: "美国",
+      services: ["应用行为分析", "社交技能训练", "感觉统合", "过渡规划"],
+      servicesEn: ["Applied Behavior Analysis", "Social Skills Training", "Sensory Integration", "Transition Planning"],
+    },
+    {
+      name: "TEACCH Autism Program",
+      nameEn: "TEACCH Autism Program",
+      address: "100 Renee Lynne Ct, Carrboro, NC 27510, USA",
+      phone: "+1-919-966-2174",
+      wechat: "N/A",
+      type: "研究机构",
+      typeEn: "Research Institution",
+      region: "北卡罗来纳州",
+      regionEn: "North Carolina",
+      country: "美国",
+      services: ["结构化教学", "评估诊断", "家长培训", "专业培训"],
+      servicesEn: ["Structured Teaching", "Assessment & Diagnosis", "Parent Training", "Professional Training"],
+    }
+  ];
+
+  const getTypeColor = (type: string) => {
+    switch (type) {
+      case "综合特教":
+        return "bg-primary/10 text-primary border-primary/20";
+      case "康复教育":
+        return "bg-secondary/10 text-secondary-foreground border-secondary/20";
+      case "智力康复":
+        return "bg-warm/10 text-warm-foreground border-warm/20";
+      case "听力康复":
+        return "bg-accent/10 text-accent-foreground border-accent/20";
+      case "自闭症专项":
+        return "bg-primary/20 text-primary border-primary/30";
+      default:
+        return "bg-muted/10 text-muted-foreground border-muted/20";
+    }
+  };
+
+  const filteredSchools = schools.filter(school => {
+    const matchesSearch = searchTerm === "" || 
+      school.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      school.nameEn.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      school.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      school.services.some(service => service.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      school.servicesEn.some(service => service.toLowerCase().includes(searchTerm.toLowerCase()));
+    
+    const matchesRegion = selectedRegion === "all" || 
+      school.region === selectedRegion ||
+      school.country === selectedRegion;
+    
+    const matchesType = selectedType === "all" || school.type === selectedType;
+    
+    return matchesSearch && matchesRegion && matchesType;
+  });
+
+  const regions = ["all", "中国", "美国", "温州", "北京", "上海", "广州"];
+  const types = ["all", "综合特教", "康复教育", "智力康复", "听力康复", "自闭症专项", "研究机构"];
+
+  return (
+    <div className="min-h-screen bg-gradient-calm">
+      <Header />
+      
+      <main className="container mx-auto px-4 py-12">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="flex justify-center mb-4">
+              <div className="p-4 rounded-full bg-primary shadow-glow">
+                <BookOpen className="h-8 w-8 text-primary-foreground" />
+              </div>
+            </div>
+            <h1 className="text-4xl font-bold text-foreground mb-4">
+              Special Education Schools 特殊教育学校
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Find quality special education resources worldwide to support every child's growth journey.
+              <br />
+              为您汇集全球优质的特殊教育资源，助力每个孩子的成长之路
+            </p>
+          </div>
+
+          {/* Search and Filter Section */}
+          <div className="bg-card rounded-2xl p-6 shadow-soft mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                <Input
+                  placeholder="Search schools, services... 搜索学校、服务..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+              
+              <Select value={selectedRegion} onValueChange={setSelectedRegion}>
+                <SelectTrigger>
+                  <Globe className="h-4 w-4 mr-2" />
+                  <SelectValue placeholder="Select Region 选择地区" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Regions 所有地区</SelectItem>
+                  {regions.slice(1).map(region => (
+                    <SelectItem key={region} value={region}>{region}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              <Select value={selectedType} onValueChange={setSelectedType}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select Type 选择类型" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Types 所有类型</SelectItem>
+                  {types.slice(1).map(type => (
+                    <SelectItem key={type} value={type}>{type}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="text-sm text-muted-foreground mb-6">
+            找到 {filteredSchools.length} 所学校 | Found {filteredSchools.length} schools
+          </div>
+
+          {/* Schools Grid */}
+          <div className="grid gap-6">
+            {filteredSchools.map((school, index) => (
+              <Card key={index} className="shadow-soft hover:shadow-glow transition-all duration-300 border-0 bg-card/80 backdrop-blur">
+                <CardHeader>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <CardTitle className="text-2xl text-foreground mb-1">
+                        {school.name}
+                      </CardTitle>
+                      <p className="text-lg text-muted-foreground mb-2">{school.nameEn}</p>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge className={getTypeColor(school.type)}>
+                          {school.type} | {school.typeEn}
+                        </Badge>
+                        <Badge variant="outline" className="border-accent/30">
+                          {school.region}, {school.country}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+                </CardHeader>
+                
+                <CardContent className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="flex items-start space-x-3">
+                        <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                          <p className="font-medium text-foreground">Address 地址</p>
+                          <p className="text-muted-foreground">{school.address}</p>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-start space-x-3">
+                        <Phone className="h-5 w-5 text-secondary mt-1 flex-shrink-0" />
+                        <div>
+                          <p className="font-medium text-foreground">Contact 联系方式</p>
+                          <p className="text-muted-foreground">{school.phone}</p>
+                        </div>
+                      </div>
+                      
+                      {school.wechat !== "N/A" && (
+                        <div className="flex items-start space-x-3">
+                          <MessageCircle className="h-5 w-5 text-warm mt-1 flex-shrink-0" />
+                          <div>
+                            <p className="font-medium text-foreground">WeChat 微信公众号</p>
+                            <p className="text-muted-foreground">{school.wechat}</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    
+                    <div>
+                      <p className="font-medium text-foreground mb-3">Services 提供服务</p>
+                      <div className="space-y-2">
+                        {school.services.map((service, serviceIndex) => (
+                          <div key={serviceIndex} className="text-sm">
+                            <Badge
+                              variant="outline"
+                              className="border-primary/30 text-primary hover:bg-primary/10 mr-2 mb-1"
+                            >
+                              {service}
+                            </Badge>
+                            <span className="text-xs text-muted-foreground">
+                              {school.servicesEn[serviceIndex]}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t">
+                    <Button className="bg-gradient-primary shadow-soft hover:shadow-glow">
+                      Contact 联系咨询
+                    </Button>
+                    <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
+                      More Info 了解详情
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {filteredSchools.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground text-lg">
+                No schools found matching your criteria. 没有找到符合条件的学校。
+              </p>
+            </div>
+          )}
+
+          <div className="mt-12 bg-gradient-warm rounded-2xl p-8 shadow-soft">
+            <div className="text-center">
+              <h3 className="text-2xl font-bold text-foreground mb-4">
+                Need Help? 需要更多帮助？
+              </h3>
+              <p className="text-muted-foreground mb-6">
+                Can't find what you're looking for? Contact us for personalized assistance.
+                <br />
+                找不到合适的资源？联系我们获得个性化帮助。
+              </p>
+              <Button size="lg" className="bg-primary shadow-glow hover:shadow-xl">
+                Contact Us 联系我们
+              </Button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default Schools;

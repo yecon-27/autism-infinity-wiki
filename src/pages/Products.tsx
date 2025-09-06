@@ -240,7 +240,7 @@ const Products = () => {
                 <Button variant="secondary" size="lg" className="shadow-soft">
                   成为开发伙伴
                 </Button>
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">
+                <Button variant="outline" size="lg" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10">
                   提交产品创意
                 </Button>
               </div>

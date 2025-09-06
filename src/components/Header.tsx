@@ -8,13 +8,13 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navigation = [
-    { name: "首页", href: "/" },
-    { name: "温州特教学校", href: "/wenzhou-schools" },
-    { name: "全国特教信息", href: "/national-schools" },
-    { name: "需求与短板", href: "/gaps" },
-    { name: "自我诊断", href: "/diagnosis" },
-    { name: "产品与游戏", href: "/products" },
-    { name: "交流平台", href: "/community" },
+    { name: "首页", href: "/", nameEn: "Home" },
+    { name: "特教信息", href: "/schools", nameEn: "Schools" },
+    { name: "需求与短板", href: "/gaps", nameEn: "Gaps" },
+    { name: "自我诊断", href: "/diagnosis", nameEn: "Self-Assessment" },
+    { name: "自救指南", href: "/help", nameEn: "Self-Help" },
+    { name: "产品与游戏", href: "/products", nameEn: "Products" },
+    { name: "交流平台", href: "/community", nameEn: "Community" },
   ];
 
   const isActive = (href: string) => location.pathname === href;
@@ -27,7 +27,7 @@ const Header = () => {
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary">
               <Heart className="h-4 w-4 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold text-foreground">神经多样性关爱</span>
+            <span className="text-xl font-bold text-foreground">Embrace Autism</span>
           </Link>
 
           {/* Desktop Navigation */}
