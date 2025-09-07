@@ -11,7 +11,9 @@ import Schools from "./pages/Schools";
 import HelpGuide from "./pages/HelpGuide";
 import Gaps from "./pages/Gaps";
 import Diagnosis from "./pages/Diagnosis";
-import Products from "./pages/Products";
+import GameSpace from "./pages/GameSpace";
+import SocialGrowth from "./pages/SocialGrowth";
+import LearningBridge from "./pages/LearningBridge";
 import Community from "./pages/Community";
 import NotFound from "./pages/NotFound";
 
@@ -32,7 +34,9 @@ const App = () => (
               <Route path="/help" element={<HelpGuide />} />
               <Route path="/gaps" element={<Gaps />} />
               <Route path="/diagnosis" element={<Diagnosis />} />
-              <Route path="/products" element={<Products />} />
+              <Route path="/game-space" element={<GameSpace />} />
+              <Route path="/social-growth" element={<SocialGrowth />} />
+              <Route path="/learning-bridge" element={<LearningBridge />} />
               <Route path="/community" element={<Community />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

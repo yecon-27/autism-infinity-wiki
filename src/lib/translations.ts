@@ -7,7 +7,10 @@ export const translations = {
     gaps: "需求与短板", 
     diagnosis: "自我诊断",
     help: "自救指南",
-    products: "产品与游戏",
+    growthGarden: "成长乐园",
+    socialGrowth: "社交成长",
+    learningBridge: "学习桥梁",
+    gameSpace: "游戏空间",
     community: "交流平台",
 
     // Header
@@ -324,7 +327,17 @@ export const translations = {
     needCustomProducts: "需要定制化产品？",
     needCustomProductsDesc: "我们可以根据特定需求开发定制化的教育游戏和工具",
 
-    // Game Names and Descriptions
+    // Game Space Content
+    gameSpaceTitle: "游戏空间",
+    gameSpaceSubtitle: "专为神经多样性群体设计的教育游戏和互动工具，在游戏中学习和成长",
+    
+    // Social Growth Content  
+    socialGrowthTitle: "社交成长", 
+    socialGrowthSubtitle: "通过科技赋能的安全环境，帮助神经多样性个体发展社交技能，建立有意义的人际关系",
+    
+    // Learning Bridge Content
+    learningBridgeTitle: "学习桥梁",
+    learningBridgeSubtitle: "连接义务教育与高等教育，为神经多样性学生提供个性化的学习路径指导",
     dailyTaskHelper: "每日任务小助手",
     dailyTaskHelperDesc: "通过游戏化的方式帮助完成日常任务和建立习惯",
     habitAdventure: "习惯养成冒险",
@@ -360,7 +373,10 @@ export const translations = {
     gaps: "Gaps Analysis", 
     diagnosis: "Self-Assessment",
     help: "Self-Help Guide",
-    products: "Products & Games",
+    growthGarden: "Growth Garden",
+    socialGrowth: "Social Growth",
+    learningBridge: "Learning Bridge",
+    gameSpace: "Game Space",
     community: "Community Platform",
 
     // Header
@@ -715,7 +731,17 @@ export const translations = {
     needCustomProductsDesc:
       "We can develop customized educational games and tools based on specific needs",
 
-    // Game Names and Descriptions
+    // Game Space Content
+    gameSpaceTitle: "Game Space",
+    gameSpaceSubtitle: "Educational games and interactive tools designed specifically for the neurodivergent community",
+    
+    // Social Growth Content
+    socialGrowthTitle: "Social Growth",
+    socialGrowthSubtitle: "Develop social skills through technology-enabled safe environments and meaningful connections",
+    
+    // Learning Bridge Content
+    learningBridgeTitle: "Learning Bridge", 
+    learningBridgeSubtitle: "Connecting compulsory education with higher education for personalized learning pathways",
     dailyTaskHelper: "Daily Task Helper",
     dailyTaskHelperDesc:
       "Gamified approach to help complete daily tasks and build habits",

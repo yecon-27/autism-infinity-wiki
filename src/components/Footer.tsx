@@ -39,16 +39,65 @@ const Footer = () => {
           {/* Quick Links */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">{t("quickNav")}</h3>
-            <div className="grid grid-cols-1 gap-2">
-              {links.map((link) => (
-                <Link
-                  key={link.key}
-                  to={link.href}
-                  className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
-                >
-                  {t(link.key as any)}
-                </Link>
-              ))}
+            <div className="space-y-3">
+              <div className="mb-3">
+                <div className="text-sm font-medium text-primary-foreground/80 mb-1">{t('oneStopSupport')}</div>
+                <div className="ml-2 space-y-1">
+                  <Link
+                    to="/schools"
+                    className="block text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {t('schools')}
+                  </Link>
+                  <Link
+                    to="/gaps"
+                    className="block text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {t('gaps')}
+                  </Link>
+                  <Link
+                    to="/diagnosis"
+                    className="block text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {t('diagnosis')}
+                  </Link>
+                  <Link
+                    to="/help"
+                    className="block text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {t('help')}
+                  </Link>
+                </div>
+              </div>
+              <div className="mb-3">
+                <div className="text-sm font-medium text-primary-foreground/80 mb-1">{t('growthGarden')}</div>
+                <div className="ml-2 space-y-1">
+                  <Link
+                    to="/social-growth"
+                    className="block text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {t('socialGrowth')}
+                  </Link>
+                  <Link
+                    to="/learning-bridge"
+                    className="block text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {t('learningBridge')}
+                  </Link>
+                  <Link
+                    to="/game-space"
+                    className="block text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {t('gameSpace')}
+                  </Link>
+                </div>
+              </div>
+              <Link
+                to="/community"
+                className="block text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+              >
+                {t('community')}
+              </Link>
             </div>
           </div>
 
