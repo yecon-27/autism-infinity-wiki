@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
-import { Heart, Menu, X, Sun, Moon } from "lucide-react";
+import { Heart, Menu, X, Sun, Moon, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -9,20 +9,25 @@ import { useTheme } from "@/hooks/useTheme";
 const Header = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
   const { theme, setTheme } = useTheme();
 
   const navigation = [
     { key: "home", href: "/" },
-    { key: "schools", href: "/schools" },
-    { key: "gaps", href: "/gaps" },
-    { key: "diagnosis", href: "/diagnosis" },
-    { key: "help", href: "/help" },
     { key: "products", href: "/products" },
     { key: "community", href: "/community" },
   ];
 
+  const dropdownItems = [
+    { key: "schools", href: "/schools" },
+    { key: "gaps", href: "/gaps" },
+    { key: "diagnosis", href: "/diagnosis" },
+    { key: "help", href: "/help" },
+  ];
+
+  const isActiveDropdown = dropdownItems.some(item => location.pathname === item.href);
   const isActive = (href: string) => location.pathname === href;
 
   return (
@@ -48,6 +53,41 @@ const Header = () => {
                 </Button>
               </Link>
             ))}
+            
+            {/* One-Stop Support Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsDropdownOpen(true)}
+              onMouseLeave={() => setIsDropdownOpen(false)}
+            >
+              <Button
+                variant={isActiveDropdown ? "default" : "ghost"}
+                className="text-sm transition-smooth flex items-center gap-1"
+              >
+                {t('oneStopSupport')}
+                <ChevronDown className="h-3 w-3" />
+              </Button>
+              
+              {/* Dropdown Menu */}
+              {isDropdownOpen && (
+                <div className="absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50">
+                  {dropdownItems.map((item) => (
+                    <Link 
+                      key={item.key} 
+                      to={item.href}
+                      className="block"
+                    >
+                      <Button
+                        variant="ghost"
+                        className="w-full justify-start text-sm py-2 px-3 rounded-none hover:bg-muted"
+                      >
+                        {t(item.key as any)}
+                      </Button>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
             
             {/* Language Toggle */}
             <Button
@@ -98,6 +138,28 @@ const Header = () => {
                   </Button>
                 </Link>
               ))}
+              
+              {/* Mobile One-Stop Support Section */}
+              <div className="px-3 pt-4">
+                <div className="text-sm font-semibold text-muted-foreground mb-2">
+                  {t('oneStopSupport')}
+                </div>
+                {dropdownItems.map((item) => (
+                  <Link
+                    key={item.key}
+                    to={item.href}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <Button
+                      variant={isActive(item.href) ? "default" : "ghost"}
+                      className="w-full justify-start transition-smooth ml-4"
+                      size="sm"
+                    >
+                      {t(item.key as any)}
+                    </Button>
+                  </Link>
+                ))}
+              </div>
               
               {/* Mobile Language and Theme Controls */}
               <div className="flex gap-2 px-3 pt-2">

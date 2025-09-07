@@ -2,8 +2,9 @@ export const translations = {
   zh: {
     // Navigation
     home: "首页",
+    oneStopSupport: "一站式全支持",
     schools: "特教信息",
-    gaps: "需求与短板",
+    gaps: "需求与短板", 
     diagnosis: "自我诊断",
     help: "自救指南",
     products: "产品与游戏",
@@ -53,7 +54,8 @@ export const translations = {
     personalizedTeaching: "个性化教学",
     skillDevelopment: "技能发展",
     socialTraining: "社交训练",
-    emotionalRegulation: "情绪调节",
+    emotionalWellbeing: "情绪调节",
+    mindfulness: "正念冥想",
     independentLiving: "独立生活",
 
     // Help Guide
@@ -110,12 +112,10 @@ export const translations = {
     communication: "沟通",
     routines: "例行程序",
     organization: "组织",
-    emotionalRegulation: "情绪调节",
     anxiety: "焦虑",
     employment: "就业",
     accommodations: "适应",
     family: "家庭",
-    support: "支持",
 
     // Blog Posts
     sensoryProcessingTitle: "理解自闭症中的感觉处理",
@@ -203,7 +203,7 @@ export const translations = {
     noSchoolsFound: "没有找到符合条件的学校。",
     needHelp: "需要更多帮助？",
     needHelpDesc: "找不到合适的资源？联系我们获得个性化帮助。",
-    contactUs: "联系我们",
+    getSupport: "获取支持",
 
     // Diagnosis Page
     diagnosisTitle: "自我诊断规范化指南",
@@ -339,8 +339,8 @@ export const translations = {
     mathGardenDesc: "用游戏的方式学习基本数学概念",
     logicChallenge: "逻辑推理大挑战",
     logicChallengeDesc: "通过各种逻辑谜题提升推理能力",
-    strategyGames: "策略棋类游戏",
-    strategyGamesDesc: "简化版的策略游戏，培养计划和预测能力",
+    chessGames: "策略棋类游戏",
+    chessGamesDesc: "简化版的策略游戏，培养计划和预测能力",
     emotionManager: "情绪小管家",
     emotionManagerDesc: "学习识别情绪并找到合适的应对方法",
     meditationGarden: "冥想花园",
@@ -355,12 +355,13 @@ export const translations = {
   en: {
     // Navigation
     home: "Home",
+    oneStopSupport: "One-Stop Support",
     schools: "Schools",
-    gaps: "Gaps",
+    gaps: "Gaps Analysis", 
     diagnosis: "Self-Assessment",
-    help: "Self-Help",
-    products: "Products",
-    community: "Community",
+    help: "Self-Help Guide",
+    products: "Products & Games",
+    community: "Community Platform",
 
     // Header
     teamName: "Autism Infinity",
@@ -406,7 +407,8 @@ export const translations = {
     personalizedTeaching: "Personalized Teaching",
     skillDevelopment: "Skill Development",
     socialTraining: "Social Training",
-    emotionalRegulation: "Emotional Regulation",
+    emotionalRegulation: "Emotional Regulation", 
+    emotionalWellbeing: "Emotional Wellbeing",
     independentLiving: "Independent Living",
 
     // Help Guide
@@ -470,12 +472,12 @@ export const translations = {
     communication: "Communication",
     routines: "Routines",
     organization: "Organization",
-    emotionalRegulation: "Emotional Regulation",
+    mentalWellness: "Emotional Regulation",
     anxiety: "Anxiety",
     employment: "Employment",
     accommodations: "Accommodations",
     family: "Family",
-    support: "Support",
+    globalSupport: "Support",
 
     // Blog Posts
     sensoryProcessingTitle: "Understanding Sensory Processing in Autism",
@@ -570,7 +572,7 @@ export const translations = {
     needHelp: "Need Help?",
     needHelpDesc:
       "Can't find what you're looking for? Contact us for personalized assistance.",
-    contactUs: "Contact Us",
+    contactSupport: "Contact Us",
 
     // Diagnosis Page
     diagnosisTitle: "Self-Assessment Guidelines",
@@ -734,8 +736,8 @@ export const translations = {
     logicChallenge: "Logic Reasoning Challenge",
     logicChallengeDesc:
       "Improve reasoning ability through various logic puzzles",
-    strategyGames: "Strategy Board Games",
-    strategyGamesDesc:
+    boardGames: "Strategy Board Games",
+    boardGamesDesc:
       "Simplified strategy games to develop planning and prediction abilities",
     emotionManager: "Emotion Manager",
     emotionManagerDesc:

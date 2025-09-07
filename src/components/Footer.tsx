@@ -7,11 +7,13 @@ const Footer = () => {
   const { t, language } = useTranslation();
 
   const links = [
+    { key: "home", href: "/" },
+    { key: "products", href: "/products" },
+    { key: "community", href: "/community" },
     { key: "schools", href: "/schools" },
     { key: "gaps", href: "/gaps" },
     { key: "diagnosis", href: "/diagnosis" },
-    { key: "products", href: "/products" },
-    { key: "community", href: "/community" },
+    { key: "help", href: "/help" },
   ];
 
   return (

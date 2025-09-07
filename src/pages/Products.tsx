@@ -239,7 +239,7 @@ const Products = () => {
                                   disabled
                                   className="bg-muted text-muted-foreground"
                                 >
-                                  {t(game.statusKey as unknown)}
+                                  {t("inDevelopment")}
                                 </Button>
                                 <Button
                                   variant="outline"

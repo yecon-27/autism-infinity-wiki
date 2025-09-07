@@ -92,7 +92,7 @@ const NeurodiveritySection = () => {
                 {t('socialTraining')}
               </Badge>
               <Badge variant="secondary" className="text-sm px-4 py-2">
-                {t('emotionalRegulation')}
+                {t('emotionalWellbeing')}
               </Badge>
               <Badge variant="secondary" className="text-sm px-4 py-2">
                 {t('independentLiving')}
