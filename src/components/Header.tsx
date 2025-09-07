@@ -9,14 +9,14 @@ import { useTheme } from "@/hooks/useTheme";
 const Header = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isOneStopSupportOpen, setIsOneStopSupportOpen] = useState(false);
+  const [isGrowthGardenOpen, setIsGrowthGardenOpen] = useState(false);
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
   const { theme, setTheme } = useTheme();
 
   const navigation = [
     { key: "home", href: "/" },
-    { key: "community", href: "/community" },
   ];
 
   const oneStopSupportItems = [
@@ -49,56 +49,21 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
-            {navigation.map((item) => (
-              <Link key={item.key} to={item.href}>
-                <Button
-                  variant={isActive(item.href) ? "default" : "ghost"}
-                  className="text-sm transition-smooth"
-                >
-                  {t(item.key as any)}
-                </Button>
-              </Link>
-            ))}
-            
-            {/* One-Stop Support Dropdown */}
-            <div 
-              className="relative group"
-              onMouseEnter={() => setIsDropdownOpen(true)}
-              onMouseLeave={() => setIsDropdownOpen(false)}
-            >
+            {/* Home */}
+            <Link key="home" to="/">
               <Button
-                variant={isActiveOneStopSupport ? "default" : "ghost"}
-                className="text-sm transition-smooth flex items-center gap-1"
+                variant={isActive("/") ? "default" : "ghost"}
+                className="text-sm transition-smooth"
               >
-                {t('oneStopSupport')}
-                <ChevronDown className="h-3 w-3" />
+                {t("home")}
               </Button>
-              
-              {/* Dropdown Menu */}
-              <div className={`absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50 transition-all duration-200 ${isDropdownOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-                {oneStopSupportItems.map((item) => (
-                  <Link 
-                    key={item.key} 
-                    to={item.href}
-                    className="block"
-                    onClick={() => setIsDropdownOpen(false)}
-                  >
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start text-sm py-2 px-3 rounded-none hover:bg-muted"
-                    >
-                      {t(item.key as any)}
-                    </Button>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            </Link>
             
             {/* Growth Garden Dropdown */}
             <div 
               className="relative group"
-              onMouseEnter={() => setIsDropdownOpen(true)}
-              onMouseLeave={() => setIsDropdownOpen(false)}
+              onMouseEnter={() => setIsGrowthGardenOpen(true)}
+              onMouseLeave={() => setIsGrowthGardenOpen(false)}
             >
               <Button
                 variant={isActiveGrowthGarden ? "default" : "ghost"}
@@ -109,13 +74,13 @@ const Header = () => {
               </Button>
               
               {/* Dropdown Menu */}
-              <div className={`absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50 transition-all duration-200 ${isDropdownOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+              <div className={`absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50 transition-all duration-200 ${isGrowthGardenOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 {growthGardenItems.map((item) => (
                   <Link 
                     key={item.key} 
                     to={item.href}
                     className="block"
-                    onClick={() => setIsDropdownOpen(false)}
+                    onClick={() => setIsGrowthGardenOpen(false)}
                   >
                     <Button
                       variant="ghost"
@@ -127,6 +92,50 @@ const Header = () => {
                 ))}
               </div>
             </div>
+            
+            {/* One-Stop Support Dropdown */}
+            <div 
+              className="relative group"
+              onMouseEnter={() => setIsOneStopSupportOpen(true)}
+              onMouseLeave={() => setIsOneStopSupportOpen(false)}
+            >
+              <Button
+                variant={isActiveOneStopSupport ? "default" : "ghost"}
+                className="text-sm transition-smooth flex items-center gap-1"
+              >
+                {t('oneStopSupport')}
+                <ChevronDown className="h-3 w-3" />
+              </Button>
+              
+              {/* Dropdown Menu */}
+              <div className={`absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50 transition-all duration-200 ${isOneStopSupportOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+                {oneStopSupportItems.map((item) => (
+                  <Link 
+                    key={item.key} 
+                    to={item.href}
+                    className="block"
+                    onClick={() => setIsOneStopSupportOpen(false)}
+                  >
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start text-sm py-2 px-3 rounded-none hover:bg-muted"
+                    >
+                      {t(item.key as any)}
+                    </Button>
+                  </Link>
+                ))}
+              </div>
+            </div>
+            
+            {/* Community Link */}
+            <Link to="/community">
+              <Button
+                variant={isActive("/community") ? "default" : "ghost"}
+                className="text-sm transition-smooth"
+              >
+                {t("community")}
+              </Button>
+            </Link>
             
             {/* Language Toggle */}
             <Button
@@ -163,20 +172,40 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden border-t bg-background/95 backdrop-blur">
             <nav className="flex flex-col py-4 space-y-2">
-              {navigation.map((item) => (
-                <Link
-                  key={item.key}
-                  to={item.href}
-                  onClick={() => setIsMenuOpen(false)}
+              {/* Home Link */}
+              <Link
+                to="/"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Button
+                  variant={isActive("/") ? "default" : "ghost"}
+                  className="w-full justify-start transition-smooth"
                 >
-                  <Button
-                    variant={isActive(item.href) ? "default" : "ghost"}
-                    className="w-full justify-start transition-smooth"
+                  {t("home")}
+                </Button>
+              </Link>
+              
+              {/* Mobile Growth Garden Section */}
+              <div className="px-3 pt-4">
+                <div className="text-sm font-semibold text-muted-foreground mb-2">
+                  {t('growthGarden')}
+                </div>
+                {growthGardenItems.map((item) => (
+                  <Link
+                    key={item.key}
+                    to={item.href}
+                    onClick={() => setIsMenuOpen(false)}
                   >
-                    {t(item.key as any)}
-                  </Button>
-                </Link>
-              ))}
+                    <Button
+                      variant={isActive(item.href) ? "default" : "ghost"}
+                      className="w-full justify-start transition-smooth ml-4"
+                      size="sm"
+                    >
+                      {t(item.key as any)}
+                    </Button>
+                  </Link>
+                ))}
+              </div>
               
               {/* Mobile One-Stop Support Section */}
               <div className="px-3 pt-4">
@@ -200,27 +229,18 @@ const Header = () => {
                 ))}
               </div>
               
-              {/* Mobile Growth Garden Section */}
-              <div className="px-3 pt-4">
-                <div className="text-sm font-semibold text-muted-foreground mb-2">
-                  {t('growthGarden')}
-                </div>
-                {growthGardenItems.map((item) => (
-                  <Link
-                    key={item.key}
-                    to={item.href}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <Button
-                      variant={isActive(item.href) ? "default" : "ghost"}
-                      className="w-full justify-start transition-smooth ml-4"
-                      size="sm"
-                    >
-                      {t(item.key as any)}
-                    </Button>
-                  </Link>
-                ))}
-              </div>
+              {/* Community Link */}
+              <Link
+                to="/community"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Button
+                  variant={isActive("/community") ? "default" : "ghost"}
+                  className="w-full justify-start transition-smooth"
+                >
+                  {t("community")}
+                </Button>
+              </Link>
               
               {/* Mobile Language and Theme Controls */}
               <div className="flex gap-2 px-3 pt-2">

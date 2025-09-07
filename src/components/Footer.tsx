@@ -8,12 +8,9 @@ const Footer = () => {
 
   const links = [
     { key: "home", href: "/" },
-    { key: "products", href: "/products" },
+    { key: "growthGarden", href: "#" },
+    { key: "oneStopSupport", href: "#" },
     { key: "community", href: "/community" },
-    { key: "schools", href: "/schools" },
-    { key: "gaps", href: "/gaps" },
-    { key: "diagnosis", href: "/diagnosis" },
-    { key: "help", href: "/help" },
   ];
 
   return (
