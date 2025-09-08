@@ -205,7 +205,9 @@ const Schools = () => {
                 </SelectTrigger>
                 <SelectContent>
                   {countries.map(country => (
-                    <SelectItem key={country} value={country}>{country}</SelectItem>
+                    <SelectItem key={country} value={country}>
+                      {language === 'zh' ? country : t(country === '中国' ? 'china' : 'usa')}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>

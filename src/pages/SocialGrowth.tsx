@@ -87,7 +87,7 @@ const SocialGrowth = () => {
             <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl font-bold text-center mb-4">{t('coreFunctions')}</h2>
               <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                我们的社交成长平台针对ASD常见的回避型依恋和过度思考习惯，提供渐进式的社交技能训练
+                {t('socialGrowthPlatformDesc')}
               </p>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -101,7 +101,7 @@ const SocialGrowth = () => {
                           feature.status === '开发中' ? 'bg-blue-100 text-blue-800' :
                           'bg-gray-100 text-gray-800'
                         }`}>
-                          {feature.status}
+                          {t(feature.status === '开发中' ? 'inDevelopment' : feature.status === '计划中' ? 'comingSoon' : 'released')}
                         </span>
                       </div>
                       <CardTitle className="text-xl">{t(feature.titleKey as any)}</CardTitle>
