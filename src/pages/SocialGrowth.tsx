@@ -11,47 +11,47 @@ const SocialGrowth = () => {
   const features = [
     {
       icon: <Eye className="h-8 w-8 text-primary" />,
-      title: "眼神接触训练",
-      description: "通过计算机视觉技术，练习适当的眼神接触技巧",
+      titleKey: "eyeContactTraining",
+      descriptionKey: "eyeContactTrainingDesc",
       status: "开发中"
     },
     {
       icon: <MessageCircle className="h-8 w-8 text-primary" />,
-      title: "社交对话模拟",
-      description: "AI驱动的对话练习，学习基本礼貌和沟通技巧",
+      titleKey: "socialConversationSim",
+      descriptionKey: "socialConversationSimDesc",
       status: "开发中"
     },
     {
       icon: <Brain className="h-8 w-8 text-primary" />,
-      title: "Social Cues识别",
-      description: "游戏化练习，学习识别面部表情和肢体语言",
+      titleKey: "socialCuesRecognition",
+      descriptionKey: "socialCuesRecognitionDesc",
       status: "计划中"
     },
     {
       icon: <Users className="h-8 w-8 text-primary" />,
-      title: "社区实践平台",
-      description: "安全的环境中与其他用户练习社交技能",
+      titleKey: "communityPractice",
+      descriptionKey: "communityPracticeDesc",
       status: "计划中"
     },
     {
       icon: <Video className="h-8 w-8 text-primary" />,
-      title: "互动视频训练",
-      description: "真实场景模拟，避免线下压力的社交练习",
+      titleKey: "interactiveVideoTraining",
+      descriptionKey: "interactiveVideoTrainingDesc",
       status: "开发中"
     },
     {
       icon: <Target className="h-8 w-8 text-primary" />,
-      title: "个性化训练计划",
-      description: "根据个人特点制定针对性的社交技能提升方案",
+      titleKey: "personalizedTrainingPlan",
+      descriptionKey: "personalizedTrainingPlanDesc",
       status: "计划中"
     }
   ];
 
   const targetUsers = [
-    "中高功能ASD青少年和成人",
-    "希望提升社交技能的神经多样性个体",
-    "家长和照护者",
-    "特殊教育工作者"
+    "highFunctioningASDTeens",
+    "neurodiverseIndividuals",
+    "parentsAndCaregivers",
+    "specialEdEducators"
   ];
 
   return (
@@ -64,17 +64,17 @@ const SocialGrowth = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent">
-                社交成长
+                {t('socialGrowthTitle')}
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
-                通过科技赋能的安全环境，帮助神经多样性个体发展社交技能，建立有意义的人际关系
+                {t('socialGrowthSubtitle')}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
                 <Button size="lg" className="text-lg px-8">
-                  开始社交训练
+                  {t('startSocialTraining')}
                 </Button>
                 <Button size="lg" variant="outline" className="text-lg px-8">
-                  了解更多
+                  {t('learnMore')}
                 </Button>
               </div>
             </div>
@@ -85,7 +85,7 @@ const SocialGrowth = () => {
         <section className="py-20 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-4">核心功能</h2>
+              <h2 className="text-3xl font-bold text-center mb-4">{t('coreFunctions')}</h2>
               <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
                 我们的社交成长平台针对ASD常见的回避型依恋和过度思考习惯，提供渐进式的社交技能训练
               </p>
@@ -104,11 +104,11 @@ const SocialGrowth = () => {
                           {feature.status}
                         </span>
                       </div>
-                      <CardTitle className="text-xl">{feature.title}</CardTitle>
+                      <CardTitle className="text-xl">{t(feature.titleKey as any)}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <CardDescription className="text-base leading-relaxed">
-                        {feature.description}
+                        {t(feature.descriptionKey as any)}
                       </CardDescription>
                     </CardContent>
                   </Card>
@@ -122,13 +122,13 @@ const SocialGrowth = () => {
         <section className="py-20">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-12">适用对象</h2>
+              <h2 className="text-3xl font-bold text-center mb-12">{t('targetUsers')}</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {targetUsers.map((user, index) => (
                   <Card key={index} className="text-center p-6">
                     <CardContent className="pt-6">
                       <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-                      <p className="text-lg font-medium">{user}</p>
+                      <p className="text-lg font-medium">{t(user as any)}</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -141,11 +141,11 @@ const SocialGrowth = () => {
         <section className="py-20 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-8">科研背景</h2>
+              <h2 className="text-3xl font-bold text-center mb-8">{t('researchBackground')}</h2>
               <Card className="p-8">
                 <CardContent className="space-y-6">
                   <div>
-                    <h3 className="text-xl font-semibold mb-3">针对性设计</h3>
+                    <h3 className="text-xl font-semibold mb-3">{t('targetedDesign')}</h3>
                     <p className="text-muted-foreground">
                       我们的社交训练模块特别针对ASD个体常见的社交挑战进行设计，包括：
                     </p>
@@ -158,7 +158,7 @@ const SocialGrowth = () => {
                   </div>
                   
                   <div>
-                    <h3 className="text-xl font-semibold mb-3">技术创新</h3>
+                    <h3 className="text-xl font-semibold mb-3">{t('technicalInnovation')}</h3>
                     <p className="text-muted-foreground">
                       结合最新的AI技术和计算机视觉，我们创造了一个安全、可控的社交学习环境，
                       让用户能够在没有现实世界压力的情况下练习和提升社交技能。

@@ -214,10 +214,10 @@ const Schools = () => {
               <Select value={selectedCity} onValueChange={setSelectedCity}>
                 <SelectTrigger>
                   <MapPin className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="选择城市" />
+                  <SelectValue placeholder={t('selectCity')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">全部城市</SelectItem>
+                  <SelectItem value="all">{t('allCities')}</SelectItem>
                   {cities.map(city => (
                     <SelectItem key={city} value={city}>{city}</SelectItem>
                   ))}
@@ -232,7 +232,16 @@ const Schools = () => {
                 <SelectContent>
                   <SelectItem value="all">{t('allTypes')}</SelectItem>
                   {types.slice(1).map(type => (
-                    <SelectItem key={type} value={type}>{type}</SelectItem>
+                    <SelectItem key={type} value={type}>
+                      {language === 'zh' ? type : t(
+                        type === '综合特教' ? 'comprehensiveSpecialEd' :
+                        type === '康复教育' ? 'rehabilitationEducation' :
+                        type === '智力康复' ? 'intellectualRehab' :
+                        type === '听力康复' ? 'hearingRehab' :
+                        type === '自闭症专项' ? 'autismSpecialized' :
+                        type === '研究机构' ? 'researchInstitution' : 'allTypes'
+                      )}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -251,14 +260,14 @@ const Schools = () => {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <CardTitle className="text-2xl text-foreground mb-2">
-                        {school.name}
+                        {language === 'zh' ? school.name : school.nameEn}
                       </CardTitle>
                       <div className="flex flex-wrap gap-2">
                         <Badge className={getTypeColor(school.type)}>
-                          {school.type}
+                          {language === 'zh' ? school.type : school.typeEn}
                         </Badge>
                         <Badge variant="outline" className="border-accent/30">
-                          {school.region}, {school.country}
+                          {language === 'zh' ? `${school.region}, ${school.country}` : `${school.regionEn}, ${school.country}`}
                         </Badge>
                       </div>
                     </div>
@@ -298,7 +307,7 @@ const Schools = () => {
                     <div>
                       <p className="font-medium text-foreground mb-3">{t('services')}</p>
                       <div className="space-y-2">
-                        {school.services.map((service, serviceIndex) => (
+                        {(language === 'zh' ? school.services : school.servicesEn).map((service, serviceIndex) => (
                           <Badge
                             key={serviceIndex}
                             variant="outline"

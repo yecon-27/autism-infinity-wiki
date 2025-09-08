@@ -156,10 +156,10 @@ const GameSpace = () => {
               </div>
             </div>
             <h1 className="text-4xl font-bold text-foreground mb-4">
-              游戏空间
+              {t('gameSpaceTitle')}
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              专为神经多样性群体设计的教育游戏和互动工具，在游戏中学习和成长
+              {t('gameSpaceSubtitle')}
             </p>
           </div>
 
