@@ -10,7 +10,7 @@ const HeroSection = () => {
     <section className="relative py-24 overflow-hidden" 
              style={{
                background: `linear-gradient(135deg, hsl(175 25% 98%) 0%, hsl(180 45% 95%) 100%)`,
-               backgroundImage: `url('/src/assets/botanical-header.jpg')`,
+               backgroundImage: `url('/botanical-header.jpg')`,
                backgroundSize: 'cover',
                backgroundPosition: 'center',
                backgroundBlendMode: 'soft-light'
