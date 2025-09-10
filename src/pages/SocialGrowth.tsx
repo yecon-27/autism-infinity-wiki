@@ -147,21 +147,20 @@ const SocialGrowth = () => {
                   <div>
                     <h3 className="text-xl font-semibold mb-3">{t('targetedDesign')}</h3>
                     <p className="text-muted-foreground">
-                      我们的社交训练模块特别针对ASD个体常见的社交挑战进行设计，包括：
+                      {t('targetedDesignDesc')}
                     </p>
                     <ul className="mt-3 space-y-2 text-muted-foreground">
-                      <li>• <strong>回避型依恋：</strong>通过渐进式的互动减少社交焦虑</li>
-                      <li>• <strong>过度思考习惯：</strong>提供结构化的对话框架</li>
-                      <li>• <strong>感官敏感：</strong>可调节的虚拟环境设置</li>
-                      <li>• <strong>非语言沟通：</strong>专门的表情和肢体语言识别训练</li>
+                      <li>• <strong>{t('avoidantAttachment')}：</strong>{t('avoidantAttachmentDesc')}</li>
+                      <li>• <strong>{t('overthinkingHabits')}：</strong>{t('overthinkingHabitsDesc')}</li>
+                      <li>• <strong>{t('sensorySensitivity')}：</strong>{t('sensorySensitivityDesc')}</li>
+                      <li>• <strong>{t('nonverbalComm')}：</strong>{t('nonverbalCommDesc')}</li>
                     </ul>
                   </div>
                   
                   <div>
                     <h3 className="text-xl font-semibold mb-3">{t('technicalInnovation')}</h3>
                     <p className="text-muted-foreground">
-                      结合最新的AI技术和计算机视觉，我们创造了一个安全、可控的社交学习环境，
-                      让用户能够在没有现实世界压力的情况下练习和提升社交技能。
+                      {t('technicalInnovationDesc')}
                     </p>
                   </div>
                 </CardContent>

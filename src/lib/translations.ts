@@ -57,6 +57,7 @@ export const translations = {
     personalizedTeaching: "个性化教学",
     skillDevelopment: "技能发展",
     socialTraining: "社交训练",
+    emotionalRegulation: "情绪调节",
     emotionalWellbeing: "情绪调节",
     mindfulness: "正念冥想",
     independentLiving: "独立生活",
@@ -334,10 +335,13 @@ export const translations = {
     // Social Growth Content  
     socialGrowthTitle: "社交成长", 
     socialGrowthSubtitle: "通过科技赋能的安全环境，帮助神经多样性个体发展社交技能，建立有意义的人际关系",
+    socialGrowthPlatformDesc: "我们的社交训练平台针对ASD常见的回避型依恋和过度思考习惯，提供渐进式的社交技能训练",
     
     // Learning Bridge Content
     learningBridgeTitle: "学习桥梁",
     learningBridgeSubtitle: "连接义务教育与高等教育，为神经多样性学生提供个性化的学习路径指导",
+    learningBridgeDesc: "作为\"桥梁\"工具，我们不是全资源提供者，而是帮助用户高效查找和连接合适的教育资源",
+    
     dailyTaskHelper: "每日任务小助手",
     dailyTaskHelperDesc: "通过游戏化的方式帮助完成日常任务和建立习惯",
     habitAdventure: "习惯养成冒险",
@@ -375,7 +379,7 @@ export const translations = {
     eyeContactTrainingDesc: "通过计算机视觉技术，练习适当的眼神接触技巧",
     socialConversationSim: "社交对话模拟",
     socialConversationSimDesc: "AI驱动的对话练习，学习基本礼貌和沟通技巧",
-    socialCuesRecognization: "Social Cues识别",
+    socialCuesRecognition: "Social Cues识别",
     socialCuesRecognitionDesc: "游戏化练习，学习识别面部表情和肢体语言",
     communityPractice: "社区实践平台",
     communityPracticeDesc: "安全的环境中与其他用户练习社交技能",
@@ -389,25 +393,60 @@ export const translations = {
     plannedDevelopment: "计划中",
     alreadyReleased: "已发布",
     
-    // Core Functions description for Social Growth
-    socialGrowthPlatformDesc: "我们的社交成长平台针对ASD常见的回避型依恋和过度思考习惯，提供渐进式的社交技能训练",
+    // Target users
+    highFunctioningASDTeens: "中高功能ASD青少年和成人",
+    neurodiverseIndividuals: "寻求提升社交技能的神经多样性个体",
+    parentsAndCaregivers: "家长和照护者",
+    specialEdEducators: "特殊教育专业人员",
+    
+    // Core Functions and sections
+    coreFunctions: "核心功能",
+    targetUsers: "目标用户",
+    researchBackground: "研究背景",
+    targetedDesign: "针对性设计",
+    technicalInnovation: "技术创新",
+    startSocialTraining: "开始社交训练",
+    learnMore: "了解更多",
     
     // Research Background translations
     targetedDesignDesc: "我们的社交训练模块特别针对ASD个体常见的社交挑战进行设计，包括：",
+    avoidantAttachment: "回避型依恋",
     avoidantAttachmentDesc: "通过渐进式的互动减少社交焦虑",
+    overthinkingHabits: "过度思考习惯",
     overthinkingHabitsDesc: "提供结构化的对话框架",
+    sensorySensitivity: "感官敏感性",
     sensorySensitivityDesc: "可调节的虚拟环境设置",
+    nonverbalComm: "非语言沟通",
     nonverbalCommDesc: "专门的表情和肢体语言识别训练",
     technicalInnovationDesc: "结合最新的AI技术和计算机视觉，我们创造了一个安全、可控的社交学习环境，让用户能够在没有现实世界压力的情况下练习和提升社交技能。",
     
     // Learning Bridge translations
-    learningBridgeDesc: "作为\"桥梁\"工具，我们不是全资源提供者，而是帮助用户高效查找和连接合适的教育资源",
     aiDrivenSearchDesc: "通过AI驱动的搜索引擎，快速找到最相关和最新的教育资源信息",
     educationPolicyDesc: "最新的特殊教育政策和法规",
     schoolResourcesDesc: "全国特殊教育学校和机构信息",
     admissionGuidanceDesc: "从小学到大学的升学路径规划",
     scholarshipInfoDesc: "针对神经多样性学生的资助项目",
     searchExamples: "搜索示例：",
+    
+    // Learning Bridge modules
+    compulsoryEducationModule: "义务教育模块",
+    compulsoryEducationModuleDesc: "整合本地特教资源，提供可视化学习进度追踪",
+    higherEducationBridge: "高等教育桥梁",
+    higherEducationBridgeDesc: "从义务教育到大学的平稳过渡指导",
+    smartResourceSearch: "智能资源搜索",
+    smartResourceSearchDesc: "AI驱动的教育资源搜索引擎",
+    coreModules: "核心模块",
+    resourceSearchCategories: "资源搜索分类",
+    exploreResources: "探索资源",
+    educationPlanning: "教育规划",
+    educationPolicy: "教育政策",
+    schoolResources: "学校资源",
+    admissionGuidance: "升学指导",
+    scholarshipInfo: "奖学金信息",
+    ourValue: "我们的价值",
+    improveEfficiency: "提升效率",
+    reduceMisdiagnosis: "减少误诊风险",
+    startExploring: "开始探索",
     
     // Target Audience descriptions
     asdStudentsParentsDesc: "寻求合适教育资源和升学路径的学生及其家庭",
@@ -418,6 +457,10 @@ export const translations = {
     improveEfficiencyDesc: "通过整合和过滤，帮助用户快速找到最相关的教育资源，避免多平台切换的困扰。",
     reduceMisdiagnosisDesc: "提供规范化的信息和专业指导，帮助用户做出更准确的教育选择。",
     inclusiveEducationDesc: "我们强调包容性教育的重要性，确保每个神经多样性个体都能获得适合的教育机会，同时避免过度曝光带来的负面影响。",
+
+    // Countries
+    china: "中国",
+    usa: "美国",
 
     // Theme and Language
     language: "中",
@@ -483,8 +526,9 @@ export const translations = {
     personalizedTeaching: "Personalized Teaching",
     skillDevelopment: "Skill Development",
     socialTraining: "Social Training",
-    emotionalRegulation: "Emotional Regulation", 
+    emotionalRegulation: "Emotional Regulation",
     emotionalWellbeing: "Emotional Wellbeing",
+    mindfulness: "Mindfulness",
     independentLiving: "Independent Living",
 
     // Help Guide
@@ -548,12 +592,10 @@ export const translations = {
     communication: "Communication",
     routines: "Routines",
     organization: "Organization",
-    mentalWellness: "Emotional Regulation",
     anxiety: "Anxiety",
     employment: "Employment",
     accommodations: "Accommodations",
     family: "Family",
-    globalSupport: "Support",
 
     // Blog Posts
     sensoryProcessingTitle: "Understanding Sensory Processing in Autism",
@@ -648,7 +690,7 @@ export const translations = {
     needHelp: "Need Help?",
     needHelpDesc:
       "Can't find what you're looking for? Contact us for personalized assistance.",
-    contactSupport: "Contact Us",
+    getSupport: "Get Support",
 
     // Diagnosis Page
     diagnosisTitle: "Self-Assessment Guidelines",
@@ -798,10 +840,13 @@ export const translations = {
     // Social Growth Content
     socialGrowthTitle: "Social Growth",
     socialGrowthSubtitle: "Develop social skills through technology-enabled safe environments and meaningful connections",
+    socialGrowthPlatformDesc: "Our social growth platform provides progressive social skills training specifically targeting common ASD challenges like avoidant attachment and overthinking habits",
     
     // Learning Bridge Content
     learningBridgeTitle: "Learning Bridge", 
     learningBridgeSubtitle: "Connecting compulsory education with higher education for personalized learning pathways",
+    learningBridgeDesc: "As a 'bridge' tool, we don't provide all resources but help users efficiently find and connect with appropriate educational resources",
+    
     dailyTaskHelper: "Daily Task Helper",
     dailyTaskHelperDesc:
       "Gamified approach to help complete daily tasks and build habits",
@@ -822,8 +867,8 @@ export const translations = {
     logicChallenge: "Logic Reasoning Challenge",
     logicChallengeDesc:
       "Improve reasoning ability through various logic puzzles",
-    boardGames: "Strategy Board Games",
-    boardGamesDesc:
+    chessGames: "Strategy Board Games",
+    chessGamesDesc:
       "Simplified strategy games to develop planning and prediction abilities",
     emotionManager: "Emotion Manager",
     emotionManagerDesc:
@@ -856,10 +901,19 @@ export const translations = {
     interactiveVideoTrainingDesc: "Real scenario simulation, avoiding offline pressure for social practice",
     personalizedTrainingPlan: "Personalized Training Plan",
     personalizedTrainingPlanDesc: "Develop targeted social skill improvement plans based on individual characteristics",
-    highFunctioningASDTeens: "High-functioning ASD adolescents and adults",
-    neurodiverseIndividuals: "Neurodiverse individuals seeking to improve social skills",
-    parentsAndCaregivers: "Parents and caregivers",
-    specialEdEducators: "Special education professionals",
+    
+    // Status translations
+    developmentInProgress: "In Development",
+    plannedDevelopment: "Planned",
+    alreadyReleased: "Released",
+    
+    // Target users
+    highFunctioningASDTeens: "High-functioning ASD Teens/Adults",
+    neurodiverseIndividuals: "Neurodiverse Individuals Seeking Social Skills",
+    parentsAndCaregivers: "Parents and Caregivers",
+    specialEdEducators: "Special Education Professionals",
+    
+    // Core Functions and sections
     coreFunctions: "Core Functions",
     targetUsers: "Target Users",
     researchBackground: "Research Background",
@@ -867,8 +921,28 @@ export const translations = {
     technicalInnovation: "Technical Innovation",
     startSocialTraining: "Start Social Training",
     learnMore: "Learn More",
-
-    // Learning Bridge page translations
+    
+    // Research Background translations
+    targetedDesignDesc: "Our social training modules are specifically designed for common social challenges in ASD individuals, including:",
+    avoidantAttachment: "Avoidant Attachment",
+    avoidantAttachmentDesc: "Reduce social anxiety through progressive interactions",
+    overthinkingHabits: "Overthinking Habits", 
+    overthinkingHabitsDesc: "Provide structured dialogue frameworks",
+    sensorySensitivity: "Sensory Sensitivity",
+    sensorySensitivityDesc: "Adjustable virtual environment settings",
+    nonverbalComm: "Nonverbal Communication",
+    nonverbalCommDesc: "Specialized facial expression and body language recognition training",
+    technicalInnovationDesc: "Combining the latest AI technology and computer vision, we create a safe, controlled social learning environment where users can practice and improve social skills without real-world pressure.",
+    
+    // Learning Bridge translations
+    aiDrivenSearchDesc: "Through AI-driven search engines, quickly find the most relevant and up-to-date educational resource information",
+    educationPolicyDesc: "Latest special education policies and regulations",
+    schoolResourcesDesc: "National special education schools and institutional information",
+    admissionGuidanceDesc: "Academic pathway planning from elementary to university",
+    scholarshipInfoDesc: "Grant programs for neurodiverse students",
+    searchExamples: "Search Examples:",
+    
+    // Learning Bridge modules
     compulsoryEducationModule: "Compulsory Education Module",
     compulsoryEducationModuleDesc: "Integrate local special education resources with visual learning progress tracking",
     higherEducationBridge: "Higher Education Bridge",
@@ -887,34 +961,6 @@ export const translations = {
     improveEfficiency: "Improve Efficiency",
     reduceMisdiagnosis: "Reduce Misdiagnosis Risk",
     startExploring: "Start Exploring",
-
-    // Game Space page translations
-    gameCategories: "Game Categories",
-
-    // Status translations
-    developmentInProgress: "In Development",
-    plannedDevelopment: "Planned",
-    alreadyReleased: "Released",
-    
-    // Social Growth platform description
-    socialGrowthPlatformDesc: "Our social growth platform provides progressive social skills training specifically targeting common ASD challenges like avoidant attachment and overthinking habits",
-    
-    // Research Background translations
-    targetedDesignDesc: "Our social training modules are specifically designed for common social challenges in ASD individuals, including:",
-    avoidantAttachmentDesc: "Reduce social anxiety through progressive interactions",
-    overthinkingHabitsDesc: "Provide structured dialogue frameworks",
-    sensorySensitivityDesc: "Adjustable virtual environment settings",
-    nonverbalCommDesc: "Specialized facial expression and body language recognition training",
-    technicalInnovationDesc: "Combining the latest AI technology and computer vision, we create a safe, controlled social learning environment where users can practice and improve social skills without real-world pressure.",
-    
-    // Learning Bridge descriptions
-    learningBridgeDesc: "As a 'bridge' tool, we don't provide all resources but help users efficiently find and connect with appropriate educational resources",
-    aiDrivenSearchDesc: "Through AI-driven search engines, quickly find the most relevant and up-to-date educational resource information",
-    educationPolicyDesc: "Latest special education policies and regulations",
-    schoolResourcesDesc: "National special education schools and institutional information",
-    admissionGuidanceDesc: "Academic pathway planning from elementary to university",
-    scholarshipInfoDesc: "Grant programs for neurodiverse students",
-    searchExamples: "Search Examples:",
     
     // Target Audience descriptions
     asdStudentsParentsDesc: "Students and families seeking appropriate educational resources and academic pathways",
@@ -924,29 +970,11 @@ export const translations = {
     // Value Proposition
     improveEfficiencyDesc: "Through integration and filtering, help users quickly find the most relevant educational resources, avoiding the trouble of switching between multiple platforms.",
     reduceMisdiagnosisDesc: "Provide standardized information and professional guidance to help users make more accurate educational choices.",
+    inclusiveEducationDesc: "We emphasize the importance of inclusive education, ensuring every neurodiverse individual can access appropriate educational opportunities while avoiding negative impacts from overexposure.",
+
     // Countries
     china: "China", 
     usa: "USA",
-    
-    // Social Growth page translations - Core functions
-    coreFunctions: "Core Functions",
-    targetUsers: "Target Users",
-    researchBackground: "Research Background", 
-    targetedDesign: "Targeted Design",
-    technicalInnovation: "Technical Innovation",
-    startSocialTraining: "Start Social Training",
-    learnMore: "Learn More",
-    socialGrowthPlatformDesc: "Our social growth platform provides progressive social skills training specifically targeting common ASD challenges like avoidant attachment and overthinking habits",
-    
-    // Learning Bridge page translations
-    coreModules: "Core Modules",
-    resourceSearchCategories: "Resource Search Categories",
-    exploreResources: "Explore Resources", 
-    educationPlanning: "Education Planning",
-    ourValue: "Our Value",
-    improveEfficiency: "Improve Efficiency",
-    reduceMisdiagnosis: "Reduce Misdiagnosis Risk",
-    startExploring: "Start Exploring",
 
     // Theme and Language
     language: "Eng",
