@@ -13,42 +13,42 @@ const LearningBridge = () => {
       icon: <BookOpen className="h-8 w-8 text-primary" />,
       titleKey: "compulsoryEducationModule",
       descriptionKey: "compulsoryEducationModuleDesc",
-      features: ["温州/中国特教学校数据库", "学习目标可视化追踪", "ASD x ADHD习惯养成工具"]
+      features: ["compulsoryEducationFeature1", "compulsoryEducationFeature2", "compulsoryEducationFeature3"]
     },
     {
       icon: <GraduationCap className="h-8 w-8 text-primary" />,
       titleKey: "higherEducationBridge",
       descriptionKey: "higherEducationBridgeDesc",
-      features: ["过渡策略指南", "适应性支持方案", "大学生活准备"]
+      features: ["higherEducationFeature1", "higherEducationFeature2", "higherEducationFeature3"]
     },
     {
       icon: <Search className="h-8 w-8 text-primary" />,
       titleKey: "smartResourceSearch",
       descriptionKey: "smartResourceSearchDesc",
-      features: ["ASD友好内容过滤", "政策和奖学金信息", "个性化推荐系统"]
+      features: ["smartResourceFeature1", "smartResourceFeature2", "smartResourceFeature3"]
     }
   ];
 
   const searchCategories = [
     {
       categoryKey: "educationPolicy",
-      description: "最新的特殊教育政策和法规",
-      examples: ["特教补贴申请", "入学政策变化", "权益保障"]
+      descriptionKey: "educationPolicyDesc",
+      examples: ["educationPolicyExample1", "educationPolicyExample2", "educationPolicyExample3"]
     },
     {
       categoryKey: "schoolResources",
-      description: "全国特殊教育学校和机构信息",
-      examples: ["特教学校查询", "康复中心目录", "师资评价"]
+      descriptionKey: "schoolResourcesDesc",
+      examples: ["schoolResourcesExample1", "schoolResourcesExample2", "schoolResourcesExample3"]
     },
     {
       categoryKey: "admissionGuidance",
-      description: "从小学到大学的升学路径规划",
-      examples: ["升学准备", "专业选择", "适应性支持"]
+      descriptionKey: "admissionGuidanceDesc",
+      examples: ["admissionGuidanceExample1", "admissionGuidanceExample2", "admissionGuidanceExample3"]
     },
     {
       categoryKey: "scholarshipInfo",
-      description: "针对神经多样性学生的资助项目",
-      examples: ["政府奖学金", "公益基金", "企业赞助"]
+      descriptionKey: "scholarshipInfoDesc",
+      examples: ["scholarshipInfoExample1", "scholarshipInfoExample2", "scholarshipInfoExample3"]
     }
   ];
 
@@ -85,7 +85,7 @@ const LearningBridge = () => {
             <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl font-bold text-center mb-4">{t('coreModules')}</h2>
               <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                作为"桥梁"工具，我们不是全资源提供者，而是帮助用户高效查找和连接合适的教育资源
+                {t('learningBridgeDesc')}
               </p>
               
               <div className="grid lg:grid-cols-3 gap-8">
@@ -105,7 +105,7 @@ const LearningBridge = () => {
                         {module.features.map((feature, featureIndex) => (
                           <li key={featureIndex} className="flex items-center gap-2 text-sm text-muted-foreground">
                             <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                            {feature}
+                            {t(feature as any)}
                           </li>
                         ))}
                       </ul>
@@ -123,7 +123,7 @@ const LearningBridge = () => {
             <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl font-bold text-center mb-4">{t('resourceSearchCategories')}</h2>
               <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                通过AI驱动的搜索引擎，快速找到最相关和最新的教育资源信息
+                {t('bridgeToolDescription')}
               </p>
               
               <div className="grid md:grid-cols-2 gap-6">
@@ -135,19 +135,19 @@ const LearningBridge = () => {
                         {t(category.categoryKey as any)}
                       </CardTitle>
                       <CardDescription className="text-base">
-                        {category.description}
+                        {t(category.descriptionKey as any)}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-2">
-                        <p className="text-sm font-medium text-muted-foreground">搜索示例：</p>
+                        <p className="text-sm font-medium text-muted-foreground">{t('searchExamples')}</p>
                         <div className="flex flex-wrap gap-2">
                           {category.examples.map((example, exampleIndex) => (
                             <span 
                               key={exampleIndex} 
                               className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full"
                             >
-                              {example}
+                              {t(example as any)}
                             </span>
                           ))}
                         </div>
@@ -169,9 +169,9 @@ const LearningBridge = () => {
                 <Card className="text-center p-6">
                   <CardContent className="pt-6">
                     <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold mb-2">ASD学生和家长</h3>
+                    <h3 className="text-lg font-semibold mb-2">{t('asdStudentsParents')}</h3>
                     <p className="text-muted-foreground">
-                      寻求合适教育资源和升学路径的学生及其家庭
+                      {t('asdStudentsParentsDesc')}
                     </p>
                   </CardContent>
                 </Card>
@@ -179,9 +179,9 @@ const LearningBridge = () => {
                 <Card className="text-center p-6">
                   <CardContent className="pt-6">
                     <GraduationCap className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold mb-2">教育工作者</h3>
+                    <h3 className="text-lg font-semibold mb-2">{t('educators')}</h3>
                     <p className="text-muted-foreground">
-                      需要了解特殊教育资源和政策的教师和咨询师
+                      {t('educatorsDesc')}
                     </p>
                   </CardContent>
                 </Card>
@@ -189,9 +189,9 @@ const LearningBridge = () => {
                 <Card className="text-center p-6">
                   <CardContent className="pt-6">
                     <Map className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold mb-2">政策制定者</h3>
+                    <h3 className="text-lg font-semibold mb-2">{t('policyMakers')}</h3>
                     <p className="text-muted-foreground">
-                      关注特殊教育发展现状和需求的相关机构
+                      {t('policyMakersDesc')}
                     </p>
                   </CardContent>
                 </Card>
@@ -214,7 +214,7 @@ const LearningBridge = () => {
                         {t('improveEfficiency')}
                       </h3>
                       <p className="text-muted-foreground">
-                        通过整合和过滤，帮助用户快速找到最相关的教育资源，避免多平台切换的困扰。
+                        {t('efficiencyDescription')}
                       </p>
                     </div>
                     
@@ -224,15 +224,14 @@ const LearningBridge = () => {
                         {t('reduceMisdiagnosis')}
                       </h3>
                       <p className="text-muted-foreground">
-                        提供规范化的信息和专业指导，帮助用户做出更准确的教育选择。
+                        {t('misdiagnosisDescription')}
                       </p>
                     </div>
                   </div>
                   
                   <div className="text-center pt-6">
                     <p className="text-muted-foreground mb-4">
-                      我们强调<strong>包容性教育</strong>的重要性，确保每个神经多样性个体都能获得适合的教育机会，
-                      同时避免过度曝光带来的负面影响。
+                      {t('inclusiveEducationStatement')}
                     </p>
                     <Button size="lg" className="text-lg px-8">
                       {t('startExploring')}

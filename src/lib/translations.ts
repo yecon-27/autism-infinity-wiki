@@ -342,6 +342,53 @@ export const translations = {
     learningBridgeSubtitle: "连接义务教育与高等教育，为神经多样性学生提供个性化的学习路径指导",
     learningBridgeDesc: "作为\"桥梁\"工具，我们不是全资源提供者，而是帮助用户高效查找和连接合适的教育资源",
     
+    // Learning Bridge Module Features
+    compulsoryEducationFeature1: "温州/中国特教学校数据库",
+    compulsoryEducationFeature2: "学习目标可视化追踪",
+    compulsoryEducationFeature3: "ASD x ADHD习惯养成工具",
+    higherEducationFeature1: "过渡策略指南",
+    higherEducationFeature2: "适应性支持方案",
+    higherEducationFeature3: "大学生活准备",
+    smartResourceFeature1: "ASD友好内容过滤",
+    smartResourceFeature2: "政策和奖学金信息",
+    smartResourceFeature3: "个性化推荐系统",
+    
+    // Search Categories
+    educationPolicyDesc: "最新的特殊教育政策和法规",
+    schoolResourcesDesc: "全国特殊教育学校和机构信息",
+    admissionGuidanceDesc: "从小学到大学的升学路径规划",
+    scholarshipInfoDesc: "针对神经多样性学生的资助项目",
+    
+    educationPolicyExample1: "特教补贴申请",
+    educationPolicyExample2: "入学政策变化",
+    educationPolicyExample3: "权益保障",
+    schoolResourcesExample1: "特教学校查询",
+    schoolResourcesExample2: "康复中心目录",
+    schoolResourcesExample3: "师资评价",
+    admissionGuidanceExample1: "升学准备",
+    admissionGuidanceExample2: "专业选择",
+    admissionGuidanceExample3: "适应性支持",
+    scholarshipInfoExample1: "政府奖学金",
+    scholarshipInfoExample2: "公益基金",
+    scholarshipInfoExample3: "企业赞助",
+    
+    // Learning Bridge Additional
+    bridgeToolDescription: "通过AI驱动的搜索引擎，快速找到最相关和最新的教育资源信息",
+    searchExamples: "搜索示例：",
+    
+    // Target Users
+    asdStudentsParents: "ASD学生和家长",
+    asdStudentsParentsDesc: "寻求合适教育资源和升学路径的学生及其家庭",
+    educators: "教育工作者",
+    educatorsDesc: "需要了解特殊教育资源和政策的教师和咨询师",
+    policyMakers: "政策制定者",
+    policyMakersDesc: "关注特殊教育发展现状和需求的相关机构",
+    
+    // Value Proposition
+    efficiencyDescription: "通过整合和过滤，帮助用户快速找到最相关的教育资源，避免多平台切换的困扰。",
+    misdiagnosisDescription: "提供规范化的信息和专业指导，帮助用户做出更准确的教育选择。",
+    inclusiveEducationStatement: "我们强调包容性教育的重要性，确保每个神经多样性个体都能获得适合的教育机会，同时避免过度曝光带来的负面影响。",
+    
     dailyTaskHelper: "每日任务小助手",
     dailyTaskHelperDesc: "通过游戏化的方式帮助完成日常任务和建立习惯",
     habitAdventure: "习惯养成冒险",
@@ -419,14 +466,8 @@ export const translations = {
     nonverbalComm: "非语言沟通",
     nonverbalCommDesc: "专门的表情和肢体语言识别训练",
     technicalInnovationDesc: "结合最新的AI技术和计算机视觉，我们创造了一个安全、可控的社交学习环境，让用户能够在没有现实世界压力的情况下练习和提升社交技能。",
-    
     // Learning Bridge translations
     aiDrivenSearchDesc: "通过AI驱动的搜索引擎，快速找到最相关和最新的教育资源信息",
-    educationPolicyDesc: "最新的特殊教育政策和法规",
-    schoolResourcesDesc: "全国特殊教育学校和机构信息",
-    admissionGuidanceDesc: "从小学到大学的升学路径规划",
-    scholarshipInfoDesc: "针对神经多样性学生的资助项目",
-    searchExamples: "搜索示例：",
     
     // Learning Bridge modules
     compulsoryEducationModule: "义务教育模块",
@@ -447,11 +488,6 @@ export const translations = {
     improveEfficiency: "提升效率",
     reduceMisdiagnosis: "减少误诊风险",
     startExploring: "开始探索",
-    
-    // Target Audience descriptions
-    asdStudentsParentsDesc: "寻求合适教育资源和升学路径的学生及其家庭",
-    educatorsDesc: "需要了解特殊教育资源和政策的教师和咨询师", 
-    policyMakersDesc: "关注特殊教育发展现状和需求的相关机构",
     
     // Value Proposition
     improveEfficiencyDesc: "通过整合和过滤，帮助用户快速找到最相关的教育资源，避免多平台切换的困扰。",
@@ -846,6 +882,53 @@ export const translations = {
     learningBridgeTitle: "Learning Bridge", 
     learningBridgeSubtitle: "Connecting compulsory education with higher education for personalized learning pathways",
     learningBridgeDesc: "As a 'bridge' tool, we don't provide all resources but help users efficiently find and connect with appropriate educational resources",
+    
+    // Learning Bridge Module Features
+    compulsoryEducationFeature1: "Wenzhou/China Special Education Schools Database",
+    compulsoryEducationFeature2: "Visual Learning Goal Tracking",
+    compulsoryEducationFeature3: "ASD x ADHD Habit Building Tools",
+    higherEducationFeature1: "Transition Strategy Guide",
+    higherEducationFeature2: "Adaptive Support Plans",
+    higherEducationFeature3: "University Life Preparation",
+    smartResourceFeature1: "ASD-Friendly Content Filtering",
+    smartResourceFeature2: "Policy and Scholarship Information",
+    smartResourceFeature3: "Personalized Recommendation System",
+    
+    // Search Categories
+    educationPolicyDesc: "Latest special education policies and regulations",
+    schoolResourcesDesc: "National special education schools and institutions information",
+    admissionGuidanceDesc: "Educational pathway planning from elementary to university",
+    scholarshipInfoDesc: "Financial aid programs for neurodiverse students",
+    
+    educationPolicyExample1: "Special Education Subsidy Application",
+    educationPolicyExample2: "Admission Policy Changes",
+    educationPolicyExample3: "Rights Protection",
+    schoolResourcesExample1: "Special School Search",
+    schoolResourcesExample2: "Rehabilitation Center Directory",
+    schoolResourcesExample3: "Teacher Quality Assessment",
+    admissionGuidanceExample1: "Admission Preparation",
+    admissionGuidanceExample2: "Major Selection",
+    admissionGuidanceExample3: "Adaptive Support",
+    scholarshipInfoExample1: "Government Scholarships",
+    scholarshipInfoExample2: "Public Foundations",
+    scholarshipInfoExample3: "Corporate Sponsorship",
+    
+    // Learning Bridge Additional
+    bridgeToolDescription: "Through AI-driven search engines, quickly find the most relevant and up-to-date educational resource information",
+    searchExamples: "Search Examples:",
+    
+    // Target Users
+    asdStudentsParents: "ASD Students and Parents",
+    asdStudentsParentsDesc: "Students and families seeking appropriate educational resources and pathways",
+    educators: "Educators",
+    educatorsDesc: "Teachers and counselors needing information about special education resources and policies",
+    policyMakers: "Policy Makers",
+    policyMakersDesc: "Relevant institutions focused on special education development status and needs",
+    
+    // Value Proposition
+    efficiencyDescription: "Through integration and filtering, help users quickly find the most relevant educational resources, avoiding the hassle of switching between multiple platforms.",
+    misdiagnosisDescription: "Provide standardized information and professional guidance to help users make more accurate educational choices.",
+    inclusiveEducationStatement: "We emphasize the importance of inclusive education, ensuring that every neurodiverse individual can access appropriate educational opportunities while avoiding negative impacts from overexposure.",
     
     dailyTaskHelper: "Daily Task Helper",
     dailyTaskHelperDesc:
