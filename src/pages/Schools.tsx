@@ -21,6 +21,7 @@ const Schools = () => {
       name: "温州市特殊教育学校",
       nameEn: "Wenzhou Special Education School",
       address: "温州市鹿城区车站大道717号",
+      addressEn: "717 Chegzhan Avenue, Lucheng District, Wenzhou",
       phone: "0577-88363863",
       wechat: "wztsjy",
       type: "综合特教",
@@ -28,6 +29,7 @@ const Schools = () => {
       region: "温州",
       regionEn: "Wenzhou",
       country: "中国",
+      countryEn: "China",
       services: ["听力康复", "智力康复", "自闭症康复", "职业教育"],
       servicesEn: ["Hearing Rehabilitation", "Intellectual Rehabilitation", "Autism Rehabilitation", "Vocational Education"],
     },
@@ -35,6 +37,7 @@ const Schools = () => {
       name: "温州市瓯海区特殊教育学校",
       nameEn: "Wenzhou Ouhai Special Education School",
       address: "温州市瓯海区梧田街道",
+      addressEn: "Wutian Street, Ouhai District, Wenzhou",
       phone: "0577-86570123",
       wechat: "ohtsjy",
       type: "康复教育",
@@ -42,6 +45,7 @@ const Schools = () => {
       region: "温州",
       regionEn: "Wenzhou",
       country: "中国",
+      countryEn: "China",
       services: ["早期干预", "感统训练", "言语治疗", "行为矫正"],
       servicesEn: ["Early Intervention", "Sensory Integration", "Speech Therapy", "Behavior Modification"],
     },
@@ -49,6 +53,7 @@ const Schools = () => {
       name: "北京市海淀区培智学校",
       nameEn: "Beijing Haidian School for Intellectual Disabilities",
       address: "北京市海淀区万寿路西街11号",
+      addressEn: "11 West Wanshou Road, Haidian District, Beijing",
       phone: "010-68165432",
       wechat: "bjhdpz",
       type: "智力康复",
@@ -56,6 +61,7 @@ const Schools = () => {
       region: "北京",
       regionEn: "Beijing",
       country: "中国",
+      countryEn: "China",
       services: ["认知训练", "生活技能", "社会适应", "职业预备"],
       servicesEn: ["Cognitive Training", "Life Skills", "Social Adaptation", "Vocational Preparation"],
     },
@@ -63,6 +69,7 @@ const Schools = () => {
       name: "上海市浦东新区特殊教育学校",
       nameEn: "Shanghai Pudong Special Education School",
       address: "上海市浦东新区华夏西路5288号",
+      addressEn: "5288 West Huaxia Road, Pudong New District, Shanghai",
       phone: "021-58855678",
       wechat: "shpdtsjy",
       type: "综合特教",
@@ -70,6 +77,7 @@ const Schools = () => {
       region: "上海",
       regionEn: "Shanghai", 
       country: "中国",
+      countryEn: "China",
       services: ["多重障碍教育", "自闭症干预", "艺术治疗", "家庭支持"],
       servicesEn: ["Multiple Disabilities Education", "Autism Intervention", "Art Therapy", "Family Support"],
     },
@@ -77,6 +85,7 @@ const Schools = () => {
       name: "广州市越秀区启聪学校",
       nameEn: "Guangzhou Yuexiu School for the Deaf",
       address: "广州市越秀区建设大马路8号",
+      addressEn: "8 Jianshe Main Road, Yuexiu District, Guangzhou",
       phone: "020-83336789",
       wechat: "gzyxqc",
       type: "听力康复",
@@ -84,6 +93,7 @@ const Schools = () => {
       region: "广州",
       regionEn: "Guangzhou",
       country: "中国",
+      countryEn: "China",
       services: ["听力语言康复", "人工耳蜗康复", "手语教学", "融合教育"],
       servicesEn: ["Auditory-Verbal Rehabilitation", "Cochlear Implant Rehabilitation", "Sign Language", "Inclusive Education"],
     },
@@ -91,6 +101,7 @@ const Schools = () => {
       name: "Carmel Clay Schools - Autism Program",
       nameEn: "Carmel Clay Schools - Autism Program", 
       address: "520 E Main St, Carmel, IN 46032, USA",
+      addressEn: "520 E Main St, Carmel, IN 46032, USA",
       phone: "+1-317-844-9961",
       wechat: "N/A",
       type: "自闭症专项",
@@ -98,6 +109,7 @@ const Schools = () => {
       region: "印第安纳州",
       regionEn: "Indiana",
       country: "美国",
+      countryEn: "United States",
       services: ["应用行为分析", "社交技能训练", "感觉统合", "过渡规划"],
       servicesEn: ["Applied Behavior Analysis", "Social Skills Training", "Sensory Integration", "Transition Planning"],
     },
@@ -105,6 +117,7 @@ const Schools = () => {
       name: "TEACCH Autism Program",
       nameEn: "TEACCH Autism Program",
       address: "100 Renee Lynne Ct, Carrboro, NC 27510, USA",
+      addressEn: "100 Renee Lynne Ct, Carrboro, NC 27510, USA",
       phone: "+1-919-966-2174",
       wechat: "N/A",
       type: "研究机构",
@@ -112,6 +125,7 @@ const Schools = () => {
       region: "北卡罗来纳州",
       regionEn: "North Carolina",
       country: "美国",
+      countryEn: "United States",
       services: ["结构化教学", "评估诊断", "家长培训", "专业培训"],
       servicesEn: ["Structured Teaching", "Assessment & Diagnosis", "Parent Training", "Professional Training"],
     }
@@ -152,6 +166,16 @@ const Schools = () => {
   const regionHierarchy = {
     "中国": ["温州", "北京", "上海", "广州"],
     "美国": ["印第安纳州", "北卡罗来纳州"]
+  };
+
+  // 地区翻译映射
+  const regionTranslations = {
+    "温州": "Wenzhou",
+    "北京": "Beijing", 
+    "上海": "Shanghai",
+    "广州": "Guangzhou",
+    "印第安纳州": "Indiana",
+    "北卡罗来纳州": "North Carolina"
   };
 
   const countries = Object.keys(regionHierarchy);
@@ -221,7 +245,9 @@ const Schools = () => {
                 <SelectContent>
                   <SelectItem value="all">{t('allCities')}</SelectItem>
                   {cities.map(city => (
-                    <SelectItem key={city} value={city}>{city}</SelectItem>
+                    <SelectItem key={city} value={city}>
+                      {language === 'zh' ? city : regionTranslations[city] || city}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -269,7 +295,7 @@ const Schools = () => {
                           {language === 'zh' ? school.type : school.typeEn}
                         </Badge>
                         <Badge variant="outline" className="border-accent/30">
-                          {language === 'zh' ? `${school.region}, ${school.country}` : `${school.regionEn}, ${school.country}`}
+                          {language === 'zh' ? `${school.region}, ${school.country}` : `${school.regionEn}, ${school.countryEn}`}
                         </Badge>
                       </div>
                     </div>
@@ -283,7 +309,7 @@ const Schools = () => {
                         <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-medium text-foreground">{t('address')}</p>
-                          <p className="text-muted-foreground">{school.address}</p>
+                          <p className="text-muted-foreground">{language === 'zh' ? school.address : school.addressEn}</p>
                         </div>
                       </div>
                       

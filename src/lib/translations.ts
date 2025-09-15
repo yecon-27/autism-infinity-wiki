@@ -1019,11 +1019,6 @@ export const translations = {
     
     // Learning Bridge translations
     aiDrivenSearchDesc: "Through AI-driven search engines, quickly find the most relevant and up-to-date educational resource information",
-    educationPolicyDesc: "Latest special education policies and regulations",
-    schoolResourcesDesc: "National special education schools and institutional information",
-    admissionGuidanceDesc: "Academic pathway planning from elementary to university",
-    scholarshipInfoDesc: "Grant programs for neurodiverse students",
-    searchExamples: "Search Examples:",
     
     // Learning Bridge modules
     compulsoryEducationModule: "Compulsory Education Module",
@@ -1045,19 +1040,27 @@ export const translations = {
     reduceMisdiagnosis: "Reduce Misdiagnosis Risk",
     startExploring: "Start Exploring",
     
-    // Target Audience descriptions
-    asdStudentsParentsDesc: "Students and families seeking appropriate educational resources and academic pathways",
-    educatorsDesc: "Teachers and counselors who need to understand special education resources and policies",
-    policyMakersDesc: "Relevant institutions concerned with special education development status and needs",
-    
     // Value Proposition
     improveEfficiencyDesc: "Through integration and filtering, help users quickly find the most relevant educational resources, avoiding the trouble of switching between multiple platforms.",
     reduceMisdiagnosisDesc: "Provide standardized information and professional guidance to help users make more accurate educational choices.",
+    
+    // Schools page translations
+    china: "China",
+    usa: "United States",
+    wenzhou: "Wenzhou",
+    beijing: "Beijing", 
+    shanghai: "Shanghai",
+    guangzhou: "Guangzhou",
+    indiana: "Indiana",
+    northCarolina: "North Carolina",
+    
+    // School addresses (English versions)
+    wenzhouSpecialEducationAddress: "717 Chegzhan Avenue, Lucheng District, Wenzhou",
+    wenzhouOuhaiSpecialEducationAddress: "Wutian Street, Ouhai District, Wenzhou", 
+    beijingHaidianSpecialEducationAddress: "11 West Wanshou Road, Haidian District, Beijing",
+    shanghaiPudongSpecialEducationAddress: "5288 West Huaxia Road, Pudong New District, Shanghai",
+    guangzhouYuexiuSpecialEducationAddress: "8 Jianshe Main Road, Yuexiu District, Guangzhou",
     inclusiveEducationDesc: "We emphasize the importance of inclusive education, ensuring every neurodiverse individual can access appropriate educational opportunities while avoiding negative impacts from overexposure.",
-
-    // Countries
-    china: "China", 
-    usa: "USA",
 
     // Theme and Language
     language: "Eng",
