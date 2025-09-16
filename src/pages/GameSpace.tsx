@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import NeuroInclusiveGame from "@/components/NeuroInclusiveGame";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import {
   Heart,
   Download,
   Star,
+  Brain,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 
@@ -161,6 +163,24 @@ const GameSpace = () => {
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               {t('gameSpaceSubtitle')}
             </p>
+          </div>
+
+          {/* Interactive Demo Game */}
+          <div className="mb-16">
+            <div className="flex items-center mb-6">
+              <div className="p-3 rounded-full bg-gradient-primary shadow-soft mr-4">
+                <Brain className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">
+                  {t('neuroInclusiveMemoryGame')}
+                </h2>
+                <p className="text-muted-foreground">
+                  {t('memoryGameDesc')}
+                </p>
+              </div>
+            </div>
+            <NeuroInclusiveGame />
           </div>
 
           <div className="space-y-12">
