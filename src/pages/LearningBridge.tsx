@@ -1,3 +1,4 @@
+import React from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -85,35 +86,51 @@ const LearningBridge = () => {
         </section>
 
         {/* Core Modules */}
-        <section className="py-20 bg-muted/30">
-          <div className="container mx-auto px-4">
+        <section className="py-20 bg-gradient-to-br from-primary/5 via-background to-primary/10 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent"></div>
+          <div className="container mx-auto px-4 relative">
             <div className="max-w-6xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-4">{t('coreModules')}</h2>
-              <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                {t('learningBridgeDesc')}
-              </p>
+              <div className="text-center mb-16">
+                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
+                  <BookOpen className="h-4 w-4" />
+                  {t('coreModules')}
+                </div>
+                <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+                  {t('coreModules')}
+                </h2>
+                <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                  {t('learningBridgeDesc')}
+                </p>
+              </div>
               
               <div className="grid lg:grid-cols-3 gap-8">
                 {modules.map((module, index) => (
-                  <Card key={index} className="h-full hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <div className="flex items-center gap-3 mb-3">
-                        {module.icon}
+                  <Card key={index} className="group h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 hover:border-primary/20 bg-background/80 backdrop-blur-sm">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-center justify-center mb-4">
+                        <div className="p-4 rounded-full bg-gradient-to-br from-primary to-primary-glow shadow-lg group-hover:shadow-primary/25 group-hover:scale-110 transition-all duration-300">
+                          {React.cloneElement(module.icon, { className: "h-8 w-8 text-primary-foreground" })}
+                        </div>
                       </div>
-                      <CardTitle className="text-xl">{t(module.titleKey as any)}</CardTitle>
-                      <CardDescription className="text-base">
+                      <CardTitle className="text-xl text-center mb-2">{t(module.titleKey as any)}</CardTitle>
+                      <CardDescription className="text-base text-center">
                         {t(module.descriptionKey as any)}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <ul className="space-y-2">
+                      <ul className="space-y-3">
                         {module.features.map((feature, featureIndex) => (
-                          <li key={featureIndex} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                            {t(feature as any)}
+                          <li key={featureIndex} className="flex items-start gap-3 text-sm">
+                            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-primary-glow mt-2 flex-shrink-0"></div>
+                            <span className="text-foreground/80 leading-relaxed">{t(feature as any)}</span>
                           </li>
                         ))}
                       </ul>
+                      <div className="mt-6 pt-4 border-t border-border/50">
+                        <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                          {t('learnMore')}
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
