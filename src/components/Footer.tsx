@@ -115,7 +115,9 @@ const Footer = () => {
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary-foreground/60" aria-hidden="true" />
                 <div className="min-w-0 text-primary-foreground/80">
                   <span className="block">
-                    {language === "zh" ? "温州肯恩大学职业发展中心" : "Wenzhou-Kean University Career Development Center"}
+                    {language === "zh"
+                      ? "众创空间相关咨询｜温州肯恩大学职业发展中心"
+                      : "Makerspace inquiries | Wenzhou-Kean University Career Development Center"}
                   </span>
                   <a
                     href="tel:+8657755870080"
