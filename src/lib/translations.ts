@@ -131,6 +131,7 @@ export const translations = {
 
     // Tags
     sensoryProcessing: "感觉处理",
+    dailyLife: "日常生活",
     socialSkills: "社交技能",
     communication: "沟通",
     routines: "例行程序",
@@ -218,6 +219,7 @@ export const translations = {
     allTypes: "所有类型",
     foundSchools: "找到",
     schoolsCount: "所学校",
+    schoolCountSingular: "所学校",
     address: "地址",
     contact: "联系方式",
     wechatPublic: "微信公众号",
@@ -473,6 +475,8 @@ export const translations = {
     selectCountry: "选择国家",
     selectCity: "选择城市", 
     allCities: "全部城市",
+    selectState: "选择州",
+    allStates: "全部州",
     comprehensiveSpecialEd: "综合特教",
     rehabilitationEducation: "康复教育",
     intellectualRehab: "智力康复",
@@ -703,6 +707,7 @@ export const translations = {
 
     // Tags
     sensoryProcessing: "Sensory Processing",
+    dailyLife: "Daily Life",
     socialSkills: "Social Skills",
     communication: "Communication",
     routines: "Routines",
@@ -796,6 +801,7 @@ export const translations = {
     allTypes: "All Types",
     foundSchools: "Found",
     schoolsCount: "schools",
+    schoolCountSingular: "school",
     address: "Address",
     contact: "Contact",
     wechatPublic: "WeChat",
@@ -1082,7 +1088,9 @@ export const translations = {
     // Additional Schools page translations  
     selectCountry: "Select Country",
     selectCity: "Select City",
-    allCities: "All Cities", 
+    allCities: "All Cities",
+    selectState: "Select State",
+    allStates: "All States",
     comprehensiveSpecialEd: "Comprehensive Special Education",
     rehabilitationEducation: "Rehabilitation Education",
     intellectualRehab: "Intellectual Rehabilitation",
