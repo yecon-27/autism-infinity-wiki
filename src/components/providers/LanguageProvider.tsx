@@ -12,6 +12,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
   });
 
   useEffect(() => {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
     localStorage.setItem('language', language);
   }, [language]);
 
