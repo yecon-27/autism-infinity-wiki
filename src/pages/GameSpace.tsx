@@ -163,10 +163,13 @@ const GameSpace = () => {
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               {t('gameSpaceSubtitle')}
             </p>
+            <Button asChild className="mt-6 bg-gradient-primary shadow-soft hover:shadow-glow">
+              <a href="#memory-game">{t("playMemoryGame")}</a>
+            </Button>
           </div>
 
           {/* Interactive Demo Game */}
-          <div className="mb-16">
+          <div id="memory-game" tabIndex={-1} className="mb-16 scroll-mt-20">
             <div className="flex items-center mb-6">
               <div className="p-3 rounded-full bg-gradient-primary shadow-soft mr-4">
                 <Brain className="h-6 w-6 text-white" />
@@ -242,10 +245,6 @@ const GameSpace = () => {
                           <div className="flex gap-3 pt-4 border-t">
                             {game.statusKey === "released" ? (
                               <>
-                                <Button className="bg-gradient-primary shadow-soft hover:shadow-glow">
-                                  <Download className="mr-2 h-4 w-4" />
-                                  {t("download")}
-                                </Button>
                                 <Button
                                   variant="outline"
                                   className="border-primary text-primary hover:bg-primary/10"

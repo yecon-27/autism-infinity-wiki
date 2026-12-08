@@ -203,6 +203,10 @@ export const translations = {
     wechatPublic: "微信公众号",
     services: "提供服务",
     contactConsult: "联系咨询",
+    callInstitution: "拨打机构电话",
+    copyWeChat: "复制微信号",
+    wechatCopied: "微信号已复制",
+    wechatCopyFailed: "无法自动复制，请手动复制微信号",
     moreInfo: "了解详情",
     noSchoolsFound: "没有找到符合条件的学校。",
     needHelp: "需要更多帮助？",
@@ -334,6 +338,7 @@ export const translations = {
     
     // Neuroinclusive Game
     neuroInclusiveMemoryGame: "神经包容记忆游戏",
+    playMemoryGame: "试玩翻牌游戏",
     memoryGameDesc: "专为神经多样性用户设计的可定制记忆配对游戏，支持键盘操作和个性化设置",
     keyboardAccessible: "键盘可操作",
     customizable: "可自定义",
@@ -506,6 +511,7 @@ export const translations = {
     coreModules: "核心模块",
     resourceSearchCategories: "资源搜索分类",
     exploreResources: "探索资源",
+    viewResourceCategories: "查看资源分类",
     educationPlanning: "教育规划",
     educationPolicy: "教育政策",
     schoolResources: "学校资源",
@@ -748,6 +754,10 @@ export const translations = {
     wechatPublic: "WeChat",
     services: "Services",
     contactConsult: "Contact",
+    callInstitution: "Call the institution",
+    copyWeChat: "Copy WeChat ID",
+    wechatCopied: "WeChat ID copied",
+    wechatCopyFailed: "Couldn't copy automatically. Please copy the WeChat ID manually.",
     moreInfo: "More Info",
     noSchoolsFound: "No schools found matching your criteria.",
     needHelp: "Need Help?",
@@ -902,6 +912,7 @@ export const translations = {
     
     // Neuroinclusive Game
     neuroInclusiveMemoryGame: "Neuroinclusive Memory Game",
+    playMemoryGame: "Try the memory game",
     memoryGameDesc: "Customizable memory matching game designed for neurodiverse users with keyboard support and personalization options",
     keyboardAccessible: "Keyboard Accessible",
     customizable: "Customizable",
@@ -1084,6 +1095,7 @@ export const translations = {
     coreModules: "Core Modules",
     resourceSearchCategories: "Resource Search Categories", 
     exploreResources: "Explore Resources",
+    viewResourceCategories: "View resource categories",
     educationPlanning: "Education Planning",
     educationPolicy: "Education Policy",
     schoolResources: "School Resources",
