@@ -209,7 +209,7 @@ export const translations = {
 
     // Schools Page
     schoolsTitle: "特殊教育学校",
-    schoolsSubtitle: "为您汇集全球优质的特殊教育资源，助力每个孩子的成长之路",
+    schoolsSubtitle: "查找特殊教育学校和机构的公开信息，包括服务、联系方式和官方来源。",
     schoolSearchLabel: "搜索特教学校",
     searchPlaceholder: "搜索学校、城市或服务…",
     selectRegion: "选择地区",
@@ -532,7 +532,7 @@ export const translations = {
     smartResourceSearch: "智能资源搜索",
     smartResourceSearchDesc: "AI驱动的教育资源搜索引擎",
     coreModules: "核心模块",
-    resourceSearchCategories: "资源搜索分类",
+    resourceSearchCategories: "资源分类与搜索示例",
     exploreResources: "探索资源",
     viewResourceCategories: "查看资源分类",
     educationPlanning: "教育规划",
@@ -783,7 +783,7 @@ export const translations = {
     // Schools Page
     schoolsTitle: "Special Education Schools",
     schoolsSubtitle:
-      "Find quality special education resources worldwide to support every child's growth journey.",
+      "Find public information on special education schools and organizations, including services, contact details, and official sources.",
     schoolSearchLabel: "Search special education schools",
     searchPlaceholder: "Search schools, cities, or services…",
     selectRegion: "Select Region",
@@ -1139,7 +1139,7 @@ export const translations = {
     smartResourceSearch: "Smart Resource Search",
     smartResourceSearchDesc: "AI-driven educational resource search engine",
     coreModules: "Core Modules",
-    resourceSearchCategories: "Resource Search Categories", 
+    resourceSearchCategories: "Resource Categories and Search Examples",
     exploreResources: "Explore Resources",
     viewResourceCategories: "View resource categories",
     educationPlanning: "Education Planning",
