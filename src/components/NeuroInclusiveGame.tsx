@@ -198,9 +198,9 @@ const NeuroInclusiveGame: React.FC = () => {
         <CardContent className="space-y-6">
           {/* Game Controls */}
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {!gameStarted ? (
-                <Button onClick={startGame} className="bg-gradient-primary shadow-soft">
+                <Button onClick={startGame} className="bg-teal-800 text-white hover:bg-teal-900 shadow-soft">
                   <Play className="mr-2 h-4 w-4" />
                   {t('startGame')}
                 </Button>
