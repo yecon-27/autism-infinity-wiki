@@ -5,10 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapPin, Phone, MessageCircle, Search, Globe, BookOpen } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import Footer from "@/components/Footer";
+import { directorySourcesChecked, schools } from "@/data/schools";
 import { toast } from "@/hooks/use-toast";
+
+const normalizeSearchText = (text: string) => text.normalize("NFKC").toLowerCase().trim();
 
 const Schools = () => {
   const { t, language } = useTranslation();
@@ -16,130 +19,16 @@ const Schools = () => {
   const copyWeChat = async (account: string) => {
     try {
       await navigator.clipboard.writeText(account);
-      toast({ title: t("wechatCopied") });
+      toast({ title: t("wechatNameCopied") });
     } catch {
-      toast({ title: t("wechatCopyFailed"), description: account });
+      toast({ title: t("wechatNameCopyFailed"), description: account });
     }
   };
+  const searchInput = useRef<HTMLInputElement>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("中国");
   const [selectedCity, setSelectedCity] = useState("all");
   const [selectedType, setSelectedType] = useState("all");
-
-  const schools = [
-    {
-      name: "温州市特殊教育学校",
-      nameEn: "Wenzhou Special Education School",
-      address: "温州市鹿城区车站大道717号",
-      addressEn: "717 Chegzhan Avenue, Lucheng District, Wenzhou",
-      phone: "0577-88363863",
-      wechat: "wztsjy",
-      type: "综合特教",
-      typeEn: "Comprehensive Special Education",
-      region: "温州",
-      regionEn: "Wenzhou",
-      country: "中国",
-      countryEn: "China",
-      services: ["听力康复", "智力康复", "自闭症康复", "职业教育"],
-      servicesEn: ["Hearing Rehabilitation", "Intellectual Rehabilitation", "Autism Rehabilitation", "Vocational Education"],
-    },
-    {
-      name: "温州市瓯海区特殊教育学校",
-      nameEn: "Wenzhou Ouhai Special Education School",
-      address: "温州市瓯海区梧田街道",
-      addressEn: "Wutian Street, Ouhai District, Wenzhou",
-      phone: "0577-86570123",
-      wechat: "ohtsjy",
-      type: "康复教育",
-      typeEn: "Rehabilitation Education",
-      region: "温州",
-      regionEn: "Wenzhou",
-      country: "中国",
-      countryEn: "China",
-      services: ["早期干预", "感统训练", "言语治疗", "行为矫正"],
-      servicesEn: ["Early Intervention", "Sensory Integration", "Speech Therapy", "Behavior Modification"],
-    },
-    {
-      name: "北京市海淀区培智学校",
-      nameEn: "Beijing Haidian School for Intellectual Disabilities",
-      address: "北京市海淀区万寿路西街11号",
-      addressEn: "11 West Wanshou Road, Haidian District, Beijing",
-      phone: "010-68165432",
-      wechat: "bjhdpz",
-      type: "智力康复",
-      typeEn: "Intellectual Rehabilitation",
-      region: "北京",
-      regionEn: "Beijing",
-      country: "中国",
-      countryEn: "China",
-      services: ["认知训练", "生活技能", "社会适应", "职业预备"],
-      servicesEn: ["Cognitive Training", "Life Skills", "Social Adaptation", "Vocational Preparation"],
-    },
-    {
-      name: "上海市浦东新区特殊教育学校",
-      nameEn: "Shanghai Pudong Special Education School",
-      address: "上海市浦东新区华夏西路5288号",
-      addressEn: "5288 West Huaxia Road, Pudong New District, Shanghai",
-      phone: "021-58855678",
-      wechat: "shpdtsjy",
-      type: "综合特教",
-      typeEn: "Comprehensive Special Education",
-      region: "上海",
-      regionEn: "Shanghai", 
-      country: "中国",
-      countryEn: "China",
-      services: ["多重障碍教育", "自闭症干预", "艺术治疗", "家庭支持"],
-      servicesEn: ["Multiple Disabilities Education", "Autism Intervention", "Art Therapy", "Family Support"],
-    },
-    {
-      name: "广州市越秀区启聪学校",
-      nameEn: "Guangzhou Yuexiu School for the Deaf",
-      address: "广州市越秀区建设大马路8号",
-      addressEn: "8 Jianshe Main Road, Yuexiu District, Guangzhou",
-      phone: "020-83336789",
-      wechat: "gzyxqc",
-      type: "听力康复",
-      typeEn: "Hearing Rehabilitation",
-      region: "广州",
-      regionEn: "Guangzhou",
-      country: "中国",
-      countryEn: "China",
-      services: ["听力语言康复", "人工耳蜗康复", "手语教学", "融合教育"],
-      servicesEn: ["Auditory-Verbal Rehabilitation", "Cochlear Implant Rehabilitation", "Sign Language", "Inclusive Education"],
-    },
-    {
-      name: "Carmel Clay Schools - Autism Program",
-      nameEn: "Carmel Clay Schools - Autism Program", 
-      address: "520 E Main St, Carmel, IN 46032, USA",
-      addressEn: "520 E Main St, Carmel, IN 46032, USA",
-      phone: "+1-317-844-9961",
-      wechat: "N/A",
-      type: "自闭症专项",
-      typeEn: "Autism Specialized",
-      region: "印第安纳州",
-      regionEn: "Indiana",
-      country: "美国",
-      countryEn: "United States",
-      services: ["应用行为分析", "社交技能训练", "感觉统合", "过渡规划"],
-      servicesEn: ["Applied Behavior Analysis", "Social Skills Training", "Sensory Integration", "Transition Planning"],
-    },
-    {
-      name: "TEACCH Autism Program",
-      nameEn: "TEACCH Autism Program",
-      address: "100 Renee Lynne Ct, Carrboro, NC 27510, USA",
-      addressEn: "100 Renee Lynne Ct, Carrboro, NC 27510, USA",
-      phone: "+1-919-966-2174",
-      wechat: "N/A",
-      type: "研究机构",
-      typeEn: "Research Institution",
-      region: "北卡罗来纳州",
-      regionEn: "North Carolina",
-      country: "美国",
-      countryEn: "United States",
-      services: ["结构化教学", "评估诊断", "家长培训", "专业培训"],
-      servicesEn: ["Structured Teaching", "Assessment & Diagnosis", "Parent Training", "Professional Training"],
-    }
-  ];
 
   const getTypeColor = (type: string) => {
     switch (type) {
@@ -158,12 +47,20 @@ const Schools = () => {
     }
   };
 
+  const query = normalizeSearchText(searchTerm);
+  const searchTerms = query ? query.split(/\s+/) : [];
   const filteredSchools = schools.filter(school => {
-    const matchesSearch = searchTerm === "" || 
-      school.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      school.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      school.services.some(service => service.toLowerCase().includes(searchTerm.toLowerCase()));
-    
+    const searchableFields = [
+      school.name, school.nameEn,
+      school.address, school.addressEn,
+      school.region, school.regionEn,
+      school.type, school.typeEn, ...(school.aliases ?? []),
+      ...school.services, ...school.servicesEn,
+    ].map(normalizeSearchText);
+    const matchesSearch = searchTerms.every(term => searchableFields.some(field =>
+      field.includes(term) || (term === "特教" && field.includes("特殊教育"))
+    ));
+
     const matchesCountry = school.country === selectedCountry;
     const matchesCity = selectedCity === "all" || school.region === selectedCity;
     
@@ -216,6 +113,7 @@ const Schools = () => {
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               {t('schoolsSubtitle')}
             </p>
+            <p className="mt-3 text-sm text-muted-foreground">{t("confirmWithInstitution")}</p>
           </div>
 
           {/* Search and Filter Section */}
@@ -224,6 +122,9 @@ const Schools = () => {
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                 <Input
+                  ref={searchInput}
+                  type="search"
+                  aria-label={t('schoolSearchLabel')}
                   placeholder={t('searchPlaceholder')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -286,7 +187,7 @@ const Schools = () => {
             </div>
           </div>
 
-          <div className="text-sm text-muted-foreground mb-6">
+          <div role="status" className="text-sm text-muted-foreground mb-6">
             {t('foundSchools')} {filteredSchools.length} {t('schoolsCount')}
           </div>
 
@@ -326,17 +227,17 @@ const Schools = () => {
                       <div className="flex items-start space-x-3">
                         <Phone className="h-5 w-5 text-secondary mt-1 flex-shrink-0" />
                         <div>
-                          <p className="font-medium text-foreground">{t('contact')}</p>
+                          <p className="font-medium text-foreground">{t(school.phoneLabel)}</p>
                           <p className="text-muted-foreground">{school.phone}</p>
                         </div>
                       </div>
                       
-                      {school.wechat !== "N/A" && (
+                      {school.wechatName && (
                         <div className="flex items-start space-x-3">
                           <MessageCircle className="h-5 w-5 text-warm mt-1 flex-shrink-0" />
                           <div>
-                            <p className="font-medium text-foreground">{t('wechatPublic')}</p>
-                            <p className="text-muted-foreground">{school.wechat}</p>
+                            <p className="font-medium text-foreground">{t('wechatPublicName')}</p>
+                            <p className="text-muted-foreground">{school.wechatName}</p>
                           </div>
                         </div>
                       )}
@@ -358,20 +259,31 @@ const Schools = () => {
                     </div>
                   </div>
                   
-                  <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t">
+                  <div className="border-t pt-4 space-y-2">
+                    <p className="text-sm text-muted-foreground">
+                      {t("sourcesCheckedOn")} <time dateTime={directorySourcesChecked}>{directorySourcesChecked}</time>
+                    </p>
+                    <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                      {school.sources.map(source => (
+                        <li key={source.url}>
+                          <a className="text-sm text-primary underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">
+                            {language === "zh" ? source.title : source.titleEn}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-3 pt-3">
                     <Button asChild className="bg-gradient-primary shadow-soft hover:shadow-glow">
                       <a href={`tel:${school.phone.replace(/[^+0-9]/g, "")}`}>
                         {t("callInstitution")}
                       </a>
                     </Button>
-                    {school.wechat !== "N/A" && (
-                      <Button variant="outline" onClick={() => void copyWeChat(school.wechat)}>
-                        {t("copyWeChat")}
+                    {school.wechatName && (
+                      <Button variant="outline" onClick={() => void copyWeChat(school.wechatName!)}>
+                        {t("copyWeChatName")}
                       </Button>
                     )}
-                    <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
-                      {t('moreInfo')}
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -383,22 +295,23 @@ const Schools = () => {
               <p className="text-muted-foreground text-lg">
                 {t('noSchoolsFound')}
               </p>
+              <Button
+                type="button"
+                variant="outline"
+                className="mt-4"
+                onClick={() => {
+                  setSearchTerm("");
+                  setSelectedCountry("中国");
+                  setSelectedCity("all");
+                  setSelectedType("all");
+                  searchInput.current?.focus();
+                }}
+              >
+                {t("clearSchoolFilters")}
+              </Button>
             </div>
           )}
 
-          <div className="mt-12 bg-gradient-warm rounded-2xl p-8 shadow-soft">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                {t('needHelp')}
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                {t('needHelpDesc')}
-              </p>
-              <Button size="lg" className="bg-primary shadow-glow hover:shadow-xl">
-                {t('contactUs')}
-              </Button>
-            </div>
-          </div>
         </div>
       </main>
       <Footer />

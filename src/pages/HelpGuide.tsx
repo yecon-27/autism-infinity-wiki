@@ -2,9 +2,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { BookOpen, Heart, Brain, Users, Lightbulb, Calendar, MessageSquare } from "lucide-react";
+import { BookOpen, Heart, Brain, Users, Lightbulb } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 
 const HelpGuide = () => {
@@ -219,53 +218,11 @@ const HelpGuide = () => {
                     ))}
                   </div>
                   
-                  <div className="flex gap-3 pt-4 border-t">
-                    <Button className="bg-gradient-primary shadow-soft hover:shadow-glow">
-                      {t('readMore')}
-                    </Button>
-                    <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
-                      <MessageSquare className="h-4 w-4 mr-2" />
-                      {t('discuss')}
-                    </Button>
-                  </div>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          {/* Newsletter and Contribution Section */}
-          <div className="mt-12 grid lg:grid-cols-2 gap-8 items-start">
-            {/* Newsletter Signup */}
-            <div className="bg-gradient-primary rounded-2xl p-8 shadow-soft text-primary-foreground">
-              <div className="text-center">
-                <Calendar className="h-12 w-12 mx-auto mb-4 opacity-90" />
-                <h3 className="text-2xl font-bold mb-4">
-                  {t('stayUpdated')}
-                </h3>
-                <p className="mb-6 opacity-90">
-                  {t('stayUpdatedDesc')}
-                </p>
-                <Button variant="secondary" size="lg" className="shadow-soft">
-                  {t('subscribe')}
-                </Button>
-              </div>
-            </div>
-
-            {/* Contact for Contributions */}
-            <Card className="shadow-soft bg-gradient-warm border-0 h-full">
-              <CardContent className="p-8 text-center h-full flex flex-col justify-center">
-                <h4 className="text-2xl font-bold text-foreground mb-4">
-                  {t('wantToContribute')}
-                </h4>
-                <p className="text-muted-foreground mb-6">
-                  {t('wantToContributeDesc')}
-                </p>
-                <Button className="bg-primary shadow-glow hover:shadow-xl">
-                  {t('submitArticle')}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </main>
       <Footer />

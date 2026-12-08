@@ -1,23 +1,73 @@
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
 import { Heart, Menu, X, Sun, Moon, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useTheme } from "@/hooks/useTheme";
 
+type NavItem = { key: string; href: string; label: string };
+
+const DesktopNavGroup = ({ id, label, items, currentPath }: {
+  id: string;
+  label: string;
+  items: NavItem[];
+  currentPath: string;
+}) => {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  return (
+    <div
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.preventDefault();
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <Button
+        ref={trigger}
+        type="button"
+        variant={items.some(({ href }) => href === currentPath) ? "default" : "ghost"}
+        className="text-sm transition-smooth flex items-center gap-1"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(value => !value)}
+      >
+        {label}
+        <ChevronDown className="h-3 w-3" aria-hidden="true" />
+      </Button>
+      <ul
+        id={id}
+        hidden={!open}
+        className="absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50"
+      >
+        {items.map(item => (
+          <li key={item.key}>
+            <Button asChild variant="ghost" className="w-full justify-start text-sm py-2 px-3 rounded-none hover:bg-muted">
+              <Link to={item.href} aria-current={item.href === currentPath ? "page" : undefined} onClick={() => setOpen(false)}>
+                {item.label}
+              </Link>
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 const Header = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isOneStopSupportOpen, setIsOneStopSupportOpen] = useState(false);
-  const [isGrowthGardenOpen, setIsGrowthGardenOpen] = useState(false);
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
   const { theme, setTheme } = useTheme();
-
-  const navigation = [
-    { key: "home", href: "/" },
-  ];
 
   const oneStopSupportItems = [
     { key: "schools", href: "/schools" },
@@ -32,8 +82,6 @@ const Header = () => {
     { key: "gameSpace", href: "/game-space" },
   ];
 
-  const isActiveOneStopSupport = oneStopSupportItems.some(item => location.pathname === item.href);
-  const isActiveGrowthGarden = growthGardenItems.some(item => location.pathname === item.href);
   const isActive = (href: string) => location.pathname === href;
 
   return (
@@ -49,94 +97,25 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
-            {/* Home */}
-            <Link key="home" to="/">
-              <Button
-                variant={isActive("/") ? "default" : "ghost"}
-                className="text-sm transition-smooth"
-              >
-                {t("home")}
-              </Button>
-            </Link>
-            
-            {/* Growth Garden Dropdown */}
-            <div 
-              className="relative group"
-              onMouseEnter={() => setIsGrowthGardenOpen(true)}
-              onMouseLeave={() => setIsGrowthGardenOpen(false)}
-            >
-              <Button
-                variant={isActiveGrowthGarden ? "default" : "ghost"}
-                className="text-sm transition-smooth flex items-center gap-1"
-              >
-                {t('growthGarden')}
-                <ChevronDown className="h-3 w-3" />
-              </Button>
-              
-              {/* Dropdown Menu */}
-              <div className={`absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50 transition-all duration-200 ${isGrowthGardenOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-                {growthGardenItems.map((item) => (
-                  <Link 
-                    key={item.key} 
-                    to={item.href}
-                    className="block"
-                    onClick={() => setIsGrowthGardenOpen(false)}
-                  >
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start text-sm py-2 px-3 rounded-none hover:bg-muted"
-                    >
-                      {t(item.key as any)}
-                    </Button>
-                  </Link>
-                ))}
-              </div>
-            </div>
-            
-            {/* One-Stop Support Dropdown */}
-            <div 
-              className="relative group"
-              onMouseEnter={() => setIsOneStopSupportOpen(true)}
-              onMouseLeave={() => setIsOneStopSupportOpen(false)}
-            >
-              <Button
-                variant={isActiveOneStopSupport ? "default" : "ghost"}
-                className="text-sm transition-smooth flex items-center gap-1"
-              >
-                {t('oneStopSupport')}
-                <ChevronDown className="h-3 w-3" />
-              </Button>
-              
-              {/* Dropdown Menu */}
-              <div className={`absolute top-full left-0 mt-1 bg-background border rounded-lg shadow-lg py-2 min-w-[180px] z-50 transition-all duration-200 ${isOneStopSupportOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-                {oneStopSupportItems.map((item) => (
-                  <Link 
-                    key={item.key} 
-                    to={item.href}
-                    className="block"
-                    onClick={() => setIsOneStopSupportOpen(false)}
-                  >
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start text-sm py-2 px-3 rounded-none hover:bg-muted"
-                    >
-                      {t(item.key as any)}
-                    </Button>
-                  </Link>
-                ))}
-              </div>
-            </div>
-            
-            {/* Community Link */}
-            <Link to="/community">
-              <Button
-                variant={isActive("/community") ? "default" : "ghost"}
-                className="text-sm transition-smooth"
-              >
-                {t("community")}
-              </Button>
-            </Link>
-            
+            <Button asChild variant={isActive("/") ? "default" : "ghost"} className="text-sm transition-smooth">
+              <Link to="/" aria-current={isActive("/") ? "page" : undefined}>{t("home")}</Link>
+            </Button>
+            <DesktopNavGroup
+              id="growth-navigation"
+              label={t("growthGarden")}
+              items={growthGardenItems.map(item => ({ ...item, label: t(item.key as any) }))}
+              currentPath={location.pathname}
+            />
+            <DesktopNavGroup
+              id="support-navigation"
+              label={t("oneStopSupport")}
+              items={oneStopSupportItems.map(item => ({ ...item, label: t(item.key as any) }))}
+              currentPath={location.pathname}
+            />
+            <Button asChild variant={isActive("/community") ? "default" : "ghost"} className="text-sm transition-smooth">
+              <Link to="/community" aria-current={isActive("/community") ? "page" : undefined}>{t("community")}</Link>
+            </Button>
+
             {/* Language Toggle */}
             <Button
               variant="ghost"
@@ -162,28 +141,24 @@ const Header = () => {
             variant="ghost"
             size="sm"
             className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={t("mainNavigation")}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen(value => !value)}
           >
             {isMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </Button>
         </div>
 
         {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden border-t bg-background/95 backdrop-blur">
+          <div id="mobile-navigation" hidden={!isMenuOpen} className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t bg-background/95 backdrop-blur">
             <nav className="flex flex-col py-4 space-y-2">
               {/* Home Link */}
-              <Link
-                to="/"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <Button
-                  variant={isActive("/") ? "default" : "ghost"}
-                  className="w-full justify-start transition-smooth"
-                >
-                  {t("home")}
-                </Button>
-              </Link>
+              <Button asChild variant={isActive("/") ? "default" : "ghost"}
+                  className="w-full justify-start transition-smooth">
+                <Link to="/"
+                onClick={() => setIsMenuOpen(false)}>{t("home")}</Link>
+              </Button>
               
               {/* Mobile Growth Garden Section */}
               <div className="px-3 pt-4">
@@ -191,19 +166,13 @@ const Header = () => {
                   {t('growthGarden')}
                 </div>
                 {growthGardenItems.map((item) => (
-                  <Link
-                    key={item.key}
+                  <Button asChild variant={isActive(item.href) ? "default" : "ghost"}
+                      className="w-full justify-start transition-smooth pl-4"
+                      size="sm">
+                    <Link key={item.key}
                     to={item.href}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <Button
-                      variant={isActive(item.href) ? "default" : "ghost"}
-                      className="w-full justify-start transition-smooth ml-4"
-                      size="sm"
-                    >
-                      {t(item.key as any)}
-                    </Button>
-                  </Link>
+                    onClick={() => setIsMenuOpen(false)}>{t(item.key as any)}</Link>
+                  </Button>
                 ))}
               </div>
               
@@ -213,34 +182,22 @@ const Header = () => {
                   {t('oneStopSupport')}
                 </div>
                 {oneStopSupportItems.map((item) => (
-                  <Link
-                    key={item.key}
+                  <Button asChild variant={isActive(item.href) ? "default" : "ghost"}
+                      className="w-full justify-start transition-smooth pl-4"
+                      size="sm">
+                    <Link key={item.key}
                     to={item.href}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <Button
-                      variant={isActive(item.href) ? "default" : "ghost"}
-                      className="w-full justify-start transition-smooth ml-4"
-                      size="sm"
-                    >
-                      {t(item.key as any)}
-                    </Button>
-                  </Link>
+                    onClick={() => setIsMenuOpen(false)}>{t(item.key as any)}</Link>
+                  </Button>
                 ))}
               </div>
               
               {/* Community Link */}
-              <Link
-                to="/community"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <Button
-                  variant={isActive("/community") ? "default" : "ghost"}
-                  className="w-full justify-start transition-smooth"
-                >
-                  {t("community")}
-                </Button>
-              </Link>
+              <Button asChild variant={isActive("/community") ? "default" : "ghost"}
+                  className="w-full justify-start transition-smooth">
+                <Link to="/community"
+                onClick={() => setIsMenuOpen(false)}>{t("community")}</Link>
+              </Button>
               
               {/* Mobile Language and Theme Controls */}
               <div className="flex gap-2 px-3 pt-2">
@@ -263,7 +220,6 @@ const Header = () => {
               </div>
             </nav>
           </div>
-        )}
       </div>
     </header>
   );
