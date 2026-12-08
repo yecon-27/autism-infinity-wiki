@@ -1,4 +1,4 @@
-import { Heart, Mail, Phone, MapPin } from "lucide-react";
+import { Heart, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/hooks/useTranslation";
 
@@ -100,18 +100,8 @@ const Footer = () => {
 
           {/* Contact and Support */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold">{t("contactUs")}</h3>
+            <h3 className="text-lg font-semibold">{t("aboutProject")}</h3>
             <div className="space-y-3">
-              <div className="flex items-center space-x-3 text-sm">
-                <Mail className="h-4 w-4 text-primary-foreground/60" />
-                <span className="text-primary-foreground/80">
-                  contact@neurodiversity.care
-                </span>
-              </div>
-              <div className="flex items-center space-x-3 text-sm">
-                <Phone className="h-4 w-4 text-primary-foreground/60" />
-                <span className="text-primary-foreground/80">400-123-4567</span>
-              </div>
               <div className="flex items-center space-x-3 text-sm">
                 <MapPin className="h-4 w-4 text-primary-foreground/60" />
                 <span className="text-primary-foreground/80">

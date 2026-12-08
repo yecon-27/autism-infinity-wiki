@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { AlertTriangle, Users, Cpu, Heart, TrendingUp } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 
@@ -180,10 +181,7 @@ const Gaps = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="mb-6 opacity-90">{t("actionInitiativeDesc")}</p>
-                <Button variant="secondary" size="lg" className="shadow-soft">
-                  {t("participateAction")}
-                </Button>
+                <p className="opacity-90">{t("actionInitiativeDesc")}</p>
               </CardContent>
             </Card>
 
@@ -197,11 +195,8 @@ const Gaps = () => {
                 <p className="text-muted-foreground mb-6">
                   {t("technicalSupportDesc")}
                 </p>
-                <Button
-                  size="lg"
-                  className="bg-primary shadow-glow hover:shadow-xl"
-                >
-                  {t("learnProducts")}
+                <Button asChild size="lg" className="bg-primary shadow-glow hover:shadow-xl">
+                  <Link to="/game-space">{t("viewGameDemos")}</Link>
                 </Button>
               </CardContent>
             </Card>

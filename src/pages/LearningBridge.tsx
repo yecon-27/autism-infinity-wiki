@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Search, TrendingUp, BookOpen, Map, Users } from "lucide-react";
 
 const LearningBridge = () => {
@@ -71,14 +72,11 @@ const LearningBridge = () => {
                 {t('learningBridgeTitle')}
               </h1>
               <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-                {t('learningBridgeSubtitle')}
+                {t('learningBridgePreviewDesc')}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
                 <Button asChild size="lg" className="text-lg px-8">
                   <a href="#resource-categories">{t("viewResourceCategories")}</a>
-                </Button>
-                <Button size="lg" variant="outline" className="text-lg px-8">
-                  {t('educationPlanning')}
                 </Button>
               </div>
             </div>
@@ -113,6 +111,9 @@ const LearningBridge = () => {
                         </div>
                       </div>
                       <CardTitle className="text-xl text-center mb-2">{t(module.titleKey as any)}</CardTitle>
+                      <div className="text-center mb-2">
+                        <Badge variant="secondary">{t("featurePlanned")}</Badge>
+                      </div>
                       <CardDescription className="text-base text-center">
                         {t(module.descriptionKey as any)}
                       </CardDescription>
@@ -126,11 +127,6 @@ const LearningBridge = () => {
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-6 pt-4 border-t border-border/50">
-                        <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                          {t('learnMore')}
-                        </Button>
-                      </div>
                     </CardContent>
                   </Card>
                 ))}
@@ -145,7 +141,7 @@ const LearningBridge = () => {
             <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl font-bold text-center mb-4">{t('resourceSearchCategories')}</h2>
               <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                {t('bridgeToolDescription')}
+                {t('resourceCategoriesPreviewDesc')}
               </p>
               
               <div className="grid md:grid-cols-2 gap-6">

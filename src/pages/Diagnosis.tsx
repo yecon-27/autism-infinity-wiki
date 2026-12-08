@@ -1,9 +1,8 @@
 import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { CheckCircle, AlertTriangle, Book, Brain, Shield } from "lucide-react";
+import { CheckCircle, AlertTriangle, Brain, Shield } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 import Footer from "@/components/Footer";
 
@@ -184,38 +183,6 @@ const Diagnosis = () => {
             </Card>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <Card className="shadow-soft bg-gradient-primary text-primary-foreground border-0">
-              <CardHeader>
-                <CardTitle className="text-2xl flex items-center">
-                  <Book className="h-6 w-6 mr-3" />
-                  {t('theoryReference')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="mb-4 opacity-90">
-                  {t('theoryReferenceDesc')}
-                </p>
-                <Button variant="secondary" size="lg" className="shadow-soft">
-                  {t('viewReference')}
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="shadow-soft bg-gradient-warm border-0">
-              <CardHeader>
-                <CardTitle className="text-2xl text-foreground">{t('professionalResources')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  {t('professionalResourcesDesc')}
-                </p>
-                <Button size="lg" className="bg-primary shadow-glow hover:shadow-xl">
-                  {t('findExperts')}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </main>
       <Footer />

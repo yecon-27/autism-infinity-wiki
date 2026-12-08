@@ -2,7 +2,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Eye, Users, MessageCircle, Brain, Video, Target } from "lucide-react";
 
 const SocialGrowth = () => {
@@ -71,17 +71,10 @@ const SocialGrowth = () => {
               <h1 className="text-4xl font-bold text-foreground mb-4">
                 {t('socialGrowthTitle')}
               </h1>
+              <Badge variant="secondary" className="mb-4">{t("featurePlanned")}</Badge>
               <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-                {t('socialGrowthSubtitle')}
+                {t('socialGrowthPreviewDesc')}
               </p>
-              <div className="flex flex-wrap gap-4 justify-center">
-                <Button size="lg" className="text-lg px-8">
-                  {t('startSocialTraining')}
-                </Button>
-                <Button size="lg" variant="outline" className="text-lg px-8">
-                  {t('learnMore')}
-                </Button>
-              </div>
             </div>
           </div>
         </section>
@@ -106,7 +99,7 @@ const SocialGrowth = () => {
                           feature.status === '开发中' ? 'bg-blue-100 text-blue-800' :
                           'bg-gray-100 text-gray-800'
                         }`}>
-                          {t(feature.status === '开发中' ? 'inDevelopment' : feature.status === '计划中' ? 'comingSoon' : 'released')}
+                          {t(feature.status === '开发中' ? 'inDevelopment' : feature.status === '计划中' ? 'featurePlanned' : 'released')}
                         </span>
                       </div>
                       <CardTitle className="text-xl">{t(feature.titleKey as any)}</CardTitle>

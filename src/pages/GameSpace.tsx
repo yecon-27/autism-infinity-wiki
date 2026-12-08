@@ -11,8 +11,6 @@ import {
   GraduationCap,
   Target,
   Heart,
-  Download,
-  Star,
   Brain,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -132,19 +130,6 @@ const GameSpace = () => {
     },
   ];
 
-  const getStatusColor = (statusKey: string) => {
-    switch (statusKey) {
-      case "released":
-        return "bg-primary/10 text-primary border-primary/20";
-      case "inDevelopment":
-        return "bg-warm/10 text-warm-foreground border-warm/20";
-      case "comingSoon":
-        return "bg-secondary/10 text-secondary-foreground border-secondary/20";
-      default:
-        return "bg-muted/10 text-muted-foreground border-muted/20";
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gradient-calm">
       <Header />
@@ -218,8 +203,8 @@ const GameSpace = () => {
                             <CardTitle className="text-xl text-foreground">
                               {t(game.nameKey as any)}
                             </CardTitle>
-                            <Badge className={getStatusColor(game.statusKey)}>
-                              {t(game.statusKey as any)}
+                            <Badge variant="secondary">
+                              {t(game.statusKey === "released" ? "notPlayableHere" : game.statusKey === "comingSoon" ? "featurePlanned" : "inDevelopment")}
                             </Badge>
                           </div>
                         </CardHeader>
@@ -229,46 +214,6 @@ const GameSpace = () => {
                             {t(game.descriptionKey as any)}
                           </p>
 
-                          <div className="flex items-center justify-between text-sm text-muted-foreground">
-                            <div className="flex items-center space-x-4">
-                              <div className="flex items-center space-x-1">
-                                <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                                <span>{game.rating}</span>
-                              </div>
-                              <div className="flex items-center space-x-1">
-                                <Download className="h-4 w-4" />
-                                <span>{game.downloads}</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="flex gap-3 pt-4 border-t">
-                            {game.statusKey === "released" ? (
-                              <>
-                                <Button
-                                  variant="outline"
-                                  className="border-primary text-primary hover:bg-primary/10"
-                                >
-                                  {t("moreDetails")}
-                                </Button>
-                              </>
-                            ) : (
-                              <>
-                                <Button
-                                  disabled
-                                  className="bg-muted text-muted-foreground"
-                                >
-                                  {t("inDevelopment")}
-                                </Button>
-                                <Button
-                                  variant="outline"
-                                  className="border-primary text-primary hover:bg-primary/10"
-                                >
-                                  {t("notifyWhenReady")}
-                                </Button>
-                              </>
-                            )}
-                          </div>
                         </CardContent>
                       </Card>
                     ))}
@@ -278,47 +223,6 @@ const GameSpace = () => {
             })}
           </div>
 
-          {/* Developer Partnership and Custom Products Section */}
-          <div className="mt-12 grid lg:grid-cols-2 gap-8 items-start">
-            {/* Developer Partnership */}
-            <div className="bg-gradient-primary rounded-2xl p-8 shadow-soft text-primary-foreground">
-              <div className="text-center">
-                <h3 className="text-2xl font-bold mb-4">
-                  {t("developerPartnership")}
-                </h3>
-                <p className="mb-6 opacity-90">
-                  {t("developerPartnershipDesc")}
-                </p>
-                <div className="flex flex-col gap-3">
-                  <Button variant="secondary" size="lg" className="shadow-soft">
-                    {t("becomePartner")}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="border-white/40 text-white bg-white/10 hover:bg-white/20 hover:border-white/60 backdrop-blur-sm"
-                  >
-                    {t("submitIdea")}
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            {/* Custom Products */}
-            <Card className="shadow-soft bg-gradient-warm border-0 h-full">
-              <CardContent className="p-8 text-center h-full flex flex-col justify-center">
-                <h4 className="text-2xl font-bold text-foreground mb-4">
-                  {t("needCustomProducts")}
-                </h4>
-                <p className="text-muted-foreground mb-6">
-                  {t("needCustomProductsDesc")}
-                </p>
-                <Button className="bg-primary shadow-glow hover:shadow-xl">
-                  {t("contactUs")}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </main>
       <Footer />

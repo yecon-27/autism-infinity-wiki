@@ -43,17 +43,13 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link to="/schools">
-              <Button size="lg" className="bg-gradient-primary shadow-glow hover:shadow-xl transition-all">
-                {t('findSchools')}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
-            <Link to="/diagnosis">
-              <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10">
-                {t('selfAssessment')}
-              </Button>
-            </Link>
+            <Button asChild size="lg" className="bg-gradient-primary shadow-glow hover:shadow-xl transition-all">
+              <Link to="/schools">{t('findSchools')}
+                <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10">
+              <Link to="/diagnosis">{t('selfAssessment')}</Link>
+            </Button>
           </div>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">

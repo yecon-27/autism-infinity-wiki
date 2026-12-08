@@ -1,8 +1,7 @@
 import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { MessageCircle, Users, Globe, Heart, ExternalLink, UserPlus } from "lucide-react";
+import { MessageCircle, Users, Globe, Heart, UserPlus } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 import Footer from "@/components/Footer";
 
@@ -160,29 +159,14 @@ const Community = () => {
                       </div>
                     </div>
                     
-                    <div className="pt-4 border-t">
-                      <Button className="w-full bg-gradient-primary shadow-soft hover:shadow-glow">
-                        {platform.link.startsWith('http') ? (
-                          <>
-                            {t('visitCommunity')}
-                            <ExternalLink className="ml-2 h-4 w-4" />
-                          </>
-                        ) : (
-                          <>
-                            {t('joinDiscussion')}
-                            <MessageCircle className="ml-2 h-4 w-4" />
-                          </>
-                        )}
-                      </Button>
-                    </div>
                   </CardContent>
                 </Card>
               );
             })}
           </div>
 
-          {/* Community Guidelines and Create New Community Section */}
-          <div className="grid lg:grid-cols-2 gap-8 items-start">
+          {/* Community Guidelines */}
+          <div className="max-w-4xl mx-auto">
             {/* Community Guidelines */}
             <Card className="shadow-soft border-0 bg-card/80 backdrop-blur">
               <CardHeader>
@@ -208,20 +192,6 @@ const Community = () => {
               </CardContent>
             </Card>
 
-            {/* Create New Community */}
-            <Card className="shadow-soft bg-gradient-warm border-0 h-full">
-              <CardContent className="p-8 text-center h-full flex flex-col justify-center">
-                <h3 className="text-2xl font-bold text-foreground mb-4">
-                  {t('createNewCommunity')}
-                </h3>
-                <p className="text-muted-foreground mb-6">
-                  {t('createNewCommunityDesc')}
-                </p>
-                <Button size="lg" className="bg-primary shadow-glow hover:shadow-xl">
-                  {t('contactUs')}
-                </Button>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </main>
