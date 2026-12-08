@@ -263,7 +263,7 @@ const Schools = () => {
                     <ul className="flex flex-wrap gap-x-4 gap-y-1">
                       {school.sources.map(source => (
                         <li key={source.url}>
-                          <a className="text-sm text-primary underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">
+                          <a className="text-sm text-teal-800 dark:text-teal-300 underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">
                             {language === "zh" ? source.title : source.titleEn}
                           </a>
                         </li>
@@ -271,7 +271,7 @@ const Schools = () => {
                     </ul>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-3 pt-3">
-                    <Button asChild className="bg-gradient-primary shadow-soft hover:shadow-glow">
+                    <Button asChild className="bg-teal-800 text-white hover:bg-teal-900 shadow-soft">
                       <a href={`tel:${school.phone.replace(/[^+0-9]/g, "")}`}>
                         {t("callInstitution")}
                       </a>
@@ -292,6 +292,9 @@ const Schools = () => {
               <p className="text-muted-foreground text-lg">
                 {t('noSchoolsFound')}
               </p>
+              {searchTerms.length > 0 && (
+                <p className="mt-2 text-sm text-muted-foreground">{t("schoolSearchCountryHint")}</p>
+              )}
               <Button
                 type="button"
                 variant="outline"
@@ -319,7 +322,7 @@ const Schools = () => {
               <a
                 href="mailto:contact@neurodiversity.care"
                 aria-describedby="school-directory-email-privacy"
-                className="font-medium text-primary underline underline-offset-4"
+                className="font-medium text-teal-800 dark:text-teal-300 underline underline-offset-4"
               >
                 {t("schoolDirectoryEmail")}
               </a>

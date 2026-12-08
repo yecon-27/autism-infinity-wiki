@@ -75,7 +75,7 @@ const LearningBridge = () => {
                 {t('learningBridgeSubtitle')}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
-                <Button asChild size="lg" className="text-lg px-8">
+                <Button asChild size="lg" className="bg-teal-800 text-white hover:bg-teal-900 h-auto min-h-11 max-w-full whitespace-normal px-4 py-2 text-center text-lg sm:px-8">
                   <a href="#resource-categories">{t("viewResourceCategories")}</a>
                 </Button>
               </div>
@@ -248,7 +248,7 @@ const LearningBridge = () => {
                     <p className="text-muted-foreground mb-4">
                       {t('inclusiveEducationStatement')}
                     </p>
-                    <Button asChild size="lg" className="text-lg px-8">
+                    <Button asChild size="lg" className="bg-teal-800 text-white hover:bg-teal-900 h-auto min-h-11 max-w-full whitespace-normal px-4 py-2 text-center text-lg sm:px-8">
                       <a href="#resource-categories">{t("viewResourceCategories")}</a>
                     </Button>
                   </div>

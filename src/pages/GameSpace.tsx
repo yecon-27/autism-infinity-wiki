@@ -148,7 +148,7 @@ const GameSpace = () => {
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               {t('gameSpaceSubtitle')}
             </p>
-            <Button asChild className="mt-6 bg-gradient-primary shadow-soft hover:shadow-glow">
+            <Button asChild className="mt-6 bg-teal-800 text-white hover:bg-teal-900 shadow-soft">
               <a href="#memory-game">{t("playMemoryGame")}</a>
             </Button>
           </div>
