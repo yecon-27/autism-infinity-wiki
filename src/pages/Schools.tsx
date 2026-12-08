@@ -309,6 +309,19 @@ const Schools = () => {
             </div>
           )}
 
+          <section className="mt-12 rounded-2xl bg-gradient-warm p-8 text-center shadow-soft" aria-labelledby="school-directory-help">
+            <h2 id="school-directory-help" className="mb-3 text-2xl font-bold text-foreground">
+              {t("needHelp")}
+            </h2>
+            <p className="text-muted-foreground">{t("schoolDirectoryPhoneHelp")}</p>
+            <p className="mt-2 text-muted-foreground">
+              {t("schoolDirectoryFeedback")}{" "}
+              <a href="mailto:contact@neurodiversity.care" className="font-medium text-primary underline underline-offset-4">
+                {t("schoolDirectoryEmail")}
+              </a>
+            </p>
+          </section>
+
         </div>
       </main>
       <Footer />
