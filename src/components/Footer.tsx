@@ -123,6 +123,10 @@ const Footer = () => {
                 {t("platformSupport")}
               </p>
             </div>
+            <div className="space-y-1 border-t border-primary-foreground/20 pt-4">
+              <h4 className="text-sm font-semibold">{t("privacyAndFeedback")}</h4>
+              <p className="text-sm leading-relaxed">{t("privacyAndFeedbackSummary")}</p>
+            </div>
           </div>
         </div>
       </div>
