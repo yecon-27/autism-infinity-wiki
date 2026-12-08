@@ -230,6 +230,9 @@ export const translations = {
     moreInfo: "了解详情",
     noSchoolsFound: "没有找到符合条件的学校。",
     needHelp: "需要更多帮助？",
+    schoolDirectoryPhoneHelp: "想了解招生、报名或服务？请直接拨打对应学校卡片上的电话。",
+    schoolDirectoryFeedback: "发现目录信息有误，或想推荐资源？",
+    schoolDirectoryEmail: "欢迎发邮件给我们。"
     needHelpDesc: "找不到合适的资源？联系我们获得个性化帮助。",
     getSupport: "获取支持",
 
@@ -801,6 +804,9 @@ export const translations = {
     moreInfo: "More Info",
     noSchoolsFound: "No schools found matching your criteria.",
     needHelp: "Need Help?",
+    schoolDirectoryPhoneHelp: "Questions about admissions, enrollment, or services? Call the number on the school's card.",
+    schoolDirectoryFeedback: "Found an error in the directory or want to suggest a resource?",
+    schoolDirectoryEmail: "Email us."
     needHelpDesc:
       "Can't find what you're looking for? Contact us for personalized assistance.",
     getSupport: "Get Support",
