@@ -151,10 +151,10 @@ const Schools = () => {
               <Select value={selectedCity} onValueChange={setSelectedCity}>
                 <SelectTrigger>
                   <MapPin className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder={t('selectCity')} />
+                  <SelectValue placeholder={t(selectedCountry === '美国' ? 'selectState' : 'selectCity')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">{t('allCities')}</SelectItem>
+                  <SelectItem value="all">{t(selectedCountry === '美国' ? 'allStates' : 'allCities')}</SelectItem>
                   {cities.map(city => (
                     <SelectItem key={city} value={city}>
                       {language === 'zh' ? city : regionTranslations[city] || city}
@@ -188,7 +188,7 @@ const Schools = () => {
           </div>
 
           <div role="status" className="text-sm text-muted-foreground mb-6">
-            {t('foundSchools')} {filteredSchools.length} {t('schoolsCount')}
+            {t('foundSchools')} {filteredSchools.length} {t(filteredSchools.length === 1 ? 'schoolCountSingular' : 'schoolsCount')}
           </div>
 
           {/* Schools Grid */}
