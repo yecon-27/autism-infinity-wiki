@@ -71,7 +71,10 @@ const LearningBridge = () => {
               <h1 className="text-4xl font-bold text-foreground mb-4">
                 {t('learningBridgeTitle')}
               </h1>
-              <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-muted-foreground mb-3 max-w-3xl mx-auto">
+                {t('learningBridgeSubtitle')}
+              </p>
+              <p className="text-sm text-muted-foreground mb-8 max-w-3xl mx-auto">
                 {t('learningBridgePreviewDesc')}
               </p>
               <div className="flex flex-wrap gap-4 justify-center">

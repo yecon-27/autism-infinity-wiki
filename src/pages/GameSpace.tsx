@@ -223,6 +223,14 @@ const GameSpace = () => {
             })}
           </div>
 
+          <section className="mt-12 rounded-2xl bg-gradient-primary p-8 text-center shadow-soft text-primary-foreground" aria-labelledby="developerPartnership-title">
+            <h2 id="developerPartnership-title" className="mb-3 text-2xl font-bold">
+              {t("developerPartnership")}
+            </h2>
+            <p className="mx-auto max-w-2xl opacity-90">
+              {t("developerPartnershipDesc")}
+            </p>
+          </section>
         </div>
       </main>
       <Footer />

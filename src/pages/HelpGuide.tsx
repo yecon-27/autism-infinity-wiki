@@ -223,6 +223,14 @@ const HelpGuide = () => {
             ))}
           </div>
 
+          <section className="mt-12 rounded-2xl bg-gradient-warm p-8 text-center shadow-soft" aria-labelledby="wantToContribute-title">
+            <h2 id="wantToContribute-title" className="mb-3 text-2xl font-bold">
+              {t("wantToContribute")}
+            </h2>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              {t("wantToContributeDesc")}
+            </p>
+          </section>
         </div>
       </main>
       <Footer />
