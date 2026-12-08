@@ -72,7 +72,10 @@ const SocialGrowth = () => {
                 {t('socialGrowthTitle')}
               </h1>
               <Badge variant="secondary" className="mb-4">{t("featurePlanned")}</Badge>
-              <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-muted-foreground mb-3 max-w-3xl mx-auto">
+                {t('socialGrowthSubtitle')}
+              </p>
+              <p className="text-sm text-muted-foreground mb-8 max-w-3xl mx-auto">
                 {t('socialGrowthPreviewDesc')}
               </p>
             </div>
