@@ -1,4 +1,4 @@
-import { Heart, Mail, MapPin, Phone } from "lucide-react";
+import { Heart, Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/hooks/useTranslation";
 
@@ -110,22 +110,6 @@ const Footer = () => {
                 >
                   contact@neurodiversity.care
                 </a>
-              </div>
-              <div className="flex items-start space-x-3 text-sm">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary-foreground/60" aria-hidden="true" />
-                <div className="min-w-0 text-primary-foreground/80">
-                  <span className="block">
-                    {language === "zh"
-                      ? "众创空间相关咨询｜温州肯恩大学职业发展中心"
-                      : "Makerspace inquiries | Wenzhou-Kean University Career Development Center"}
-                  </span>
-                  <a
-                    href="tel:+8657755870080"
-                    className="underline underline-offset-4 hover:text-primary-foreground"
-                  >
-                    {language === "zh" ? "0577-55870080" : "+86 577 5587 0080"}
-                  </a>
-                </div>
               </div>
               <div className="flex items-center space-x-3 text-sm">
                 <MapPin className="h-4 w-4 text-primary-foreground/60" />
