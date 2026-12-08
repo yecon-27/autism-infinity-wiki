@@ -8,9 +8,19 @@ import { MapPin, Phone, MessageCircle, Search, Globe, BookOpen } from "lucide-re
 import { useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import Footer from "@/components/Footer";
+import { toast } from "@/hooks/use-toast";
 
 const Schools = () => {
   const { t, language } = useTranslation();
+
+  const copyWeChat = async (account: string) => {
+    try {
+      await navigator.clipboard.writeText(account);
+      toast({ title: t("wechatCopied") });
+    } catch {
+      toast({ title: t("wechatCopyFailed"), description: account });
+    }
+  };
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("中国");
   const [selectedCity, setSelectedCity] = useState("all");
@@ -349,9 +359,16 @@ const Schools = () => {
                   </div>
                   
                   <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t">
-                    <Button className="bg-gradient-primary shadow-soft hover:shadow-glow">
-                      {t('contactConsult')}
+                    <Button asChild className="bg-gradient-primary shadow-soft hover:shadow-glow">
+                      <a href={`tel:${school.phone.replace(/[^+0-9]/g, "")}`}>
+                        {t("callInstitution")}
+                      </a>
                     </Button>
+                    {school.wechat !== "N/A" && (
+                      <Button variant="outline" onClick={() => void copyWeChat(school.wechat)}>
+                        {t("copyWeChat")}
+                      </Button>
+                    )}
                     <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
                       {t('moreInfo')}
                     </Button>
