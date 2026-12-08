@@ -316,9 +316,16 @@ const Schools = () => {
             <p className="text-muted-foreground">{t("schoolDirectoryPhoneHelp")}</p>
             <p className="mt-2 text-muted-foreground">
               {t("schoolDirectoryFeedback")}{" "}
-              <a href="mailto:contact@neurodiversity.care" className="font-medium text-primary underline underline-offset-4">
+              <a
+                href="mailto:contact@neurodiversity.care"
+                aria-describedby="school-directory-email-privacy"
+                className="font-medium text-primary underline underline-offset-4"
+              >
                 {t("schoolDirectoryEmail")}
               </a>
+            </p>
+            <p id="school-directory-email-privacy" className="mt-2 text-sm text-muted-foreground">
+              {t("schoolDirectoryEmailPrivacy")}
             </p>
           </section>
 

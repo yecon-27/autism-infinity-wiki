@@ -233,6 +233,9 @@ export const translations = {
     schoolDirectoryPhoneHelp: "想了解招生、报名或服务？请直接拨打对应学校卡片上的电话。",
     schoolDirectoryFeedback: "发现目录信息有误，或想推荐资源？",
     schoolDirectoryEmail: "欢迎发邮件给我们。",
+    schoolDirectoryEmailPrivacy: "请勿在反馈邮件中发送儿童姓名、病历、评估报告或其他敏感信息。",
+    privacyAndFeedback: "隐私与反馈",
+    privacyAndFeedbackSummary: "本站无需注册，不设健康资料提交表单。语言和主题偏好保存在你的浏览器中。本站由 Vercel 托管，页面会加载 Google Fonts。若你发送反馈邮件，邮件会包含你的邮箱地址和你填写的内容。",
     needHelpDesc: "找不到合适的资源？联系我们获得个性化帮助。",
     getSupport: "获取支持",
 
@@ -807,6 +810,9 @@ export const translations = {
     schoolDirectoryPhoneHelp: "Questions about admissions, enrollment, or services? Call the number on the school's card.",
     schoolDirectoryFeedback: "Found an error in the directory or want to suggest a resource?",
     schoolDirectoryEmail: "Email us.",
+    schoolDirectoryEmailPrivacy: "Please do not include children's names, medical records, assessment reports, or other sensitive information in feedback emails.",
+    privacyAndFeedback: "Privacy and feedback",
+    privacyAndFeedbackSummary: "This site does not require an account or provide a form for submitting health information. Language and theme preferences are saved in your browser. The site is hosted on Vercel and loads Google Fonts. If you send feedback by email, your message will include your email address and the information you provide.",
     needHelpDesc:
       "Can't find what you're looking for? Contact us for personalized assistance.",
     getSupport: "Get Support",
