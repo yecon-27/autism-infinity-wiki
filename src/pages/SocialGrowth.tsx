@@ -75,9 +75,6 @@ const SocialGrowth = () => {
               <p className="text-xl text-muted-foreground mb-3 max-w-3xl mx-auto">
                 {t('socialGrowthSubtitle')}
               </p>
-              <p className="text-sm text-muted-foreground mb-8 max-w-3xl mx-auto">
-                {t('socialGrowthPreviewDesc')}
-              </p>
             </div>
           </div>
         </section>
