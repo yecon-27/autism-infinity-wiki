@@ -8,7 +8,7 @@ import { MapPin, Phone, MessageCircle, Search, Globe, BookOpen } from "lucide-re
 import { useRef, useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import Footer from "@/components/Footer";
-import { directorySourcesChecked, schools } from "@/data/schools";
+import { schools } from "@/data/schools";
 import { toast } from "@/hooks/use-toast";
 
 const normalizeSearchText = (text: string) => text.normalize("NFKC").toLowerCase().trim();
@@ -260,9 +260,6 @@ const Schools = () => {
                   </div>
                   
                   <div className="border-t pt-4 space-y-2">
-                    <p className="text-sm text-muted-foreground">
-                      {t("sourcesCheckedOn")} <time dateTime={directorySourcesChecked}>{directorySourcesChecked}</time>
-                    </p>
                     <ul className="flex flex-wrap gap-x-4 gap-y-1">
                       {school.sources.map(source => (
                         <li key={source.url}>
